@@ -1,0 +1,45 @@
+# The One
+
+**All-weather handicaps only. Fastest exact C&D horse — if it is in the top 5 of the betting.**
+
+Live app: https://jobsaboba.github.io/the-one/ · Repo: https://github.com/jobsaboba/the-one
+
+## Rule
+
+For each UK/Ireland all-weather handicap (Wolverhampton, Kempton, Lingfield,
+Southwell, Chelmsford City, Newcastle, Dundalk):
+
+1. Look up every declared runner's best recorded time at the **exact same
+   course, surface and distance in yards** (`racing.sqlite` → `horse_times`).
+2. Shortest time = fastest. Tie → shortest betting price.
+3. The fastest horse must be in the **top 5 of the betting** (five shortest
+   current prices in the race).
+4. If it is → The One is that horse, one pick per race. If it isn't (or no
+   runner has a C&D time) → no selection in that race.
+
+## Money
+
+- **1% of the day's opening bank per pick** (editable bank box in the app,
+  saved per device per date).
+- Returns use **Bet365 Position Payout**: captured actual PP multipliers from
+  `racing-scripts/pp_actual/<date>.json` when supplied, otherwise the house
+  80% PP proxy. Potential PP returns show on each pending card.
+- Published rolling bank starts at £10.00 on 31 Dec 2026.
+
+## Data + automation
+
+- Builder: `~/racing-scripts/the_one.py` (reads AW Improvers cards +
+  `racing.sqlite` `horse_times`; writes `data/<date>.json`, `index.json`,
+  `season.json`; commits & pushes).
+- Morning: `~/.local/bin/the-one-morning.sh` at 07:25 (after AW Improvers).
+- Results: called from `results-refresh.sh` every 30 min after AW Improvers.
+- PP screenshots: drop in `~/Desktop/pp for ace/<date>/`; parsed into
+  `pp_actual/<date>.json`, then run `python3 ~/racing-scripts/the_one.py --rebuild-selection --publish`
+  (once results are in, rebuild only updates results — it doesn't re-pick).
+
+## Files
+
+- `index.html`, `styles.css`, `app.js` — PWA with digital-rain background and
+  dark green panels.
+- `data/` — published day files, `index.json`, `season.json`.
+- `sw.js`, `manifest.webmanifest`, `icons/`.
