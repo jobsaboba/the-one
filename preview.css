@@ -211,7 +211,7 @@ details > summary:hover { border-color: var(--line-strong); }
 .sim-stage b { color: var(--green2); text-transform: uppercase; letter-spacing: .08em; }
 .sim-card.finished .sim-stage b { color: var(--amber); }
 .sim-lanes { display: flex; flex-direction: column; gap: 4px; }
-.lane { display: grid; grid-template-columns: 26px 92px 1fr; align-items: center; gap: 6px; height: 32px; }
+.lane { display: grid; grid-template-columns: 19px 96px 1fr; align-items: center; gap: 6px; height: 32px; }
 .lane-pos { font-size: .58rem; font-weight: 900; color: var(--faint); text-align: center; font-variant-numeric: tabular-nums; }
 .lane-name { font-size: .65rem; font-weight: 800; color: var(--dim); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .lane-name i { font-style: normal; font-weight: 700; color: var(--faint); margin-left: 2px; }
@@ -261,24 +261,20 @@ details > summary:hover { border-color: var(--line-strong); }
 .lane.done[data-pos="1"] .horse-frames { filter: drop-shadow(0 0 7px rgba(251,191,36,.65)); }
 .sim-card.finished .lane.done .lane-pos { color: var(--green2); }
 .sim-card.finished .lane.done[data-pos="1"] .lane-pos { color: var(--amber); }
-.sim-result-list {
-  list-style: none; margin: 10px 0 0; padding: 9px 0 0;
-  border-top: 1px dashed rgba(52,211,153,.18); display: flex; flex-direction: column; gap: 2px;
+.horse-place {
+  display: none; position: absolute; right: 100%; top: 50%; transform: translateY(-50%);
+  margin-right: 3px; padding: 2px 5px; border-radius: 6px; white-space: nowrap;
+  font-size: .58rem; font-weight: 900; line-height: 1.15; font-variant-numeric: tabular-nums;
+  background: rgba(2,14,8,.94); border: 1px solid var(--line-strong); color: var(--green2);
+  box-shadow: 0 1px 4px rgba(0,0,0,.5); pointer-events: none;
 }
-.sim-result-list[hidden] { display: none; }
-.res-row {
-  display: grid; grid-template-columns: 36px 28px minmax(0, 1fr) auto; align-items: center; gap: 6px;
-  padding: 4px 6px; border-radius: 8px; font-size: .68rem; line-height: 1.35;
-  font-variant-numeric: tabular-nums;
+.lane.done .horse-place { display: inline-flex; align-items: center; justify-content: center; animation: place-pop .25s ease-out 1; }
+.lane.done[data-pos="1"] .horse-place { color: var(--amber); border-color: rgba(251,191,36,.62); background: rgba(24,16,3,.94); }
+.lane.done[data-pos="2"] .horse-place, .lane.done[data-pos="3"] .horse-place { color: var(--green2); border-color: var(--line-strong); }
+@keyframes place-pop {
+  from { opacity: 0; transform: translateY(-50%) scale(.65); }
+  to { opacity: 1; transform: translateY(-50%) scale(1); }
 }
-.res-place { font-weight: 900; color: var(--green2); }
-.res-cloth { font-size: .58rem; font-weight: 800; color: var(--faint); }
-.res-name { font-weight: 800; color: var(--ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.res-odds { font-size: .6rem; font-weight: 800; color: var(--dim); }
-.res-row.res-1 { background: rgba(251,191,36,.11); border: 1px solid rgba(251,191,36,.35); }
-.res-row.res-1 .res-place { color: var(--amber); }
-.res-row.res-2, .res-row.res-3 { background: rgba(74,222,128,.06); border: 1px solid rgba(74,222,128,.18); }
-.res-row.res-2 .res-place, .res-row.res-3 .res-place { color: var(--green); }
 .sim-foot { font-size: .59rem; color: var(--faint); line-height: 1.45; margin-top: 8px; }
 .sim-foot b { color: var(--dim); }
 
@@ -385,16 +381,16 @@ details > summary:hover { border-color: var(--line-strong); }
   .hero-meet { font-size: 1.32rem; }
   .rc-reasons { grid-template-columns: 1fr; }
   .mp-row { grid-template-columns: 104px 1fr 50px; }
-  .lane { grid-template-columns: 25px 94px 1fr; gap: 5px; height: 32px; }
+  .lane { grid-template-columns: 16px 104px 1fr; gap: 5px; height: 32px; }
   .lane-name { font-size: .58rem; }
   .section-sub { display: none; }
 }
 @media (max-width: 400px) {
-  .lane { grid-template-columns: 24px 92px 1fr; gap: 5px; height: 32px; }
+  .lane { grid-template-columns: 14px 100px 1fr; gap: 5px; height: 32px; }
   .lane-name { font-size: .56rem; }
 }
 @media (min-width: 560px) {
-  .lane { grid-template-columns: 30px 126px 1fr; gap: 8px; height: 38px; }
+  .lane { grid-template-columns: 22px 132px 1fr; gap: 8px; height: 38px; }
   .lane-name { font-size: .7rem; }
   .lane-runner { width: 68px; height: 36px; margin-top: -18px; }
   .horse-no { min-width: 19px; height: 17px; font-size: .62rem; }
@@ -405,7 +401,8 @@ details > summary:hover { border-color: var(--line-strong); }
   .reveal { opacity: 1; transform: none; transition: none; }
   .sim-card.running .lane-runner .horse-bob,
   .sim-card.running .hf-a,
-  .sim-card.running .hf-b { animation: none; }
+  .sim-card.running .hf-b,
+  .lane.done .horse-place { animation: none; }
   .sim-card.running .hf-a { opacity: 1; }
   .sim-card.running .hf-b { opacity: 0; }
   .clock-bar span, .p-bar span, .wbar span { transition: none !important; width: var(--bar, var(--w, 0)); }

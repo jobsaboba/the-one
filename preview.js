@@ -229,12 +229,11 @@
       <span class="lane-name">${esc(r.horse)} <i>${esc(r.odds)}</i></span>
       <div class="lane-track">
         <div class="lane-fill"></div>
-        <span class="lane-runner" title="${esc(r.horse)} — #${cloth}"><span class="horse-bob"><span class="horse-frames"><i class="hf hf-a"></i><i class="hf hf-b"></i></span><b class="horse-no">${cloth}</b></span></span>
+        <span class="lane-runner" title="${esc(r.horse)} — #${cloth}"><b class="horse-place" aria-hidden="true"></b><span class="horse-bob"><span class="horse-frames"><i class="hf hf-a"></i><i class="hf hf-b"></i></span><b class="horse-no">${cloth}</b></span></span>
       </div>
     </div>`).join("")}
   </div>
-  <ol class="sim-result-list" id="simResult" aria-label="Predicted finishing order" hidden></ol>
-  <div class="sim-foot"><b>Not real footage.</b> Lanes are listed by cloth number; the race stops when the winner crosses the line and every predicted place is listed below.</div>
+  <div class="sim-foot"><b>Not real footage.</b> Lanes are listed by cloth number; as each horse crosses the line, its finishing place appears just to the left of it inside its lane.</div>
 </section>`;
   }
 
@@ -248,19 +247,17 @@
     const btn = $("#simReplay");
     const stage = $("#simStage");
     const pct = $("#simPct");
-    const resultEl = $("#simResult");
     const lanes = $$(".lane", card);
     if (!lanes.length) return;
     const topRaw = Math.max(...d.runners.map((r) => r.model.raw));
     const minRaw = Math.min(...d.runners.map((r) => r.model.raw));
     const spread = Math.max(1e-6, topRaw - minRaw);
-    // Staggered speeds: the predicted 1st reaches the line first; the race
-    // freezes the moment the winner crosses it (winnerDur) and reveals every place.
+    // Staggered speeds: predicted 1st crosses first, then 2nd, 3rd, ... Last finisher ends the race.
     const durs = d.runners.map((r, i) => {
       const q = (topRaw - r.model.raw) / spread;
       return 4.2 + i * 0.16 + 2.6 * Math.max(0, Math.min(1, q));
     });
-    const winnerDur = durs[0];
+    const maxDur = Math.max(...durs);
     const stageFor = (p) => {
       if (p <= 0.02) return "AWAY";
       if (p < 0.34) return "3F OUT";
@@ -271,42 +268,15 @@
     };
     const setStage = (p, done) => {
       const s = done ? "FINISH" : stageFor(p);
-      stage.innerHTML = done
-        ? `<b>FINISH</b> · winner ${esc(finishOrderText(d, 1))}`
-        : `<b>${s}</b> · simulated from ratings`;
+      stage.innerHTML = `<b>${s}</b> · ${done ? esc(finishOrderText(d, 3)) : "simulated from ratings"}`;
       pct.textContent = Math.round(Math.min(1, p) * 100) + "%";
     };
 
-    const restoreLaneLabels = () => {
-      lanes.forEach((lane) => {
-        const pos = $(".lane-pos", lane);
-        const cloth = lane.dataset.cloth || "";
-        if (pos) {
-          pos.textContent = cloth;
-          pos.title = `Cloth #${cloth}`;
-        }
-      });
-    };
-
-    const revealAllPlaces = () => {
-      // Lane labels flip from cloth number to predicted finishing place; full order strip appears.
-      lanes.forEach((lane) => {
-        const idx = Number(lane.dataset.idx) || 0;
-        const pos = $(".lane-pos", lane);
-        if (pos) {
-          pos.textContent = ord(idx + 1);
-          pos.title = `Predicted ${ord(idx + 1)}`;
-        }
-        lane.classList.add("done");
-      });
-      if (resultEl) {
-        resultEl.innerHTML = d.runners.map((r, i) => {
-          const cloth = r.cloth || i + 1;
-          const cls = i === 0 ? " res-1" : i <= 2 ? " res-2" : "";
-          return `<li class="res-row${cls}"><span class="res-place">${ord(i + 1)}</span><span class="res-cloth">#${esc(cloth)}</span><span class="res-name">${esc(r.horse)}</span><span class="res-odds">${esc(r.odds)}</span></li>`;
-        }).join("");
-        resultEl.hidden = false;
-      }
+    const markFinished = (lane) => {
+      lane.classList.add("done");
+      const idx = Number(lane.dataset.idx) || 0;
+      const place = $(".horse-place", lane);
+      if (place) place.textContent = ord(idx + 1);
     };
 
     const reset = () => {
@@ -316,11 +286,11 @@
         lane.classList.remove("done");
         const runner = $(".lane-runner", lane);
         const fill = $(".lane-fill", lane);
+        const place = $(".horse-place", lane);
         if (runner) runner.style.transform = "translate3d(0,0,0)";
         if (fill) fill.style.width = "0%";
+        if (place) place.textContent = "";
       });
-      restoreLaneLabels();
-      if (resultEl) { resultEl.hidden = true; resultEl.innerHTML = ""; }
       setStage(0, false);
     };
 
@@ -333,8 +303,8 @@
         const x = Math.max(0, track.clientWidth - runner.offsetWidth - 2);
         runner.style.transform = `translate3d(${x}px,0,0)`;
         if (fill) fill.style.width = "100%";
+        markFinished(lane);
       });
-      revealAllPlaces();
       card.classList.remove("running");
       card.classList.add("finished");
       setStage(1, true);
@@ -358,9 +328,9 @@
           });
           const t0 = performance.now();
           const tick = (now) => {
-            const rawT = (now - t0) / 1000;
-            const t = Math.min(rawT, winnerDur);
+            const t = (now - t0) / 1000;
             let leadP = 0;
+            let home = 0;
             lanes.forEach((lane, i) => {
               const idx = Number(lane.dataset.idx) || 0;
               const u = Math.min(1, t / durs[idx]);
@@ -371,15 +341,21 @@
               if (runner) runner.style.transform = `translate3d(${x.toFixed(1)}px,0,0)`;
               if (fill) fill.style.width = (p * 100).toFixed(1) + "%";
               if (idx === 0) leadP = p;
-              if (u >= 1) lane.classList.add("done");
+              if (u >= 1) {
+                if (!lane.classList.contains("done")) markFinished(lane);
+                home += 1;
+              }
             });
-            if (rawT < winnerDur) {
-              setStage(leadP, false);
-              pct.textContent = Math.min(100, Math.round((rawT / winnerDur) * 100)) + "%";
+            if (t < maxDur) {
+              if (leadP >= 1) {
+                stage.innerHTML = `<b>FINISH</b> · ${home}/${lanes.length} home`;
+              } else {
+                setStage(leadP, false);
+              }
+              pct.textContent = Math.min(100, Math.round((t / maxDur) * 100)) + "%";
               simRaf = requestAnimationFrame(tick);
             } else {
-              // Winner has crossed the line: stop immediately, freeze the field and show all places.
-              revealAllPlaces();
+              lanes.forEach((lane) => { if (!lane.classList.contains("done")) markFinished(lane); });
               card.classList.remove("running");
               card.classList.add("finished");
               setStage(1, true);
