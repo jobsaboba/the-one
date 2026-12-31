@@ -399,14 +399,14 @@ ${picks.length ? picks.map((p) => renderPick(p, b)).join("")
     }
     function drawChar(i, y, bright) {
       const ch = glyphs[Math.floor(Math.random() * glyphs.length)];
-      ctx.fillStyle = bright ? "rgba(190,255,215,.9)" : (Math.random() < .15 ? "rgba(134,239,172,.75)" : "rgba(34,197,94,.62)");
+      ctx.fillStyle = bright ? "rgba(238,255,246,1)" : (Math.random() < .22 ? "rgba(167,243,208,.95)" : "rgba(74,222,128,.86)");
       ctx.fillText(ch, i * fontSize, y * fontSize);
     }
     function frame() {
-      ctx.fillStyle = "rgba(1,8,4,.16)";
+      ctx.fillStyle = "rgba(1,8,4,.10)";
       ctx.fillRect(0, 0, w, h);
       for (let i = 0; i < cols; i++) {
-        drawChar(i, drops[i], Math.random() < .08);
+        drawChar(i, drops[i], Math.random() < .10);
         if (drops[i] * fontSize > h && Math.random() > .973) drops[i] = 0;
         drops[i] += 1;
       }

@@ -43,10 +43,13 @@ Southwell, Chelmsford City, Newcastle, Dundalk):
 - `data/` — published day files, `index.json`, `season.json`.
 - `sw.js`, `manifest.webmanifest`, `icons/`.
 
-## Race preview (demo)
+## Race previews
 
-`preview.html?r=lingfield-2026-12-31-1110` — animated pre-race preview for the
-Lingfield 11:10 on 31 Dec 2026: exact C&D clock board, simulated model race,
-runner-by-runner animations with write-ups, last-run comments, jockey/claimer
-notes and model breakdown. Built by `~/racing-scripts/the_one_preview.py` into
-`data/previews/`. The One's daily pick cards link to a preview when one exists.
+`preview.html` — animated pre-race previews for every race in The One app
+(31 Dec 2026: Lingfield 11:10, 12:15, 12:50, 14:35 and 15:40), with a race
+switcher at the top. Each preview has an exact C&D clock board, simulated
+model race, runner-by-runner cards with write-ups, last-run comments,
+jockey/claimer notes, captured Bet365 PP and model breakdown.
+
+Built by `~/racing-scripts/the_one_preview.py` + `the_one_preview_notes.py`
+into `data/previews/`. The One's pick cards link to their race preview.

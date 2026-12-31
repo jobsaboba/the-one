@@ -168,7 +168,7 @@
 <section class="pcard reveal" aria-label="Exact course and distance clock">
   <div class="section-head">
     <div><div class="kicker">THE CLOCK</div><h3>Fastest exact C&amp;D times</h3></div>
-    <div class="section-sub">Lingfield · Polytrack · 1m 1y (${d.race.distance_yards} yds)</div>
+    <div class="section-sub">${esc(d.race.meeting)} · ${esc(d.race.surface)} · ${esc(d.race.distance)} (${d.race.distance_yards} yds)</div>
   </div>
   ${rows.map((r, i) => `
   <div class="clock-row" style="--d:${i * 120}ms">
@@ -192,7 +192,7 @@
     </div>
   </details>
   <details>
-    <summary>Recent Lingfield 1m 1y winners in the archive (${d.recent_cd_races.length})</summary>
+    <summary>Recent ${esc(d.race.meeting)} ${esc(d.race.distance)} winners in the archive (${d.recent_cd_races.length})</summary>
     <div class="details-body">
       <ul class="recent-list">
         ${d.recent_cd_races.map((r) => `
@@ -201,7 +201,7 @@
       </ul>
     </div>
   </details>
-  <p class="fine">${esc(d.race.track_note)} Raw times are pace-dependent: Yehudi's 2nd here in a slowly run 1:41.73 was a better effort than the bare time suggests.</p>
+  <p class="fine">${esc(d.race.track_note)}${d.race.clock_footnote ? " " + esc(d.race.clock_footnote) : ""}</p>
 </section>`;
   }
 
@@ -370,14 +370,14 @@
     }).join("");
   }
 
-  function runnerHtml(r, maxWin, i) {
+  function runnerHtml(r, maxWin, i, onePickHorse) {
     const pos = r.model.pos;
     const cls = pos === 1 ? " rc-top1" : pos <= 3 ? " rc-top3" : "";
     const w = Math.max(3, Math.round((r.model.win_pct / maxWin) * 100));
     const lr = r.last_run || {};
     const flags = [];
     if (pos === 1) flags.push(`<span class="chip flag">MODEL PICK</span>`);
-    if (r.horse === "Thiscouldbefun") flags.push(`<span class="chip flag-one">THE ONE CLOCK PICK</span>`);
+    if (onePickHorse && r.horse === onePickHorse) flags.push(`<span class="chip flag-one">THE ONE CLOCK PICK</span>`);
     const wtDelta = r.changes.weight_delta;
     const markDelta = r.changes.mark_delta;
     const headgear = (r.headgear || []).join(" + ");
@@ -456,13 +456,14 @@
 
   function runnersHtml(d) {
     const maxWin = Math.max(...d.runners.map((r) => r.model.win_pct || 0));
+    const onePickHorse = d.verdict && d.verdict.one_clock_pick ? d.verdict.one_clock_pick.horse : "";
     return `
 <section class="runner-section" aria-label="Runner by runner">
   <div class="section-head reveal">
     <div><div class="kicker">RUNNER BY RUNNER</div><h3>Predicted order &amp; the evidence</h3></div>
     <div class="section-sub">${d.runners.length} runners · model order</div>
   </div>
-  ${d.runners.map((r, i) => runnerHtml(r, maxWin, i)).join("")}
+  ${d.runners.map((r, i) => runnerHtml(r, maxWin, i, onePickHorse)).join("")}
 </section>`;
   }
 
@@ -497,11 +498,20 @@ ${runnersHtml(d)}
   <div class="section-head">
     <div><div class="kicker">HOW IT WORKS</div><h3>Transparent pre-race model</h3></div>
   </div>
-  <p class="fine" style="font-size:.65rem;color:var(--dim)">Six parts, 100 points: <b>C&amp;D clock (25)</b> exact course/surface/distance time, discounting old clocks, plus C&amp;D wins — 8 runners have no exact C&amp;D clock and are scored only on proven track/trip form. <b>Last run &amp; form (25)</b> result, comment/excuse, recency, last-three form. <b>Mark / weight / claimer (15)</b> from a neutral 6. <b>Jockey / draw / trip (10)</b> retained or returning rider, draw, trip change, first-time headgear. <b>Market (15)</b> odds rank. <b>AW Improvers (10)</b> composite score. Win chances are a softmax illustration, not a betting tissue.</p>
+  <p class="fine" style="font-size:.65rem;color:var(--dim)">Six parts, 100 points: <b>C&amp;D clock (25)</b> exact course/surface/distance time, discounting old clocks, plus C&amp;D wins — ${d.race.runners - d.sources.exact_cd_runners} of ${d.race.runners} runners have no exact C&amp;D clock and are scored only on proven track/trip form. <b>Last run &amp; form (25)</b> result, comment/excuse, recency, last-three form (last-place runs penalised). <b>Mark / weight / claimer (15)</b> from a neutral 6. <b>Jockey / draw / trip (10)</b> retained, returning or new rider, draw, trip change, first-time headgear. <b>Market (15)</b> odds rank. <b>AW Improvers (10)</b> composite score. Win chances are a softmax illustration, not a betting tissue.</p>
   <p class="fine">Archive used: ${d.sources.archive_races} replay races · ${d.sources.archive_runners} runner records · ${d.sources.archive_times} horse-time rows in racing.sqlite (1TB All Info drive). ${d.sources.last_runs_on_video}/${d.race.runners} of today's runners' last runs have a replay in the archive; comments, in-running notes and times are read from that database. Generated ${esc(d.generated_at)}.</p>
 </section>`;
     setupReveal();
     setupSim(d);
+  }
+
+  function renderSwitch(list, currentId) {
+    const sw = $("#raceSwitch");
+    if (!sw) return;
+    if (!list.length) { sw.style.display = "none"; return; }
+    sw.innerHTML = list.map((p) =>
+      `<a class="race-tab ${p.id === currentId ? "on" : ""}" href="?r=${encodeURIComponent(p.id)}"${p.id === currentId ? ' aria-current="page"' : ""}><b>${esc(p.time)}</b><small>${esc(p.meeting)}</small></a>`
+    ).join("");
   }
 
   async function init() {
@@ -511,6 +521,7 @@ ${runnersHtml(d)}
       const list = idx.previews || [];
       let entry = list.find((p) => p.id === wanted) || list.find((p) => p.id === "lingfield-2026-12-31-1110") || list[0];
       if (!entry) throw new Error("No previews published yet");
+      renderSwitch(list, entry.id);
       const d = await fetchJSON(entry.file);
       render(d);
     } catch (e) {
@@ -536,14 +547,14 @@ ${runnersHtml(d)}
     }
     function drawChar(i, y, bright) {
       const ch = glyphs[Math.floor(Math.random() * glyphs.length)];
-      ctx.fillStyle = bright ? "rgba(190,255,215,.9)" : (Math.random() < .15 ? "rgba(134,239,172,.75)" : "rgba(34,197,94,.62)");
+      ctx.fillStyle = bright ? "rgba(238,255,246,1)" : (Math.random() < .22 ? "rgba(167,243,208,.95)" : "rgba(74,222,128,.86)");
       ctx.fillText(ch, i * fontSize, y * fontSize);
     }
     function frame() {
-      ctx.fillStyle = "rgba(1,8,4,.16)";
+      ctx.fillStyle = "rgba(1,8,4,.10)";
       ctx.fillRect(0, 0, w, h);
       for (let i = 0; i < cols; i++) {
-        drawChar(i, drops[i], Math.random() < .08);
+        drawChar(i, drops[i], Math.random() < .10);
         if (drops[i] * fontSize > h && Math.random() > .973) drops[i] = 0;
         drops[i] += 1;
       }
