@@ -41,12 +41,12 @@
 
   function ppHtml(p) {
     if (!p.pp || !p.pp.length) return "";
-    const pills = p.pp.map((m, i) => `<span class="pp-pill">${ord(i + 1)} <b>£${num(m, 2)}</b></span>`).join("");
+    const pills = p.pp.map((m, i) => `<span class="pp-pill">${ord(i + 1)} <b>£${(Number(m) * 0.10).toFixed(2)}</b></span>`).join("");
     return `
 <div class="pp-captured">
-  <h5>Bet365 Position Payout · captured</h5>
+  <h5>Bet365 Position Payout · 10p stake</h5>
   <div class="pp-grid">${pills}</div>
-  <div class="pp-note">£1 total return per finishing position (stake included). ${esc(p.pp_source || "")}</div>
+  <div class="pp-note">10p stake total return per finishing position (stake included). ${esc(p.pp_source || "")}</div>
 </div>`;
   }
 
@@ -209,6 +209,9 @@
 
   /* ---------- simulated model race ---------- */
   function simHtml(d) {
+    // Lanes are listed in cloth-number order; data-idx keeps each runner's predicted finish index.
+    const lanes = d.runners.map((r, i) => ({ r, i, cloth: Number(r.cloth) || i + 1 }))
+      .sort((a, b) => a.cloth - b.cloth || a.i - b.i);
     return `
 <section class="pcard sim-card reveal" id="simCard" aria-label="Simulated model race">
   <div class="section-head">
@@ -220,22 +223,22 @@
     <span class="mono" id="simPct">0%</span>
   </div>
   <div class="sim-lanes" id="simLanes">
-    ${d.runners.map((r, i) => `
-    <div class="lane" data-pos="${i + 1}" data-idx="${i}">
-      <span class="lane-pos">${i + 1}</span>
+    ${lanes.map(({ r, i, cloth }) => `
+    <div class="lane" data-pos="${i + 1}" data-idx="${i}" data-cloth="${cloth}">
+      <span class="lane-pos" title="Cloth #${cloth}">${cloth}</span>
       <span class="lane-name">${esc(r.horse)} <i>${esc(r.odds)}</i></span>
       <div class="lane-track">
         <div class="lane-fill"></div>
-        <span class="lane-runner" title="${esc(r.horse)} — #${esc(r.cloth || i + 1)}"><span class="horse-bob"><span class="horse-frames"><i class="hf hf-a"></i><i class="hf hf-b"></i></span><b class="horse-no">${esc(r.cloth || i + 1)}</b></span></span>
+        <span class="lane-runner" title="${esc(r.horse)} — #${cloth}"><span class="horse-bob"><span class="horse-frames"><i class="hf hf-a"></i><i class="hf hf-b"></i></span><b class="horse-no">${cloth}</b></span></span>
       </div>
     </div>`).join("")}
   </div>
-  <div class="sim-foot">Simulated from the model's ratings — <b>not real footage</b>. Each lane finishes in predicted order; top three pull clear on the numbers.</div>
+  <div class="sim-foot"><b>Not real footage.</b> Lanes are listed by cloth number; horses finish one by one in the model's predicted order, with the gaps scaled to the rating spread.</div>
 </section>`;
   }
 
-  function finishOrderText(d) {
-    return d.runners.slice(0, 3).map((r, i) => `${i + 1} ${r.horse}`).join(" · ");
+  function finishOrderText(d, n = 3) {
+    return d.runners.slice(0, n).map((r, i) => `${ord(i + 1)} #${r.cloth || i + 1} ${r.horse}`).join(" · ");
   }
 
   function setupSim(d) {
@@ -247,7 +250,15 @@
     const lanes = $$(".lane", card);
     if (!lanes.length) return;
     const topRaw = Math.max(...d.runners.map((r) => r.model.raw));
-    const maxDur = 5.7 + (topRaw - Math.min(...d.runners.map((r) => r.model.raw))) * 0.028;
+    const minRaw = Math.min(...d.runners.map((r) => r.model.raw));
+    const spread = Math.max(1e-6, topRaw - minRaw);
+    // Guaranteed staggered finish: 1st home first, then each next runner later.
+    // Blend a rank gap with the rating deficit so close ratings still finish close.
+    const durs = d.runners.map((r, i) => {
+      const q = (topRaw - r.model.raw) / spread;
+      return 4.2 + i * 0.16 + 2.6 * Math.max(0, Math.min(1, q));
+    });
+    const maxDur = Math.max(...durs);
     const stageFor = (p) => {
       if (p <= 0.02) return "AWAY";
       if (p < 0.34) return "3F OUT";
@@ -258,7 +269,7 @@
     };
     const setStage = (p, done) => {
       const s = done ? "FINISH" : stageFor(p);
-      stage.innerHTML = `<b>${s}</b> · ${done ? "predicted order: " + esc(finishOrderText(d)) : "simulated from ratings"}`;
+      stage.innerHTML = `<b>${s}</b> · ${done ? esc(finishOrderText(d, 3)) : "simulated from ratings"}`;
       pct.textContent = Math.round(Math.min(1, p) * 100) + "%";
     };
 
@@ -301,7 +312,6 @@
       // let layout settle before measuring
       requestAnimationFrame(() => {
         requestAnimationFrame(() => {
-          const durs = d.runners.map((r) => 5.7 + (topRaw - r.model.raw) * 0.028);
           const maxX = lanes.map((lane) => {
             const track = $(".lane-track", lane);
             const runner = $(".lane-runner", lane);
@@ -311,19 +321,26 @@
           const tick = (now) => {
             const t = (now - t0) / 1000;
             let leadP = 0;
+            let home = 0;
             lanes.forEach((lane, i) => {
-              const u = Math.min(1, t / durs[i]);
-              const p = 1 - Math.pow(1 - u, 2);
+              const idx = Number(lane.dataset.idx) || 0;
+              const u = Math.min(1, t / durs[idx]);
+              const p = u * u * (3 - 2 * u); // smooth ease-in-out
               const x = p * maxX[i];
               const runner = $(".lane-runner", lane);
               const fill = $(".lane-fill", lane);
               if (runner) runner.style.transform = `translate3d(${x.toFixed(1)}px,0,0)`;
               if (fill) fill.style.width = (p * 100).toFixed(1) + "%";
-              if (i === 0) leadP = p;
-              if (u >= 1) lane.classList.add("done");
+              if (idx === 0) leadP = p;
+              if (u >= 1) { lane.classList.add("done"); home += 1; }
             });
-            setStage(leadP, false);
             if (t < maxDur) {
+              if (leadP >= 1) {
+                stage.innerHTML = `<b>FINISH</b> · ${home}/${lanes.length} home — ${esc(finishOrderText(d, Math.min(home, 3)))}`;
+              } else {
+                setStage(leadP, false);
+              }
+              pct.textContent = Math.round(Math.min(1, t / maxDur) * 100) + "%";
               simRaf = requestAnimationFrame(tick);
             } else {
               lanes.forEach((lane) => lane.classList.add("done"));
