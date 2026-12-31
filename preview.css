@@ -262,8 +262,8 @@ details > summary:hover { border-color: var(--line-strong); }
 .sim-card.finished .lane.done .lane-pos { color: var(--green2); }
 .sim-card.finished .lane.done[data-pos="1"] .lane-pos { color: var(--amber); }
 .horse-place {
-  display: none; position: absolute; right: 100%; top: 50%; transform: translateY(-50%);
-  margin-right: 3px; padding: 2px 5px; border-radius: 6px; white-space: nowrap;
+  display: none; position: absolute; left: 5px; top: 50%; transform: translateY(-50%); z-index: 3;
+  min-width: 22px; padding: 2px 5px; border-radius: 6px; white-space: nowrap; text-align: center;
   font-size: .58rem; font-weight: 900; line-height: 1.15; font-variant-numeric: tabular-nums;
   background: rgba(2,14,8,.94); border: 1px solid var(--line-strong); color: var(--green2);
   box-shadow: 0 1px 4px rgba(0,0,0,.5); pointer-events: none;

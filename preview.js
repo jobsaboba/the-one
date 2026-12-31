@@ -229,11 +229,12 @@
       <span class="lane-name">${esc(r.horse)} <i>${esc(r.odds)}</i></span>
       <div class="lane-track">
         <div class="lane-fill"></div>
-        <span class="lane-runner" title="${esc(r.horse)} — #${cloth}"><b class="horse-place" aria-hidden="true"></b><span class="horse-bob"><span class="horse-frames"><i class="hf hf-a"></i><i class="hf hf-b"></i></span><b class="horse-no">${cloth}</b></span></span>
+        <b class="horse-place" aria-hidden="true"></b>
+        <span class="lane-runner" title="${esc(r.horse)} — #${cloth}"><span class="horse-bob"><span class="horse-frames"><i class="hf hf-a"></i><i class="hf hf-b"></i></span><b class="horse-no">${cloth}</b></span></span>
       </div>
     </div>`).join("")}
   </div>
-  <div class="sim-foot"><b>Not real footage.</b> Lanes are listed by cloth number; as each horse crosses the line, its finishing place appears just to the left of it inside its lane.</div>
+  <div class="sim-foot"><b>Not real footage.</b> Lanes are listed by cloth number; as each horse crosses the line, its finishing place (1st, 2nd, 3rd…) appears at the left of its lane.</div>
 </section>`;
   }
 
