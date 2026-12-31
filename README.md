@@ -1,6 +1,6 @@
 # The One
 
-**All-weather handicaps only. Fastest exact C&D horse — if it is in the top 5 of the betting.**
+**All-weather handicaps only. Fastest exact C&D horse.**
 
 Live app: https://jobsaboba.github.io/the-one/ · Repo: https://github.com/jobsaboba/the-one
 
@@ -12,10 +12,9 @@ Southwell, Chelmsford City, Newcastle, Dundalk):
 1. Look up every declared runner's best recorded time at the **exact same
    course, surface and distance in yards** (`racing.sqlite` → `horse_times`).
 2. Shortest time = fastest. Tie → shortest betting price.
-3. The fastest horse must be in the **top 5 of the betting** (five shortest
-   current prices in the race).
-4. If it is → The One is that horse, one pick per race. If it isn't (or no
-   runner has a C&D time) → no selection in that race.
+3. Fastest time wins the race — **no top-5 / price filter**.
+4. Races with no runner holding an exact C&D time are skipped. One pick per
+   race with a fastest time.
 
 ## Money
 

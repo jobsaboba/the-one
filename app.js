@@ -1,4 +1,4 @@
-/* The One — all-weather handicaps: fastest C&D in the top 5 of the betting */
+/* The One — all-weather handicaps: fastest exact C&D horse */
 (() => {
   "use strict";
 
@@ -228,7 +228,6 @@
     <div class="horse-line">
       <span class="horse-name">${esc(p.horse)}</span>
       ${p.odds ? `<span class="odds">${esc(p.odds)}</span>` : ""}
-      <span class="rank" title="Position in the betting market">${esc(ordinal(p.betting_rank))} in betting</span>
       ${stakeChip}
       ${resultBadge(p)}
       ${retChip}
@@ -269,9 +268,9 @@
 </section>
 ${renderBank(day, b)}
 ${renderSeason()}
-<h3 class="race-title" style="padding:2px 2px 6px;font-weight:800;letter-spacing:.08em;text-transform:uppercase">Selections · fastest C&amp;D in top 5 betting</h3>
+<h3 class="race-title" style="padding:2px 2px 6px;font-weight:800;letter-spacing:.08em;text-transform:uppercase">Selections · fastest exact C&amp;D</h3>
 ${picks.length ? picks.map((p) => renderPick(p, b)).join("")
-  : `<div class="card no-picks">No qualifiers today. A race only qualifies when the runner with the shortest exact course-and-distance time is in the top 5 of the betting market.</div>`}
+  : `<div class="card no-picks">No qualifiers today. A race only qualifies when at least one runner has an exact course-and-distance time; the fastest time wins.</div>`}
 `;
   }
 

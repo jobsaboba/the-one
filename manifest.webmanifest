@@ -1,7 +1,7 @@
 {
   "name": "The One — AW Handicaps",
   "short_name": "The One",
-  "description": "All-weather handicaps: fastest exact C&D horse, in the top 5 of the betting.",
+  "description": "All-weather handicaps: fastest exact C&D horse.",
   "start_url": "./",
   "display": "standalone",
   "background_color": "#020604",
