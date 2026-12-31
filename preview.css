@@ -211,7 +211,7 @@ details > summary:hover { border-color: var(--line-strong); }
 .sim-stage b { color: var(--green2); text-transform: uppercase; letter-spacing: .08em; }
 .sim-card.finished .sim-stage b { color: var(--amber); }
 .sim-lanes { display: flex; flex-direction: column; gap: 4px; }
-.lane { display: grid; grid-template-columns: 19px 96px 1fr; align-items: center; gap: 6px; height: 32px; }
+.lane { display: grid; grid-template-columns: 26px 92px 1fr; align-items: center; gap: 6px; height: 32px; }
 .lane-pos { font-size: .58rem; font-weight: 900; color: var(--faint); text-align: center; font-variant-numeric: tabular-nums; }
 .lane-name { font-size: .65rem; font-weight: 800; color: var(--dim); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .lane-name i { font-style: normal; font-weight: 700; color: var(--faint); margin-left: 2px; }
@@ -261,6 +261,17 @@ details > summary:hover { border-color: var(--line-strong); }
 .lane.done[data-pos="1"] .horse-frames { filter: drop-shadow(0 0 7px rgba(251,191,36,.65)); }
 .sim-card.finished .lane.done .lane-pos { color: var(--green2); }
 .sim-card.finished .lane.done[data-pos="1"] .lane-pos { color: var(--amber); }
+.sim-result { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 10px; padding-top: 9px; border-top: 1px dashed rgba(52,211,153,.18); }
+.sim-result[hidden] { display: none; }
+.res-pill {
+  font-size: .6rem; font-weight: 800; color: var(--dim); border: 1px solid var(--line);
+  background: rgba(0,0,0,.25); border-radius: 999px; padding: 3px 8px; white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+.res-pill b { color: var(--green2); font-weight: 900; margin-right: 3px; }
+.res-pill.res-1 { border-color: rgba(251,191,36,.52); background: rgba(251,191,36,.13); color: #fff3cf; }
+.res-pill.res-1 b { color: var(--amber); }
+.res-pill.res-2 { border-color: var(--line-strong); background: rgba(74,222,128,.11); color: var(--ink); }
 .sim-foot { font-size: .59rem; color: var(--faint); line-height: 1.45; margin-top: 8px; }
 .sim-foot b { color: var(--dim); }
 
@@ -367,16 +378,16 @@ details > summary:hover { border-color: var(--line-strong); }
   .hero-meet { font-size: 1.32rem; }
   .rc-reasons { grid-template-columns: 1fr; }
   .mp-row { grid-template-columns: 104px 1fr 50px; }
-  .lane { grid-template-columns: 16px 104px 1fr; gap: 5px; height: 32px; }
+  .lane { grid-template-columns: 25px 94px 1fr; gap: 5px; height: 32px; }
   .lane-name { font-size: .58rem; }
   .section-sub { display: none; }
 }
 @media (max-width: 400px) {
-  .lane { grid-template-columns: 14px 98px 1fr; gap: 5px; height: 32px; }
+  .lane { grid-template-columns: 24px 92px 1fr; gap: 5px; height: 32px; }
   .lane-name { font-size: .56rem; }
 }
 @media (min-width: 560px) {
-  .lane { grid-template-columns: 22px 132px 1fr; gap: 8px; height: 38px; }
+  .lane { grid-template-columns: 30px 126px 1fr; gap: 8px; height: 38px; }
   .lane-name { font-size: .7rem; }
   .lane-runner { width: 68px; height: 36px; margin-top: -18px; }
   .horse-no { min-width: 19px; height: 17px; font-size: .62rem; }
