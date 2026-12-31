@@ -572,18 +572,20 @@ ${runnersHtml(d)}
     if (!ctx) return;
     const glyphs = "01アイウエオカキクケコサシスセソタチツテトナニヌネノハヒフヘホマミムメモヤユヨラリルレロワン<>+=*";
     const fontSize = 14;
+    const RAIN_BLEED = 34; // canvas extends past both screen edges so the rain always fills the phone
+    const RAIN_SHIFT = 12; // nudge the cascade slightly right
     let cols = 0, drops = [], w = 0, h = 0;
     function resize() {
-      w = canvas.width = window.innerWidth;
+      w = canvas.width = window.innerWidth + RAIN_BLEED * 2;
       h = canvas.height = window.innerHeight;
-      cols = Math.max(1, Math.floor(w / fontSize));
+      cols = Math.max(1, Math.ceil(w / fontSize));
       drops = Array.from({ length: cols }, () => Math.random() * -h / fontSize);
       ctx.font = `${fontSize}px monospace`;
     }
     function drawChar(i, y, bright) {
       const ch = glyphs[Math.floor(Math.random() * glyphs.length)];
       ctx.fillStyle = bright ? "rgba(244,255,249,1)" : (Math.random() < .25 ? "rgba(187,247,208,.98)" : "rgba(96,230,150,.94)");
-      ctx.fillText(ch, i * fontSize, y * fontSize);
+      ctx.fillText(ch, i * fontSize + RAIN_SHIFT, y * fontSize);
     }
     function frame() {
       ctx.fillStyle = "rgba(1,8,4,.07)";
@@ -608,6 +610,8 @@ ${runnersHtml(d)}
       raf = requestAnimationFrame(loop);
     }
     window.addEventListener("resize", resize);
+    window.addEventListener("orientationchange", resize);
+    if (window.visualViewport) window.visualViewport.addEventListener("resize", resize);
     if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
       resize();
       for (let i = 0; i < cols; i++) {
