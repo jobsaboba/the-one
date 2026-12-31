@@ -407,7 +407,7 @@
 
   function runnerHtml(r, maxWin, i, onePickHorse) {
     const pos = r.model.pos;
-    const cls = pos === 1 ? " rc-top1" : pos <= 3 ? " rc-top3" : "";
+    const cls = pos === 1 ? " rc-top1" : pos === 2 ? " rc-top2" : pos === 3 ? " rc-top3" : "";
     const w = Math.max(3, Math.round((r.model.win_pct / maxWin) * 100));
     const lr = r.last_run || {};
     const flags = [];

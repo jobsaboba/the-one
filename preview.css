@@ -129,7 +129,9 @@ button { cursor: pointer; }
   font-weight: 900; font-size: .84rem; color: var(--green2);
   background: rgba(52,211,153,.1); border: 1px solid var(--line); flex: none;
 }
-.p1 .p-rank { background: linear-gradient(135deg,#fde68a,#fbbf24); color: #231703; border-color: #fbbf24; box-shadow: 0 0 14px rgba(251,191,36,.3); }
+.p1 .p-rank { background: linear-gradient(135deg,#7dd3fc,#38bdf8); color: #03131f; border-color: var(--win-blue); box-shadow: 0 0 14px rgba(92,200,255,.34); }
+.p2 .p-rank { background: linear-gradient(135deg,#fef08a,#facc15); color: #221a02; border-color: var(--second-yellow); box-shadow: 0 0 12px rgba(253,224,71,.26); }
+.p3 .p-rank { background: linear-gradient(135deg,#fca5a5,#f87171); color: #2a0505; border-color: var(--third-red); box-shadow: 0 0 12px rgba(255,107,107,.26); }
 .p-name { font-weight: 900; font-size: .92rem; color: var(--ink); line-height: 1.1; }
 .p1 .p-name { font-size: 1.2rem; }
 .p-odds {
@@ -142,7 +144,7 @@ button { cursor: pointer; }
 .p-bar-row { display: flex; align-items: center; gap: 7px; margin-top: 8px; }
 .p-bar { flex: 1; height: 5px; border-radius: 99px; background: rgba(52,211,153,.12); overflow: hidden; }
 .p-bar span { display: block; height: 100%; width: 0; border-radius: inherit; background: linear-gradient(90deg, var(--green), var(--green2)); transition: width .9s cubic-bezier(.2,.85,.25,1) .2s; }
-.p1 .p-bar span { background: linear-gradient(90deg, #fbbf24, #fde68a); }
+.p1 .p-bar span { background: linear-gradient(90deg, #38bdf8, #7dd3fc); }
 .in .p-bar span { width: var(--w); }
 .p-pct { font-size: .58rem; font-weight: 800; color: var(--dim); white-space: nowrap; }
 .p-key { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 7px; }
@@ -301,12 +303,13 @@ details > summary:hover { border-color: var(--line-strong); }
   backdrop-filter: blur(2px);
 }
 .runner-card.rc-top1 {
-  border-color: rgba(251,191,36,.42);
+  border-color: rgba(92,200,255,.45);
   background:
-    radial-gradient(100% 120% at 100% 0%, rgba(251,191,36,.09), transparent 55%),
+    radial-gradient(100% 120% at 100% 0%, rgba(92,200,255,.1), transparent 55%),
     var(--panel);
 }
-.runner-card.rc-top3 { border-color: rgba(74,222,128,.42); }
+.runner-card.rc-top2 { border-color: rgba(253,224,71,.42); }
+.runner-card.rc-top3 { border-color: rgba(255,107,107,.42); }
 .rc-head { display: flex; align-items: center; gap: 9px; }
 .rc-rank {
   width: 34px; height: 34px; border-radius: 10px; flex: none; display: grid; place-items: center;
@@ -314,8 +317,9 @@ details > summary:hover { border-color: var(--line-strong); }
   background: rgba(52,211,153,.08); border: 1px solid var(--line);
   font-variant-numeric: tabular-nums;
 }
-.rc-top3 .rc-rank { border-color: var(--line-strong); background: rgba(74,222,128,.12); }
-.rc-top1 .rc-rank { background: linear-gradient(135deg,#fde68a,#fbbf24); border-color: #fbbf24; color: #231703; box-shadow: 0 0 16px rgba(251,191,36,.28); }
+.rc-top1 .rc-rank { background: linear-gradient(135deg,#7dd3fc,#38bdf8); border-color: var(--win-blue); color: #03131f; box-shadow: 0 0 16px rgba(92,200,255,.32); }
+.rc-top2 .rc-rank { background: linear-gradient(135deg,#fef08a,#facc15); border-color: var(--second-yellow); color: #221a02; box-shadow: 0 0 14px rgba(253,224,71,.26); }
+.rc-top3 .rc-rank { background: linear-gradient(135deg,#fca5a5,#f87171); border-color: var(--third-red); color: #2a0505; box-shadow: 0 0 14px rgba(255,107,107,.26); }
 .rc-title { flex: 1; min-width: 0; }
 .rc-horse { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; font-size: 1.03rem; font-weight: 900; color: var(--ink); line-height: 1.15; }
 .rc-cloth {
