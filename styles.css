@@ -226,7 +226,7 @@ h1, h2, h3, p { margin: 0; }
 .preview-link span { color: var(--dim); font-weight: 700; font-size: .6rem; }
 .preview-link:active { transform: translateY(1px); }
 
-/* section nav: Picks / Replay Room / Previews */
+/* section nav: Picks / Deja Vu / Previews */
 .app-nav { display: flex; gap: 6px; margin: 0 0 10px; }
 .app-nav-link {
   flex: 1; text-align: center; text-decoration: none; padding: 7px 8px 6px; border-radius: 11px;

@@ -1,4 +1,4 @@
-/* Replay Room (inside The One) — AW cards + 1TB archive replays */
+/* Deja Vu (inside The One) — AW cards + 1TB archive replays */
 (() => {
   "use strict";
 
@@ -497,7 +497,7 @@ ${day.races.map((race, ri) => raceCardHtml(race, ri)).join("")}`;
       await loadDay(d, { quiet: true });
     } catch (err) {
       els.sourceNote.textContent = "";
-      els.app.innerHTML = `<div class="card empty"><h2>Replays need the home PC</h2><p>This page can’t reach the local archive server from here. On your home Wi-Fi open <b>http://192.168.0.114:8787/</b> (or <b>http://192.168.0.107:8787/</b>) — Replay Room is built into The One there, with today’s and tomorrow’s cards and the 1TB replays.</p></div>`;
+      els.app.innerHTML = `<div class="card empty"><h2>Replays need the home PC</h2><p>This page can’t reach the local archive server from here. On your home Wi-Fi open <b>http://192.168.0.114:8787/</b> (or <b>http://192.168.0.107:8787/</b>) — Deja Vu is built into The One there, with today’s and tomorrow’s cards and the 1TB replays.</p></div>`;
     }
   }
 

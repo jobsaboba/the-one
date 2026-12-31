@@ -67,22 +67,22 @@ each day (opening = previous close, 1% per pick, Bet365 PP actual when captured)
 31 Dec 2026 picks stay frozen under the original fastest-exact-C&D rule; from
 the next new day The One picks are the preview model's top-rated runners.
 
-## Replay Room (cards + 1TB archive replays)
+## Deja Vu (cards + 1TB archive replays)
 
-The One now has three tabs: **Picks** (`index.html`), **Replay Room**
+The One now has three tabs: **Picks** (`index.html`), **Deja Vu**
 (`replay.html`) and **Previews** (`preview.html`).
 
-Replay Room shows every all-weather card for tomorrow/today/yesterday (or any
+Deja Vu shows every all-weather card for tomorrow/today/yesterday (or any
 available date), each runner with its soft-run / hampered / slow-start / C&D
 tags, and a play triangle that streams the horse's archived races from the 1TB
 drive with all runs listed per horse.
 
-Because the videos live on the local drive, Replay Room's API + video streaming
+Because the videos live on the local drive, Deja Vu's API + video streaming
 are served by the home PC (`~/projects/aw-replays/server.py`, port 8787):
 
 - On the phone at home: **http://192.168.0.114:8787/** or **http://192.168.0.107:8787/**
   (this serves The One itself — all three tabs — with the replay API beside it)
-- On GitHub Pages the tabs still work, but Replay Room shows a "needs the home
+- On GitHub Pages the tabs still work, but Deja Vu shows a "needs the home
   PC" notice since the public site cannot reach the local 1TB archive.
 
 Local server files: `~/projects/aw-replays/` (`server.py`, `start.sh`, README).
