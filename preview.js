@@ -233,8 +233,8 @@
       </div>
     </div>`).join("")}
   </div>
-  <div class="sim-result" id="simResult" hidden></div>
-  <div class="sim-foot"><b>Not real footage.</b> Lanes are listed by cloth number; the race stops when the winner crosses the line and every predicted place is shown below.</div>
+  <ol class="sim-result-list" id="simResult" aria-label="Predicted finishing order" hidden></ol>
+  <div class="sim-foot"><b>Not real footage.</b> Lanes are listed by cloth number; the race stops when the winner crosses the line and every predicted place is listed below.</div>
 </section>`;
   }
 
@@ -271,7 +271,9 @@
     };
     const setStage = (p, done) => {
       const s = done ? "FINISH" : stageFor(p);
-      stage.innerHTML = `<b>${s}</b> · ${done ? esc(finishOrderText(d, 3)) : "simulated from ratings"}`;
+      stage.innerHTML = done
+        ? `<b>FINISH</b> · winner ${esc(finishOrderText(d, 1))}`
+        : `<b>${s}</b> · simulated from ratings`;
       pct.textContent = Math.round(Math.min(1, p) * 100) + "%";
     };
 
@@ -301,7 +303,7 @@
         resultEl.innerHTML = d.runners.map((r, i) => {
           const cloth = r.cloth || i + 1;
           const cls = i === 0 ? " res-1" : i <= 2 ? " res-2" : "";
-          return `<span class="res-pill${cls}"><b>${ord(i + 1)}</b> #${esc(cloth)} ${esc(r.horse)}</span>`;
+          return `<li class="res-row${cls}"><span class="res-place">${ord(i + 1)}</span><span class="res-cloth">#${esc(cloth)}</span><span class="res-name">${esc(r.horse)}</span><span class="res-odds">${esc(r.odds)}</span></li>`;
         }).join("");
         resultEl.hidden = false;
       }
