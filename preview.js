@@ -31,6 +31,24 @@
   };
   const reducedMotion = () => window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
+  function horseSvg(num) {
+    return `<svg class="horse-svg" viewBox="0 0 80 50" aria-hidden="true" focusable="false">
+  <g fill="currentColor">
+    <path d="M15 19 C 7 15, 3 9, 4 2 C 8 7, 12 10, 18 13 Z"/>
+    <path d="M14 22 C 18 13, 34 11, 46 14 C 52 15, 56 19, 56 24 C 50 31, 37 32, 27 31 C 19 30, 13 27, 14 22 Z"/>
+    <path d="M44 15 L 54 3 L 62 5 L 56 20 L 50 24 Z"/>
+    <path d="M58 2 L 66 1 L 73 5 L 76 10 L 72 12 L 66 10 L 62 12 L 56 8 Z"/>
+    <path d="M59 4 L 61 0 L 63 4 Z"/>
+    <path d="M19 27 C 14 33, 9 38, 3 41 L 2 38 C 7 35, 11 31, 14 26 Z"/>
+    <path d="M24 29 C 22 35, 23 40, 26 45 L 23 46 C 19 40, 18 34, 20 28 Z"/>
+    <path d="M48 26 C 54 31, 61 35, 68 38 L 67 41 C 59 38, 52 34, 45 29 Z"/>
+    <path d="M42 29 C 42 35, 40 40, 38 45 L 41 46 C 44 40, 46 35, 46 29 Z"/>
+  </g>
+  <circle cx="34" cy="22" r="12.5" fill="#03140b" stroke="currentColor" stroke-width="2.4"/>
+  <text x="34" y="27" text-anchor="middle" font-size="14" font-weight="900" fill="currentColor" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif">${esc(num)}</text>
+</svg>`;
+  }
+
   async function fetchJSON(path) {
     const res = await fetch(path + "?t=" + Date.now(), { cache: "no-store" });
     if (!res.ok) throw new Error("HTTP " + res.status);
@@ -224,7 +242,7 @@
       <span class="lane-name">${esc(r.horse)} <i>${esc(r.odds)}</i></span>
       <div class="lane-track">
         <div class="lane-fill"></div>
-        <span class="lane-runner" title="${esc(r.horse)}">${esc(r.cloth || i + 1)}</span>
+        <span class="lane-runner" title="${esc(r.horse)} — #${esc(r.cloth || i + 1)}"><span class="horse-bob">${horseSvg(r.cloth || i + 1)}</span></span>
       </div>
     </div>`).join("")}
   </div>
@@ -261,7 +279,7 @@
     };
 
     const reset = () => {
-      card.classList.remove("finished");
+      card.classList.remove("finished", "running");
       lanes.forEach((lane) => {
         lane.classList.remove("done");
         const runner = $(".lane-runner", lane);
@@ -283,6 +301,7 @@
         runner.style.transform = `translate3d(${x}px,0,0)`;
         if (fill) fill.style.width = "100%";
       });
+      card.classList.remove("running");
       card.classList.add("finished");
       setStage(1, true);
       if (btn) btn.disabled = false;
@@ -293,6 +312,7 @@
       cancelAnimationFrame(simRaf);
       if (reducedMotion()) { finishStatic(); return; }
       reset();
+      card.classList.add("running");
       if (btn) { btn.disabled = true; btn.textContent = "Racing…"; }
       // let layout settle before measuring
       requestAnimationFrame(() => {
@@ -323,6 +343,7 @@
               simRaf = requestAnimationFrame(tick);
             } else {
               lanes.forEach((lane) => lane.classList.add("done"));
+              card.classList.remove("running");
               card.classList.add("finished");
               setStage(1, true);
               if (btn) { btn.disabled = false; btn.textContent = "▶ Replay"; }
@@ -547,14 +568,14 @@ ${runnersHtml(d)}
     }
     function drawChar(i, y, bright) {
       const ch = glyphs[Math.floor(Math.random() * glyphs.length)];
-      ctx.fillStyle = bright ? "rgba(238,255,246,1)" : (Math.random() < .22 ? "rgba(167,243,208,.95)" : "rgba(74,222,128,.86)");
+      ctx.fillStyle = bright ? "rgba(244,255,249,1)" : (Math.random() < .25 ? "rgba(187,247,208,.98)" : "rgba(96,230,150,.94)");
       ctx.fillText(ch, i * fontSize, y * fontSize);
     }
     function frame() {
-      ctx.fillStyle = "rgba(1,8,4,.10)";
+      ctx.fillStyle = "rgba(1,8,4,.07)";
       ctx.fillRect(0, 0, w, h);
       for (let i = 0; i < cols; i++) {
-        drawChar(i, drops[i], Math.random() < .10);
+        drawChar(i, drops[i], Math.random() < .12);
         if (drops[i] * fontSize > h && Math.random() > .973) drops[i] = 0;
         drops[i] += 1;
       }
