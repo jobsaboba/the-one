@@ -1,4 +1,6 @@
-/* The One — animated race preview */
+/* The One — animated race preview
+   Horse silhouettes: CC0 public domain (OpenClipart via FreeSVG.org);
+   two-frame gallop sprite generated into icons/horse-sprite.png. */
 (() => {
   "use strict";
 
@@ -30,24 +32,6 @@
     return dt.toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" });
   };
   const reducedMotion = () => window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-
-  function horseSvg(num) {
-    return `<svg class="horse-svg" viewBox="0 0 80 50" aria-hidden="true" focusable="false">
-  <g fill="currentColor">
-    <path d="M15 19 C 7 15, 3 9, 4 2 C 8 7, 12 10, 18 13 Z"/>
-    <path d="M14 22 C 18 13, 34 11, 46 14 C 52 15, 56 19, 56 24 C 50 31, 37 32, 27 31 C 19 30, 13 27, 14 22 Z"/>
-    <path d="M44 15 L 54 3 L 62 5 L 56 20 L 50 24 Z"/>
-    <path d="M58 2 L 66 1 L 73 5 L 76 10 L 72 12 L 66 10 L 62 12 L 56 8 Z"/>
-    <path d="M59 4 L 61 0 L 63 4 Z"/>
-    <path d="M19 27 C 14 33, 9 38, 3 41 L 2 38 C 7 35, 11 31, 14 26 Z"/>
-    <path d="M24 29 C 22 35, 23 40, 26 45 L 23 46 C 19 40, 18 34, 20 28 Z"/>
-    <path d="M48 26 C 54 31, 61 35, 68 38 L 67 41 C 59 38, 52 34, 45 29 Z"/>
-    <path d="M42 29 C 42 35, 40 40, 38 45 L 41 46 C 44 40, 46 35, 46 29 Z"/>
-  </g>
-  <circle cx="34" cy="22" r="12.5" fill="#03140b" stroke="currentColor" stroke-width="2.4"/>
-  <text x="34" y="27" text-anchor="middle" font-size="14" font-weight="900" fill="currentColor" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif">${esc(num)}</text>
-</svg>`;
-  }
 
   async function fetchJSON(path) {
     const res = await fetch(path + "?t=" + Date.now(), { cache: "no-store" });
@@ -242,7 +226,7 @@
       <span class="lane-name">${esc(r.horse)} <i>${esc(r.odds)}</i></span>
       <div class="lane-track">
         <div class="lane-fill"></div>
-        <span class="lane-runner" title="${esc(r.horse)} — #${esc(r.cloth || i + 1)}"><span class="horse-bob">${horseSvg(r.cloth || i + 1)}</span></span>
+        <span class="lane-runner" title="${esc(r.horse)} — #${esc(r.cloth || i + 1)}"><span class="horse-bob"><span class="horse-frames"><i class="hf hf-a"></i><i class="hf hf-b"></i></span><b class="horse-no">${esc(r.cloth || i + 1)}</b></span></span>
       </div>
     </div>`).join("")}
   </div>
