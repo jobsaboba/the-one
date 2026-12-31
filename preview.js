@@ -32,6 +32,10 @@
     return dt.toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" });
   };
   const reducedMotion = () => window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  function todayISO() {
+    const d = new Date();
+    return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
+  }
 
   async function fetchJSON(path) {
     const res = await fetch(path + "?t=" + Date.now(), { cache: "no-store" });
@@ -540,12 +544,15 @@ ${runnersHtml(d)}
     setupSim(d);
   }
 
-  function renderSwitch(list, currentId) {
+  function renderSwitch(list, current) {
     const sw = $("#raceSwitch");
     if (!sw) return;
-    if (!list.length) { sw.style.display = "none"; return; }
-    sw.innerHTML = list.map((p) =>
-      `<a class="race-tab ${p.id === currentId ? "on" : ""}" href="?r=${encodeURIComponent(p.id)}"${p.id === currentId ? ' aria-current="page"' : ""}><b>${esc(p.time)}</b><small>${esc(p.meeting)}</small></a>`
+    const dayList = list
+      .filter((p) => p.date === current.date)
+      .sort((a, b) => String(a.time || "").localeCompare(String(b.time || "")) || String(a.meeting || "").localeCompare(String(b.meeting || "")));
+    if (!dayList.length) { sw.style.display = "none"; return; }
+    sw.innerHTML = dayList.map((p) =>
+      `<a class="race-tab ${p.id === current.id ? "on" : ""}" href="?r=${encodeURIComponent(p.id)}"${p.id === current.id ? ' aria-current="page"' : ""}><b>${esc(p.time)}</b><small>${esc(p.meeting)}</small></a>`
     ).join("");
   }
 
@@ -554,9 +561,19 @@ ${runnersHtml(d)}
       const idx = await fetchJSON("data/previews/index.json");
       const wanted = new URLSearchParams(location.search).get("r");
       const list = idx.previews || [];
-      let entry = list.find((p) => p.id === wanted) || list.find((p) => p.id === "lingfield-2026-12-31-1110") || list[0];
+      let entry = wanted ? list.find((p) => p.id === wanted) : null;
+      if (!entry) {
+        const latestDate = list.reduce((m, p) => (p.date > m ? p.date : m), "");
+        const today = todayISO();
+        const pool = list.filter((p) => p.date === today);
+        const fallback = list.filter((p) => p.date === latestDate);
+        const sorted = (pool.length ? pool : fallback)
+          .slice()
+          .sort((a, b) => String(a.time || "").localeCompare(String(b.time || "")) || String(a.meeting || "").localeCompare(String(b.meeting || "")));
+        entry = sorted[0] || list[0];
+      }
       if (!entry) throw new Error("No previews published yet");
-      renderSwitch(list, entry.id);
+      renderSwitch(list, entry);
       const d = await fetchJSON(entry.file);
       render(d);
     } catch (e) {

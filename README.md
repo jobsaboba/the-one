@@ -51,5 +51,17 @@ switcher at the top. Each preview has an exact C&D clock board, simulated
 model race, runner-by-runner cards with write-ups, last-run comments,
 jockey/claimer notes, captured Bet365 PP and model breakdown.
 
-Built by `~/racing-scripts/the_one_preview.py` + `the_one_preview_notes.py`
-into `data/previews/`. The One's pick cards link to their race preview.
+Built by `~/racing-scripts/the_one_preview.py` (+ `the_one_preview_notes.py`
+for the hand-written 31 Dec 2026 notes) into `data/previews/`. The One's pick
+cards link to their race preview.
+
+Daily automation: `the-one-morning.sh` (07:25, after AW Improvers) runs
+`the_one_preview.py --publish` after `the_one.py --publish`. Every day it builds
+a preview for every race in The One from the AW cards + 1TB archive database,
+with automatic write-ups, C&D evidence, jockey notes and model breakdown, then
+commits and pushes. The 31 Dec 2026 previews keep their curated notes; all
+later days use the automatic generator. The index keeps the latest 60 days.
+
+The bankroll is independent of previews: The One's rolling bank started at
+£10.00 on 31 Dec 2026 and carries forward each day (opening = previous close,
+1% per pick, Bet365 PP actual when captured).
