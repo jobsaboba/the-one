@@ -213,9 +213,16 @@
       ? `<span class="ret" title="Position Payout return">↩ ${money(ret)}</span>` : "";
     const pnlChip = pnl != null
       ? `<span class="pnl ${pnl > 0 ? "up" : pnl < 0 ? "dn" : ""}" title="Settled P/L">${signedMoney(pnl)}</span>` : "";
+    const modelMode = p.pick_mode === "model";
     const gap = p.gap_to_second_s != null ? `${Number(p.gap_to_second_s).toFixed(2)}s clear of 2nd` : (p.timed_runners === 1 ? "only timed runner" : "");
     const cdNote = p.time_date ? ` · set ${esc(p.time_date)}` : "";
     const winsNote = p.cd_wins != null ? ` · ${p.cd_wins} C&D win${p.cd_wins === 1 ? "" : "s"}` : "";
+    const pickClock = p.clock_exact && p.time_txt
+      ? `Exact C&D for the pick: ${esc(p.time_txt)}${p.cd_wins ? ` · ${p.cd_wins} C&D win${p.cd_wins === 1 ? "" : "s"}` : ""}${p.time_date ? ` · set ${esc(p.time_date)}` : ""}`
+      : "No exact C&D clock for the pick";
+    const fastestClock = p.fastest_clock_horse
+      ? `Fastest exact C&D: ${esc(p.fastest_clock_horse)} ${esc(p.fastest_clock_time_txt || "")}${p.fastest_clock_odds ? ` (${esc(p.fastest_clock_odds)})` : ""}${p.fastest_clock_model_pos ? ` · model #${esc(p.fastest_clock_model_pos)}` : ""}`
+      : "No runner has an exact C&D clock in this race";
     const metaBits = [
       p.distance ? `${esc(p.distance)}` : "",
       p.surface ? `${esc(String(p.surface).toLowerCase())}` : "",
@@ -241,11 +248,19 @@
       ${retChip}
       ${pnlChip}
     </div>
+    ${modelMode ? `
+    <div class="time-line">
+      <span class="time-big">${p.model_rating != null ? Number(p.model_rating).toFixed(0) + " rating" : "Model top pick"}</span>
+      <span class="time-sub">${p.model_win_pct != null ? Number(p.model_win_pct).toFixed(1) + "% win chance" : ""} · The One pick</span>
+    </div>
+    ${p.model_writeup ? `<div class="meta-line">${esc(p.model_writeup)}</div>` : ""}
+    <div class="meta-line">${pickClock}</div>
+    <div class="meta-line">${fastestClock}</div>` : `
     <div class="time-line">
       <span class="time-big">${esc(p.time_txt || "")}</span>
       ${gap ? `<span class="time-sub">${esc(gap)}</span>` : ""}
     </div>
-    <div class="meta-line">Exact C&D${winsNote}${cdNote}</div>
+    <div class="meta-line">Exact C&D${winsNote}${cdNote}</div>`}
     <div class="meta-line">${esc(p.trainer || "")}${p.jockey ? ` / ${esc(p.jockey)}` : ""}</div>
     <div class="stake-line">${isNr ? "Non-runner — stake refunded"
       : `${custom ? "£" + Number(bank.unit).toFixed(2) : (p.stake != null ? money(p.stake) : "1%")} stake · 1% of bank`}</div>

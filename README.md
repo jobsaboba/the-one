@@ -1,20 +1,20 @@
 # The One
 
-**All-weather handicaps only. Fastest exact C&D horse.**
+**All-weather handicaps only. The One pick = the preview model's top-rated runner in every race.**
 
 Live app: https://jobsaboba.github.io/the-one/ · Repo: https://github.com/jobsaboba/the-one
 
 ## Rule
 
-For each UK/Ireland all-weather handicap (Wolverhampton, Kempton, Lingfield,
+For every UK/Ireland all-weather handicap (Wolverhampton, Kempton, Lingfield,
 Southwell, Chelmsford City, Newcastle, Dundalk):
 
-1. Look up every declared runner's best recorded time at the **exact same
-   course, surface and distance in yards** (`racing.sqlite` → `horse_times`).
-2. Shortest time = fastest. Tie → shortest betting price.
-3. Fastest time wins the race — **no top-5 / price filter**.
-4. Races with no runner holding an exact C&D time are skipped. One pick per
-   race with a fastest time.
+1. The preview model scores every runner from the AW cards + 1TB archive:
+   C&D clock (25), last run/form (25), mark/weight/claimer (15),
+   jockey/draw/trip (10), market (15), AW Improvers (10).
+2. **The One pick = the model's top-rated runner in the race** (one per race).
+3. Fastest exact C&D is still shown on the preview clock board for context
+   (and was the original rule for the frozen 31 Dec 2026 picks).
 
 ## Money
 
@@ -27,9 +27,9 @@ Southwell, Chelmsford City, Newcastle, Dundalk):
 
 ## Data + automation
 
-- Builder: `~/racing-scripts/the_one.py` (reads AW Improvers cards +
-  `racing.sqlite` `horse_times`; writes `data/<date>.json`, `index.json`,
-  `season.json`; commits & pushes).
+- Builder: `~/racing-scripts/the_one.py` (reads AW Improvers cards + the
+  preview model picks `data/previews/model-picks-<date>.json`; writes
+  `data/<date>.json`, `index.json`, `season.json`; commits & pushes).
 - Morning: `~/.local/bin/the-one-morning.sh` at 07:25 (after AW Improvers).
 - Results: called from `results-refresh.sh` every 30 min after AW Improvers.
 - PP screenshots: drop in `~/Desktop/pp for ace/<date>/`; parsed into
@@ -62,9 +62,10 @@ with automatic write-ups, C&D evidence, jockey notes and model breakdown, then
 commits and pushes. The 31 Dec 2026 previews keep their curated notes; all
 later days use the automatic generator. The index keeps the latest 60 days.
 
-The bankroll is independent of previews: The One's rolling bank started at
-£10.00 on 31 Dec 2026 and carries forward each day (opening = previous close,
-1% per pick, Bet365 PP actual when captured).
+The bankroll: rolling bank started at £10.00 on 31 Dec 2026 and carries forward
+each day (opening = previous close, 1% per pick, Bet365 PP actual when captured).
+31 Dec 2026 picks stay frozen under the original fastest-exact-C&D rule; from
+the next new day The One picks are the preview model's top-rated runners.
 
 ## Replay Room (cards + 1TB archive replays)
 

@@ -103,7 +103,7 @@
     <span class="chip">${esc(race.age)}</span>
   </div>
   <div class="hero-verdict">
-    <div class="verdict-kicker">MODEL VERDICT</div>
+    <div class="verdict-kicker">THE ONE PICK</div>
     <div class="verdict-row">
       <b>${esc(top.horse)}</b>
       <span class="odds">${esc(top.odds)}</span>
@@ -113,9 +113,13 @@
   </div>
   ${oc ? `
   <div class="hero-one">
-    <div><span class="one-badge">THE ONE SAYS</span>Fastest exact C&amp;D: <b>${esc(oc.horse)}</b> — <code>${esc(oc.time_txt)}</code> <span class="muted">(${esc(fmtDate(oc.date))}, ${esc(oc.odds)})</span></div>
-    <div class="hero-one-sub">The clock-only system picks the fastest exact C&amp;D; the preview model rates that runner #${esc(oc.model_pos)} overall. ${clockExact ? `Field has ${d.clock_board.length} runners with an exact C&amp;D clock.` : ""}</div>
-  </div>` : ""}
+    <div><span class="one-badge">THE CLOCK</span>Fastest exact C&amp;D: <b>${esc(oc.horse)}</b> — <code>${esc(oc.time_txt)}</code> <span class="muted">(${esc(fmtDate(oc.date))}, ${esc(oc.odds)})</span></div>
+    <div class="hero-one-sub">${top.horse === oc.horse ? "The clock leader is also the model's #1 — The One pick." : `The One pick is the model's #1; the clock leader is rated #${esc(oc.model_pos)} overall.`} ${clockExact ? `Field has ${d.clock_board.length} runners with an exact C&amp;D clock.` : ""}</div>
+  </div>` : `
+  <div class="hero-one">
+    <div><span class="one-badge">THE CLOCK</span>No exact C&amp;D clock in this race</div>
+    <div class="hero-one-sub">The One pick comes from the model's form, weight, jockey and market read.</div>
+  </div>`}
 </section>`;
   }
 
@@ -415,8 +419,8 @@
     const w = Math.max(3, Math.round((r.model.win_pct / maxWin) * 100));
     const lr = r.last_run || {};
     const flags = [];
-    if (pos === 1) flags.push(`<span class="chip flag">MODEL PICK</span>`);
-    if (onePickHorse && r.horse === onePickHorse) flags.push(`<span class="chip flag-one">THE ONE CLOCK PICK</span>`);
+    if (pos === 1) flags.push(`<span class="chip flag">THE ONE PICK</span>`);
+    if (onePickHorse && r.horse === onePickHorse) flags.push(`<span class="chip flag-one">FASTEST C&amp;D</span>`);
     const wtDelta = r.changes.weight_delta;
     const markDelta = r.changes.mark_delta;
     const headgear = (r.headgear || []).join(" + ");
@@ -537,7 +541,7 @@ ${runnersHtml(d)}
   <div class="section-head">
     <div><div class="kicker">HOW IT WORKS</div><h3>Transparent pre-race model</h3></div>
   </div>
-  <p class="fine" style="font-size:.65rem;color:var(--dim)">Six parts, 100 points: <b>C&amp;D clock (25)</b> exact course/surface/distance time, discounting old clocks, plus C&amp;D wins — ${d.race.runners - d.sources.exact_cd_runners} of ${d.race.runners} runners have no exact C&amp;D clock and are scored only on proven track/trip form. <b>Last run &amp; form (25)</b> result, comment/excuse, recency, last-three form (last-place runs penalised). <b>Mark / weight / claimer (15)</b> from a neutral 6. <b>Jockey / draw / trip (10)</b> retained, returning or new rider, draw, trip change, first-time headgear. <b>Market (15)</b> odds rank. <b>AW Improvers (10)</b> composite score. Win chances are a softmax illustration, not a betting tissue.</p>
+  <p class="fine" style="font-size:.65rem;color:var(--dim)"><b>The One pick</b> is the model's top-rated runner in the race; the clock board and fastest exact C&amp;D are shown for context. Six parts, 100 points: <b>C&amp;D clock (25)</b> exact course/surface/distance time, discounting old clocks, plus C&amp;D wins — ${d.race.runners - d.sources.exact_cd_runners} of ${d.race.runners} runners have no exact C&amp;D clock and are scored only on proven track/trip form. <b>Last run &amp; form (25)</b> result, comment/excuse, recency, last-three form (last-place runs penalised). <b>Mark / weight / claimer (15)</b> from a neutral 6. <b>Jockey / draw / trip (10)</b> retained, returning or new rider, draw, trip change, first-time headgear. <b>Market (15)</b> odds rank. <b>AW Improvers (10)</b> composite score. Win chances are a softmax illustration, not a betting tissue.</p>
   <p class="fine">Archive used: ${d.sources.archive_races} replay races · ${d.sources.archive_runners} runner records · ${d.sources.archive_times} horse-time rows in racing.sqlite (1TB All Info drive). ${d.sources.last_runs_on_video}/${d.race.runners} of today's runners' last runs have a replay in the archive; comments, in-running notes and times are read from that database. Generated ${esc(d.generated_at)}.</p>
 </section>`;
     setupReveal();

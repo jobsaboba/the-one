@@ -1,6 +1,6 @@
 /* The One — app shell cache + always-fresh data */
-const CACHE = "the-one-v19";
-const SHELL = ["./", "./index.html", "./styles.css?v=8", "./app.js?v=7", "./preview.html", "./preview.css?v=11", "./preview.js?v=12", "./replay.html", "./replay.css?v=1", "./replays.js?v=1", "./icons/horse-sprite.png?v=1", "./manifest.webmanifest", "./icons/icon-192.png?v=3", "./icons/icon-512.png?v=3"];
+const CACHE = "the-one-v20";
+const SHELL = ["./", "./index.html", "./styles.css?v=8", "./app.js?v=8", "./preview.html", "./preview.css?v=11", "./preview.js?v=13", "./replay.html", "./replay.css?v=1", "./replays.js?v=1", "./icons/horse-sprite.png?v=1", "./manifest.webmanifest", "./icons/icon-192.png?v=3", "./icons/icon-512.png?v=3"];
 
 self.addEventListener("install", (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => c.addAll(SHELL)).then(() => self.skipWaiting()));
