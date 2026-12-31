@@ -2,7 +2,7 @@
   "app": "the-one",
   "date": "2026-12-31",
   "date_long": "Thursday 31 December 2026",
-  "generated_at": "2026-12-31T11:46:10+00:00",
+  "generated_at": "2026-12-31T13:01:33+00:00",
   "source": "AW Improvers cards + The One preview model (archive DB)",
   "rule": "The One pick = preview model top-rated runner in every AW handicap",
   "race_count": 6,
@@ -42,13 +42,13 @@
         0.5
       ],
       "pp_source": "actual",
-      "pp_mult": null,
-      "pos": null,
-      "res": "PENDING",
-      "sp": "",
-      "sp_dec": null,
-      "return": null,
-      "pnl": null,
+      "pp_mult": 2.8,
+      "pos": 1,
+      "res": "WIN",
+      "sp": "3/1",
+      "sp_dec": 4.0,
+      "return": 0.28,
+      "pnl": 0.18,
       "pick_mode": "model",
       "model_rank": 1,
       "model_rating": 100.0,
@@ -61,7 +61,8 @@
       "fastest_clock_date": "2025-10-27",
       "fastest_clock_odds": "20/1",
       "fastest_clock_model_pos": 5,
-      "stake": 0.1
+      "stake": 0.1,
+      "_mult": 2.8
     },
     {
       "race_id": 955908,
@@ -95,13 +96,13 @@
         2.5
       ],
       "pp_source": "actual",
-      "pp_mult": null,
-      "pos": null,
-      "res": "PENDING",
-      "sp": "",
-      "sp_dec": null,
-      "return": null,
-      "pnl": null,
+      "pp_mult": 0.0,
+      "pos": 5,
+      "res": "LOSE",
+      "sp": "16/1",
+      "sp_dec": 17.0,
+      "return": 0.0,
+      "pnl": -0.1,
       "pick_mode": "model",
       "model_rank": 1,
       "model_rating": 100.0,
@@ -114,7 +115,8 @@
       "fastest_clock_date": "2022-06-06",
       "fastest_clock_odds": "7/2",
       "fastest_clock_model_pos": 1,
-      "stake": 0.1
+      "stake": 0.1,
+      "_mult": 0.0
     },
     {
       "race_id": 955909,
@@ -149,13 +151,13 @@
         1.1
       ],
       "pp_source": "actual",
-      "pp_mult": null,
-      "pos": null,
-      "res": "PENDING",
-      "sp": "",
-      "sp_dec": null,
-      "return": null,
-      "pnl": null,
+      "pp_mult": 0.0,
+      "pos": 5,
+      "res": "LOSE",
+      "sp": "10/1",
+      "sp_dec": 11.0,
+      "return": 0.0,
+      "pnl": -0.1,
       "pick_mode": "model",
       "model_rank": 1,
       "model_rating": 100.0,
@@ -168,7 +170,8 @@
       "fastest_clock_date": "2026-11-24",
       "fastest_clock_odds": "10/1",
       "fastest_clock_model_pos": 2,
-      "stake": 0.1
+      "stake": 0.1,
+      "_mult": 0.0
     },
     {
       "race_id": 955912,
@@ -333,17 +336,17 @@
   ],
   "bank": {
     "open": 10.0,
-    "now": 10.0,
-    "pl": 0.0,
+    "now": 9.98,
+    "pl": -0.02,
     "unit": 0.1,
     "staked": 0.6,
-    "returned": 0.0,
-    "pending": 6,
-    "settled": 0,
-    "wins": 0,
+    "returned": 0.28,
+    "pending": 3,
+    "settled": 3,
+    "wins": 1,
     "places": 0,
-    "losses": 0,
-    "actual_bets": 0,
+    "losses": 2,
+    "actual_bets": 3,
     "proxy_bets": 0,
     "start": "2026-12-31",
     "start_amt": 10.0,
@@ -352,7 +355,7 @@
   "counts": {
     "races": 6,
     "picks": 6,
-    "pending": 6,
-    "settled": 0
+    "pending": 3,
+    "settled": 3
   }
 }
