@@ -42,3 +42,11 @@ Southwell, Chelmsford City, Newcastle, Dundalk):
   dark green panels.
 - `data/` — published day files, `index.json`, `season.json`.
 - `sw.js`, `manifest.webmanifest`, `icons/`.
+
+## Race preview (demo)
+
+`preview.html?r=lingfield-2026-12-31-1110` — animated pre-race preview for the
+Lingfield 11:10 on 31 Dec 2026: exact C&D clock board, simulated model race,
+runner-by-runner animations with write-ups, last-run comments, jockey/claimer
+notes and model breakdown. Built by `~/racing-scripts/the_one_preview.py` into
+`data/previews/`. The One's daily pick cards link to a preview when one exists.

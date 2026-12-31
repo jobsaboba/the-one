@@ -1,0 +1,2230 @@
+{
+ "app": "the-one-preview",
+ "id": "lingfield-2026-12-31-1110",
+ "generated_at": "2026-12-31T09:11:22+00:00",
+ "race": {
+  "date": "2026-12-31",
+  "date_long": "Thursday 31 December 2026",
+  "time": "11:10",
+  "meeting": "Lingfield",
+  "name": "Midnite, Building The Future Of Betting Handicap",
+  "class": "6",
+  "age": "3YO plus",
+  "distance": "1m 1y",
+  "distance_yards": 1761,
+  "surface": "Polytrack",
+  "going": "Standard",
+  "runners": 12,
+  "verdict_sl": "YEHUDI wasn't ideally placed when narrowly denied here earlier this month and has the assistance of Billy Loughnane once more. He makes most appeal. Chapman's Peak and Ernie Mccrew rate the principal dangers.",
+  "track_note": "Winning times at Lingfield 1m 1y have clustered around 1:36.1–1:37.5 recently, with the Dec 20 race a slowly run 1:41.73. Winners have come both from the front and from off the pace — no clear draw bias."
+ },
+ "sources": {
+  "archive_races": 661,
+  "archive_runners": 6493,
+  "archive_times": 17413,
+  "last_runs_on_video": 11,
+  "exact_cd_runners": 4,
+  "cards": "AW Improvers cards (Sporting Life)",
+  "pp": "Bet365 Position Payout screenshots, 31 Dec 2026",
+  "built_by": "~/racing-scripts/the_one_preview.py"
+ },
+ "recent_cd_races": [
+  {
+   "date": "2026-12-26",
+   "time": "14:35",
+   "winning_time": "1m 36.80s",
+   "winner": "National History (USA)",
+   "comment": "made all, ridden over 2f out, kept on well inside final furlong, cosily"
+  },
+  {
+   "date": "2026-12-26",
+   "time": "11:15",
+   "winning_time": "1m 36.60s",
+   "winner": "Madame De Sevigne (IRE)",
+   "comment": "towards rear, ridden over 2f out, headway to lead inside final furlong, ran on well inside final 110yds"
+  },
+  {
+   "date": "2026-12-20",
+   "time": "14:33",
+   "winning_time": "1m 41.73s",
+   "winner": "San Juanito",
+   "comment": "led, headed but remained prominent over 5f out, shaken up and hampered over 2f out, soon headway, all out towards finish, led post, just prevailed"
+  },
+  {
+   "date": "2026-12-14",
+   "time": "15:12",
+   "winning_time": "1m 37.16s",
+   "winner": "Ernie Mccrew (IRE)",
+   "comment": "chased leader, pushed along and led over 2f out, ridden over 1f out, kept on strongly inside final furlong, strongly pressed near finish, just held on"
+  },
+  {
+   "date": "2026-12-14",
+   "time": "14:42",
+   "winning_time": "1m 36.60s",
+   "winner": "Blue Hill",
+   "comment": "midfield, pushed along and headway 2f out, ridden over 1f out, strong run inside inside final furlong to lead near finish"
+  },
+  {
+   "date": "2026-12-14",
+   "time": "12:12",
+   "winning_time": "1m 37.13s",
+   "winner": "Cloak Of Power (IRE)",
+   "comment": "chased leader, shaken up to press leader 2f out, ridden and forced sustained duel over 1f out, kept on and led 110yds out, always doing enough near finish"
+  },
+  {
+   "date": "2026-11-24",
+   "time": "14:08",
+   "winning_time": "1m 36.14s",
+   "winner": "Nordic Norm",
+   "comment": "raced wide early, made all, pushed along well over 1f out, ridden and faced challenge 1f out, stayed on gamely, always holding on"
+  },
+  {
+   "date": "2026-11-22",
+   "time": "13:55",
+   "winning_time": "1m 36.86s",
+   "winner": "Lady Milton",
+   "comment": "led early, prominent, led again over 1f out, clear inside final furlong, reduced lead towards finish but always looked liked holding on"
+  },
+  {
+   "date": "2026-11-21",
+   "time": "15:05",
+   "winning_time": "1m 37.48s",
+   "winner": "The Anthony Gover",
+   "comment": "slowly into stride, soon mid-division, headway over 2f out, led over 1f out, ridden and ran on well inside final furlong"
+  },
+  {
+   "date": "2026-11-21",
+   "time": "11:00",
+   "winning_time": "1m 38.03s",
+   "winner": "Honey Dale (IRE)",
+   "comment": "led early, prominent, led again over 1f out, driven inside final furlong, hard pressed close home, just prevailed"
+  }
+ ],
+ "verdict": {
+  "pick": "Yehudi",
+  "line": "Hard-luck runner-up over C&D 11 days ago; Billy Loughnane back on board. The model's narrow pick.",
+  "one_clock_pick": {
+   "horse": "Thiscouldbefun",
+   "odds": "20/1",
+   "time_txt": "1m 36.37s",
+   "date": "2025-10-27",
+   "model_pos": 5
+  }
+ },
+ "clock_board": [
+  {
+   "horse": "Thiscouldbefun",
+   "time_sec": 96.37,
+   "time_txt": "1m 36.37s",
+   "date": "2025-10-27",
+   "wins": 1,
+   "odds": "20/1",
+   "gap_s": 0.0
+  },
+  {
+   "horse": "Ernie Mccrew",
+   "time_sec": 97.16,
+   "time_txt": "1m 37.16s",
+   "date": "2026-12-14",
+   "wins": 2,
+   "odds": "5/1",
+   "gap_s": 0.79
+  },
+  {
+   "horse": "Cephalus",
+   "time_sec": 97.35,
+   "time_txt": "1m 37.35s",
+   "date": "2024-03-29",
+   "wins": 3,
+   "odds": "7/1",
+   "gap_s": 0.98
+  },
+  {
+   "horse": "Amber Honey",
+   "time_sec": 97.97,
+   "time_txt": "1m 37.97s",
+   "date": "2026-09-12",
+   "wins": 1,
+   "odds": "33/1",
+   "gap_s": 1.6
+  }
+ ],
+ "no_clock": [
+  {
+   "horse": "Yehudi",
+   "odds": "4/1",
+   "note": "2nd over C&D 11d ago, beaten a nose in a slowly run race (1:41.73); no winning C&D clock"
+  },
+  {
+   "horse": "Chapman's Peak",
+   "odds": "10/3",
+   "note": "Won here over 7f (Dec 9, 1:24.66) and won at 1m at Kempton (Oct 2025); no C&D form on record"
+  },
+  {
+   "horse": "Pimentel",
+   "odds": "6/1",
+   "note": "3rd over 7f here 22d ago (neck behind Chapman's Peak); steps up 1f to 1m today"
+  },
+  {
+   "horse": "Viviana",
+   "odds": "16/1",
+   "note": "7th over C&D 17d ago, 5.75L behind Ernie Mccrew; still a maiden"
+  },
+  {
+   "horse": "Rey De La Batalla",
+   "odds": "8/1",
+   "note": "Close 2nd over C&D on Nov 24; 2 course wins and 2 distance wins"
+  },
+  {
+   "horse": "Dark Brunette",
+   "odds": "12/1",
+   "note": "No C&D form; steps up from 7f, still a maiden after 8 runs"
+  },
+  {
+   "horse": "Penfolds Grange",
+   "odds": "25/1",
+   "note": "10th of 12 over C&D on Nov 24; slowly away and lost touch"
+  },
+  {
+   "horse": "Pints In Peace",
+   "odds": "33/1",
+   "note": "Dual 7f winner earlier in the year; steps up to 1m today from 6f"
+  }
+ ],
+ "runners": [
+  {
+   "horse": "Yehudi",
+   "slug": "yehudi",
+   "cloth": 3,
+   "draw": 3,
+   "age": 4,
+   "odds": "4/1",
+   "odds_dec": 5.0,
+   "odds_rank": 2,
+   "jockey": "Billy Loughnane",
+   "jockey_claim": 0,
+   "jockey_status": "retained",
+   "jockey_note": "Billy Loughnane retains the ride — also won on him at Wolverhampton in October.",
+   "trainer": "D M Loughnane",
+   "weight": "9-10",
+   "weight_lbs": 136,
+   "official_rating": 63,
+   "headgear": [
+    "Tongue strap",
+    "Visor"
+   ],
+   "form": "316442",
+   "days": 11,
+   "timeform_stars": 5,
+   "history": {
+    "course_distance_wins": 0,
+    "course_wins": 0,
+    "distance_wins": 0
+   },
+   "grade_label": "Live improver",
+   "aw_score": 32,
+   "aw_commentary": "Won at Wolverhampton in October and back to that sort of form when creditable second of 6 in handicap over C&D 11 days ago. Shortlist material.",
+   "aw_factors": [
+    {
+     "kind": "note",
+     "label": "Hard-luck story",
+     "points": 26,
+     "detail": "“denied” and closed late"
+    },
+    {
+     "kind": "form",
+     "label": "Runner-up last time",
+     "points": 4,
+     "detail": "Beaten but close last time"
+    },
+    {
+     "kind": "form",
+     "label": "Recent run",
+     "points": 2,
+     "detail": "11 days ago"
+    }
+   ],
+   "last_run": {
+    "date": "2026-12-20",
+    "days_ago": 11,
+    "course": "Lingfield",
+    "distance": "1m 1y",
+    "going": "Standard",
+    "result": "2nd",
+    "position": 2,
+    "runners": 6,
+    "odds": "9/2",
+    "weight": "9-8",
+    "bha": 63,
+    "comment": "Keen in fifth, shaken up over 2f out, soon switched left for clear run, kept on well and headway inside final furlong, led narrowly towards finish, headed post, just denied",
+    "jockey": "Billy Loughnane",
+    "has_video": true
+   },
+   "changes": {
+    "mark": "Same mark (OR 63)",
+    "weight": "2lb heavier",
+    "trip": "Same trip",
+    "class": "Same class (Cl6)",
+    "mark_delta": 0,
+    "weight_delta": 2,
+    "trip_delta_f": -0.0
+   },
+   "clock": {
+    "exact": false,
+    "time_sec": null,
+    "time_txt": null,
+    "date": null,
+    "wins": 0,
+    "gap_s": null,
+    "age_days": null,
+    "note": "2nd over C&D 11d ago, beaten a nose in a slowly run race (1:41.73); no winning C&D clock"
+   },
+   "pp": [
+    2.8,
+    1.4,
+    0.8,
+    0.5
+   ],
+   "pp_source": "Bet365 PP captured (My Bets 08:33–08:40)",
+   "model": {
+    "raw": 66.2,
+    "parts": [
+     {
+      "key": "clock",
+      "label": "C&D clock",
+      "score": 12.0,
+      "max": 25
+     },
+     {
+      "key": "form",
+      "label": "Last run & form",
+      "score": 19.2,
+      "max": 25
+     },
+     {
+      "key": "handicap",
+      "label": "Mark / weight / claimer",
+      "score": 4.5,
+      "max": 15
+     },
+     {
+      "key": "setup",
+      "label": "Jockey / draw / trip",
+      "score": 7.5,
+      "max": 10
+     },
+     {
+      "key": "market",
+      "label": "Market",
+      "score": 13.0,
+      "max": 15
+     },
+     {
+      "key": "aw",
+      "label": "AW Improvers",
+      "score": 10.0,
+      "max": 10
+     }
+    ],
+    "detail": {
+     "form_note": "Last run 2nd/6 at Lingfield (11d ago); form 316442",
+     "position_pts": 9.0,
+     "excuse_pts": 6.0,
+     "recency_pts": 3.0,
+     "recent_form_pts": 1.2,
+     "mark_pts": 0.0,
+     "weight_pts": -1.5,
+     "claim_pts": 0.0,
+     "jockey_pts": 3.0,
+     "draw_pts": 2.5,
+     "trip_pts": 2.0,
+     "headgear_pts": 0.0
+    },
+    "pos": 1,
+    "index": 100.0,
+    "win_pct": 32.8
+   },
+   "writeup": "Hard-luck runner-up over C&D 11 days ago; Billy Loughnane back on board. The model's narrow pick.",
+   "why": [
+    "Beaten a nose over this exact C&D 11 days ago after switching for a clear run — only hard-luck flag in the field.",
+    "Slowly run race (1:41.73) means the bare time understates him; runner-up effort was a clear step back to best.",
+    "Billy Loughnane back aboard (won on him at Wolverhampton in Oct); draw 3; top AW Improvers score (32).",
+    "Same trip and same mark (OR 63) — 2lb heavier than last time but still well treated on his October win."
+   ],
+   "against": [
+    "Still 0 course wins and 0 C&D wins — has found one too good here.",
+    "No exact C&D winning time on record; exposed to a stronger early pace than the Dec 20 crawl.",
+    "Only 1 win from his last 6 starts; can race keenly."
+   ],
+   "result_label": "Top pick"
+  },
+  {
+   "horse": "Ernie Mccrew",
+   "slug": "ernie-mccrew",
+   "cloth": 9,
+   "draw": 11,
+   "age": 3,
+   "odds": "5/1",
+   "odds_dec": 6.0,
+   "odds_rank": 3,
+   "jockey": "S C Cronin",
+   "jockey_claim": 3,
+   "jockey_status": "retained",
+   "jockey_note": "S C Cronin retains the ride; his 3lb claim eases the 4lb rise.",
+   "trainer": "J S Moore",
+   "weight": "9-3",
+   "weight_lbs": 129,
+   "official_rating": 57,
+   "headgear": [
+    "Cheek pieces"
+   ],
+   "form": "631791",
+   "days": 17,
+   "timeform_stars": 3,
+   "history": {
+    "course_distance_wins": 2,
+    "course_wins": 0,
+    "distance_wins": 0
+   },
+   "grade_label": "Watch",
+   "aw_score": 16,
+   "aw_commentary": "Posted career best when winning 11-runner handicap over C&D 17 days ago, all out. 3 lb rise will make life tougher but he must be respected.",
+   "aw_factors": [
+    {
+     "kind": "note",
+     "label": "Late headway / kept on",
+     "points": 7,
+     "detail": "kept on"
+    },
+    {
+     "kind": "course",
+     "label": "Proven C&D winner",
+     "points": 3,
+     "detail": "2 course-and-distance wins"
+    },
+    {
+     "kind": "form",
+     "label": "Won last time",
+     "points": 3,
+     "detail": "Last-start winner"
+    },
+    {
+     "kind": "note",
+     "label": "In contention",
+     "points": 2,
+     "detail": "chased leader, pressed"
+    },
+    {
+     "kind": "form",
+     "label": "Recent run",
+     "points": 2,
+     "detail": "17 days ago"
+    },
+    {
+     "kind": "class",
+     "label": "Class / handicap mark",
+     "points": -1,
+     "detail": "OR 53 → 57 (+4)"
+    }
+   ],
+   "last_run": {
+    "date": "2026-12-14",
+    "days_ago": 17,
+    "course": "Lingfield",
+    "distance": "1m 1y",
+    "going": "Standard",
+    "result": "1st",
+    "position": 1,
+    "runners": 11,
+    "odds": "18/1",
+    "weight": "9-1",
+    "bha": 53,
+    "comment": "Chased leader, pushed along and led over 2f out, ridden over 1f out, kept on strongly inside final furlong, strongly pressed near finish, just held on",
+    "jockey": "S C Cronin",
+    "has_video": true
+   },
+   "changes": {
+    "mark": "OR 57 (+4 vs last time)",
+    "weight": "2lb heavier",
+    "trip": "Same trip",
+    "class": "Same class (Cl6)",
+    "mark_delta": 4,
+    "weight_delta": 2,
+    "trip_delta_f": -0.0
+   },
+   "clock": {
+    "exact": true,
+    "time_sec": 97.16,
+    "time_txt": "1m 37.16s",
+    "date": "2026-12-14",
+    "wins": 2,
+    "gap_s": 0.79,
+    "age_days": 17,
+    "note": "Best exact C&D: 1m 37.16s on 2026-12-14 · 2 C&D win(s)"
+   },
+   "pp": null,
+   "pp_source": "",
+   "model": {
+    "raw": 65.7,
+    "parts": [
+     {
+      "key": "clock",
+      "label": "C&D clock",
+      "score": 22.84,
+      "max": 25
+     },
+     {
+      "key": "form",
+      "label": "Last run & form",
+      "score": 18.5,
+      "max": 25
+     },
+     {
+      "key": "handicap",
+      "label": "Mark / weight / claimer",
+      "score": 2.0,
+      "max": 15
+     },
+     {
+      "key": "setup",
+      "label": "Jockey / draw / trip",
+      "score": 4.0,
+      "max": 10
+     },
+     {
+      "key": "market",
+      "label": "Market",
+      "score": 12.0,
+      "max": 15
+     },
+     {
+      "key": "aw",
+      "label": "AW Improvers",
+      "score": 6.36,
+      "max": 10
+     }
+    ],
+    "detail": {
+     "form_note": "Last run 1st/11 at Lingfield (17d ago); form 631791",
+     "position_pts": 11.0,
+     "excuse_pts": 3.0,
+     "recency_pts": 2.0,
+     "recent_form_pts": 2.5,
+     "mark_pts": -4.0,
+     "weight_pts": -1.5,
+     "claim_pts": 1.5,
+     "jockey_pts": 3.0,
+     "draw_pts": -1.0,
+     "trip_pts": 2.0,
+     "headgear_pts": 0.0
+    },
+    "pos": 2,
+    "index": 99.2,
+    "win_pct": 31.2
+   },
+   "writeup": "Career-best C&D win 17 days ago in 1:37.16; fastest recent clock in the race, but 4lb higher and stall 11.",
+   "why": [
+    "Won over this exact C&D 17 days ago in 1:37.16, all out; 2-time C&D winner.",
+    "Fastest exact C&D clock among recent winners in the field (only Thiscouldbefun's 14-month-old 1:36.37 is quicker).",
+    "S C Cronin keeps the ride and his 3lb claim; AW score 16."
+   ],
+   "against": [
+    "4lb higher in the weights for that win (OR 53 → 57); 2lb more on his back today.",
+    "Drawn wide in stall 11; won all out off a career-low mark last time.",
+    "Hard to repeat a career best from 2lb higher and a wider gate."
+   ],
+   "result_label": "Main danger"
+  },
+  {
+   "horse": "Chapman's Peak",
+   "slug": "chapmans-peak",
+   "cloth": 4,
+   "draw": 1,
+   "age": 3,
+   "odds": "10/3",
+   "odds_dec": 4.333,
+   "odds_rank": 1,
+   "jockey": "K Shoemark",
+   "jockey_claim": 0,
+   "jockey_status": "back",
+   "jockey_note": "K Shoemark back on — rode him to the Lingfield 7f win on Dec 9 (Rowan Scott rode the Newcastle win).",
+   "trainer": "E A L Dunlop",
+   "weight": "9-10",
+   "weight_lbs": 136,
+   "official_rating": 64,
+   "headgear": [],
+   "form": "230811",
+   "days": 12,
+   "timeform_stars": 4,
+   "history": {
+    "course_distance_wins": 0,
+    "course_wins": 1,
+    "distance_wins": 1
+   },
+   "grade_label": "Watch",
+   "aw_score": 17,
+   "aw_commentary": "Exploited a career-low mark when taking 12-runner handicap at this course (7f) earlier this month and followed up at Newcastle (7f) 12 days ago. Remains feasibly handicapped and looks sure to go well again.",
+   "aw_factors": [
+    {
+     "kind": "note",
+     "label": "Late headway / kept on",
+     "points": 7,
+     "detail": "stayed on"
+    },
+    {
+     "kind": "form",
+     "label": "Won last time",
+     "points": 3,
+     "detail": "Last-start winner"
+    },
+    {
+     "kind": "note",
+     "label": "In contention",
+     "points": 2,
+     "detail": "challenged, led"
+    },
+    {
+     "kind": "form",
+     "label": "Recent run",
+     "points": 2,
+     "detail": "12 days ago"
+    },
+    {
+     "kind": "weight",
+     "label": "Weight carried",
+     "points": 2,
+     "detail": "9-10 today vs 9-11 last time (-1lb)"
+    },
+    {
+     "kind": "course",
+     "label": "Proven at course/distance",
+     "points": 1,
+     "detail": "1 course win; 1 distance win"
+    }
+   ],
+   "last_run": {
+    "date": "2026-12-19",
+    "days_ago": 12,
+    "course": "Newcastle",
+    "distance": "7f 14y",
+    "going": "Standard",
+    "result": "1st",
+    "position": 1,
+    "runners": 10,
+    "odds": "5/1",
+    "weight": "9-11",
+    "bha": 62,
+    "comment": "Tracked leaders, led approaching 2f out and pushed along, soon challenged, stayed on gamely final furlong to just prevail",
+    "jockey": "Rowan Scott",
+    "has_video": true
+   },
+   "changes": {
+    "mark": "OR 64 (+2 vs last time)",
+    "weight": "1lb lighter",
+    "trip": "Up 0.94f",
+    "class": "Same class (Cl6)",
+    "mark_delta": 2,
+    "weight_delta": -1,
+    "trip_delta_f": 0.94
+   },
+   "clock": {
+    "exact": false,
+    "time_sec": null,
+    "time_txt": null,
+    "date": null,
+    "wins": 0,
+    "gap_s": null,
+    "age_days": null,
+    "note": "Won here over 7f (Dec 9, 1:24.66) and won at 1m at Kempton (Oct 2025); no C&D form on record"
+   },
+   "pp": [
+    5.2,
+    2.0,
+    1.2,
+    0.8
+   ],
+   "pp_source": "Bet365 PP captured (My Bets 08:33–08:40)",
+   "model": {
+    "raw": 63.09,
+    "parts": [
+     {
+      "key": "clock",
+      "label": "C&D clock",
+      "score": 9.0,
+      "max": 25
+     },
+     {
+      "key": "form",
+      "label": "Last run & form",
+      "score": 22.0,
+      "max": 25
+     },
+     {
+      "key": "handicap",
+      "label": "Mark / weight / claimer",
+      "score": 6.0,
+      "max": 15
+     },
+     {
+      "key": "setup",
+      "label": "Jockey / draw / trip",
+      "score": 5.5,
+      "max": 10
+     },
+     {
+      "key": "market",
+      "label": "Market",
+      "score": 14.0,
+      "max": 15
+     },
+     {
+      "key": "aw",
+      "label": "AW Improvers",
+      "score": 6.59,
+      "max": 10
+     }
+    ],
+    "detail": {
+     "form_note": "Last run 1st/10 at Newcastle (12d ago); form 230811",
+     "position_pts": 11.0,
+     "excuse_pts": 3.0,
+     "recency_pts": 3.0,
+     "recent_form_pts": 5.0,
+     "mark_pts": -1.5,
+     "weight_pts": 1.5,
+     "claim_pts": 0.0,
+     "jockey_pts": 2.0,
+     "draw_pts": 2.5,
+     "trip_pts": 1.0,
+     "headgear_pts": 0.0
+    },
+    "pos": 3,
+    "index": 95.3,
+    "win_pct": 24.0
+   },
+   "writeup": "Two wins on the bounce over 7f, favourite, draw 1 and Shoemark back on. The only question is 1m.",
+   "why": [
+    "Won last two: Lingfield 7f on Dec 9 (1:24.66) and Newcastle 7f on Dec 19 — both game, on the lead or close to it.",
+    "K Shoemark back aboard — rode him to the Lingfield win; draw 1; 1lb lighter than last time.",
+    "Won over 1m at Kempton in Oct 2025 so the trip is within range; 3yo remains feasibly handicapped (OR 64).",
+    "Market favourite (10/3); AW Improvers score 17."
+   ],
+   "against": [
+    "Steps back up from 7f to 1m; no recent 1m form and no exact C&D clock.",
+    "Mark up 2lb to 64 after back-to-back wins.",
+    "Was on a long losing run before this month's hot streak — form could be fragile."
+   ],
+   "result_label": "Main danger"
+  },
+  {
+   "horse": "Cephalus",
+   "slug": "cephalus",
+   "cloth": 7,
+   "draw": 8,
+   "age": 7,
+   "odds": "7/1",
+   "odds_dec": 8.0,
+   "odds_rank": 5,
+   "jockey": "Joey Haynes",
+   "jockey_claim": 0,
+   "jockey_status": "retained",
+   "jockey_note": "Joey Haynes retains the ride.",
+   "trainer": "C Banham",
+   "weight": "9-7",
+   "weight_lbs": 133,
+   "official_rating": 60,
+   "headgear": [
+    "Blinkers"
+   ],
+   "form": "089008",
+   "days": 17,
+   "timeform_stars": 3,
+   "history": {
+    "course_distance_wins": 3,
+    "course_wins": 0,
+    "distance_wins": 0
+   },
+   "grade_label": "Watch",
+   "aw_score": 12,
+   "aw_commentary": "Three-time C&D winner who shaped as if better for the run, back from 5 months off, when 3 lengths eighth of 11 to Ernie Mccrew in handicap over C&D 17 days ago. Can make presence felt.",
+   "aw_factors": [
+    {
+     "kind": "note",
+     "label": "Slow start, late headway but never dangerous",
+     "points": 6,
+     "detail": "“slowly away” + “never nearer”"
+    },
+    {
+     "kind": "weight",
+     "label": "Weight carried",
+     "points": 4,
+     "detail": "9-7 today vs 9-9 last time (-2lb)"
+    },
+    {
+     "kind": "course",
+     "label": "Proven C&D winner",
+     "points": 3,
+     "detail": "3 course-and-distance wins"
+    },
+    {
+     "kind": "form",
+     "label": "Recent run",
+     "points": 2,
+     "detail": "17 days ago"
+    },
+    {
+     "kind": "form",
+     "label": "Well down the field",
+     "points": -3,
+     "detail": "8th/11 last time"
+    }
+   ],
+   "last_run": {
+    "date": "2026-12-14",
+    "days_ago": 17,
+    "course": "Lingfield",
+    "distance": "1m 1y",
+    "going": "Standard",
+    "result": "8th",
+    "position": 8,
+    "runners": 11,
+    "odds": "3/1",
+    "weight": "9-9",
+    "bha": 60,
+    "comment": "Slowly away, in rear, some headway 2f out, no impression until stayed on inside final furlong, never nearer",
+    "jockey": "Joey Haynes",
+    "has_video": true
+   },
+   "changes": {
+    "mark": "Same mark (OR 60)",
+    "weight": "2lb lighter",
+    "trip": "Same trip",
+    "class": "Same class (Cl6)",
+    "mark_delta": 0,
+    "weight_delta": -2,
+    "trip_delta_f": -0.0
+   },
+   "clock": {
+    "exact": true,
+    "time_sec": 97.35,
+    "time_txt": "1m 37.35s",
+    "date": "2024-03-29",
+    "wins": 3,
+    "gap_s": 0.98,
+    "age_days": 1007,
+    "note": "Best exact C&D: 1m 37.35s on 2024-03-29 · 3 C&D win(s)"
+   },
+   "pp": [
+    2.8,
+    1.4,
+    0.8,
+    0.5
+   ],
+   "pp_source": "Bet365 PP captured (My Bets 08:33–08:40)",
+   "model": {
+    "raw": 45.51,
+    "parts": [
+     {
+      "key": "clock",
+      "label": "C&D clock",
+      "score": 19.56,
+      "max": 25
+     },
+     {
+      "key": "form",
+      "label": "Last run & form",
+      "score": -1.0,
+      "max": 25
+     },
+     {
+      "key": "handicap",
+      "label": "Mark / weight / claimer",
+      "score": 7.5,
+      "max": 15
+     },
+     {
+      "key": "setup",
+      "label": "Jockey / draw / trip",
+      "score": 6.0,
+      "max": 10
+     },
+     {
+      "key": "market",
+      "label": "Market",
+      "score": 8.0,
+      "max": 15
+     },
+     {
+      "key": "aw",
+      "label": "AW Improvers",
+      "score": 5.45,
+      "max": 10
+     }
+    ],
+    "detail": {
+     "form_note": "Last run 8th/11 at Lingfield (17d ago); form 089008",
+     "position_pts": 0.0,
+     "excuse_pts": -3.0,
+     "recency_pts": 2.0,
+     "recent_form_pts": 0.0,
+     "mark_pts": 0.0,
+     "weight_pts": 1.5,
+     "claim_pts": 0.0,
+     "jockey_pts": 3.0,
+     "draw_pts": 1.0,
+     "trip_pts": 2.0,
+     "headgear_pts": 0.0
+    },
+    "pos": 4,
+    "index": 68.7,
+    "win_pct": 4.1
+   },
+   "writeup": "Three-time C&D winner who should be sharper on his second run back; slow starts are the worry.",
+   "why": [
+    "Three-time exact C&D winner (best 1:37.35, Mar 2024) — the most C&D-proven horse in the field.",
+    "2lb lighter than last run; second start back after a five-month absence should be sharper.",
+    "Joey Haynes retains; blinkers on; AW score 12."
+   ],
+   "against": [
+    "Beaten 8th of 11 as 3/1 favourite in Ernie Mccrew's race 17 days ago — slowly away and never nearer.",
+    "Form 089008; best C&D clock is more than two years old.",
+    "Habitually misses the break in a race with a likely stronger pace."
+   ],
+   "result_label": "Place contender"
+  },
+  {
+   "horse": "Thiscouldbefun",
+   "slug": "thiscouldbefun",
+   "cloth": 6,
+   "draw": 10,
+   "age": 4,
+   "odds": "20/1",
+   "odds_dec": 21.0,
+   "odds_rank": 9,
+   "jockey": "Millie Wonnacott",
+   "jockey_claim": 5,
+   "jockey_status": "booked",
+   "jockey_note": "Millie Wonnacott (5lb claimer) is booked.",
+   "trainer": "J S Moore",
+   "weight": "9-9",
+   "weight_lbs": 135,
+   "official_rating": 62,
+   "headgear": [
+    "Cheek pieces"
+   ],
+   "form": "014650",
+   "days": 63,
+   "timeform_stars": 2,
+   "history": {
+    "course_distance_wins": 1,
+    "course_wins": 0,
+    "distance_wins": 0
+   },
+   "grade_label": "Thin case",
+   "aw_score": -8,
+   "aw_commentary": "C&D winner who got back on scoreboard at Salisbury in August. Been more miss than hit since, however.",
+   "aw_factors": [
+    {
+     "kind": "course",
+     "label": "Proven C&D winner",
+     "points": 3,
+     "detail": "1 course-and-distance win"
+    },
+    {
+     "kind": "class",
+     "label": "Class / handicap mark",
+     "points": 2,
+     "detail": "OR 63 → 62 (-1)"
+    },
+    {
+     "kind": "form",
+     "label": "Well down the field",
+     "points": -3,
+     "detail": "14th/14 last time"
+    },
+    {
+     "kind": "form",
+     "label": "Long layoff",
+     "points": -4,
+     "detail": "63 days since last run"
+    },
+    {
+     "kind": "note",
+     "label": "Weakened / one pace",
+     "points": -6,
+     "detail": "weakened"
+    }
+   ],
+   "last_run": {
+    "date": "2026-10-29",
+    "days_ago": 63,
+    "course": "Bath",
+    "distance": "1m",
+    "going": "Soft (Heavy in places)",
+    "result": "14th",
+    "position": 14,
+    "runners": 14,
+    "odds": "11/1",
+    "weight": "9-7",
+    "bha": 63,
+    "comment": "Held up behind leaders, ridden and weakened over 2f out",
+    "jockey": "",
+    "has_video": false
+   },
+   "changes": {
+    "mark": "OR 62 (-1 vs last time)",
+    "weight": "2lb heavier",
+    "trip": "Same trip",
+    "class": "Same class (Cl6)",
+    "mark_delta": -1,
+    "weight_delta": 2,
+    "trip_delta_f": 0.0
+   },
+   "clock": {
+    "exact": true,
+    "time_sec": 96.37,
+    "time_txt": "1m 36.37s",
+    "date": "2025-10-27",
+    "wins": 1,
+    "gap_s": 0.0,
+    "age_days": 430,
+    "note": "Best exact C&D: 1m 36.37s on 2025-10-27 · 1 C&D win(s)"
+   },
+   "pp": [
+    18.0,
+    8.0,
+    3.5,
+    2.1
+   ],
+   "pp_source": "The One captured PP (My Bets 08:31–08:34)",
+   "model": {
+    "raw": 37.05,
+    "parts": [
+     {
+      "key": "clock",
+      "label": "C&D clock",
+      "score": 24.64,
+      "max": 25
+     },
+     {
+      "key": "form",
+      "label": "Last run & form",
+      "score": -3.0,
+      "max": 25
+     },
+     {
+      "key": "handicap",
+      "label": "Mark / weight / claimer",
+      "score": 8.5,
+      "max": 15
+     },
+     {
+      "key": "setup",
+      "label": "Jockey / draw / trip",
+      "score": 2.0,
+      "max": 10
+     },
+     {
+      "key": "market",
+      "label": "Market",
+      "score": 4.0,
+      "max": 15
+     },
+     {
+      "key": "aw",
+      "label": "AW Improvers",
+      "score": 0.91,
+      "max": 10
+     }
+    ],
+    "detail": {
+     "form_note": "Last run on soft/heavy turf at Bath (14th) — forgiven; back on AW",
+     "position_pts": 0.0,
+     "excuse_pts": 0.0,
+     "recency_pts": -3.0,
+     "recent_form_pts": 0.0,
+     "mark_pts": 1.5,
+     "weight_pts": -1.5,
+     "claim_pts": 2.5,
+     "jockey_pts": 0.0,
+     "draw_pts": 0.0,
+     "trip_pts": 2.0,
+     "headgear_pts": 0.0
+    },
+    "pos": 5,
+    "index": 56.0,
+    "win_pct": 1.8
+   },
+   "writeup": "The One's clock pick — fastest exact C&D on record (1m 36.37s) — but it is 14 months old and he was tailed off on soft turf 63 days ago.",
+   "why": [
+    "Fastest exact C&D time in the field: 1m 36.37s (won here 27 Oct 2025) — only 4 runners have an exact C&D clock.",
+    "20/1 outsider with a 5lb claimer taking 5lb off; OR 62 (−1lb); cheekpieces retained.",
+    "Last run was on soft/heavy turf at Bath (14th) and can be excused; back on Polytrack where he has a C&D win."
+   ],
+   "against": [
+    "63-day break; the clock is from 14 months ago and there is no recent AW run to back it up.",
+    "Tailed off last time (14th of 14, weakened) — AW score −8, 'Thin case'.",
+    "Draw 10 and a 5lb claimer booked; needs to prove he retains the ability."
+   ],
+   "result_label": "Place contender"
+  },
+  {
+   "horse": "Amber Honey",
+   "slug": "amber-honey",
+   "cloth": 12,
+   "draw": 5,
+   "age": 4,
+   "odds": "33/1",
+   "odds_dec": 34.0,
+   "odds_rank": 11,
+   "jockey": "Nicola Currie",
+   "jockey_claim": 0,
+   "jockey_status": "new",
+   "jockey_note": "Nicola Currie takes over from Rhys Clutterbuck.",
+   "trainer": "P Phelan",
+   "weight": "8-13",
+   "weight_lbs": 125,
+   "official_rating": 52,
+   "headgear": [
+    "Cheek pieces"
+   ],
+   "form": "941990",
+   "days": 22,
+   "timeform_stars": 1,
+   "history": {
+    "course_distance_wins": 1,
+    "course_wins": 0,
+    "distance_wins": 0
+   },
+   "grade_label": "Watch",
+   "aw_score": 12,
+   "aw_commentary": "Got off the mark for her new yard over C&D in September but hasn't scaled same heights since. Cheekpieces back on. Makes limited appeal.",
+   "aw_factors": [
+    {
+     "kind": "weight",
+     "label": "Weight carried",
+     "points": 6,
+     "detail": "8-13 today vs 9-7 last time (-8lb)"
+    },
+    {
+     "kind": "note",
+     "label": "Slow start",
+     "points": 4,
+     "detail": "“slowly into stride”"
+    },
+    {
+     "kind": "course",
+     "label": "Proven C&D winner",
+     "points": 3,
+     "detail": "1 course-and-distance win"
+    },
+    {
+     "kind": "class",
+     "label": "Class / handicap mark",
+     "points": 2,
+     "detail": "OR 53 → 52 (-1)"
+    },
+    {
+     "kind": "form",
+     "label": "Well down the field",
+     "points": -3,
+     "detail": "11th/13 last time"
+    }
+   ],
+   "last_run": {
+    "date": "2026-12-09",
+    "days_ago": 22,
+    "course": "Kempton",
+    "distance": "1m",
+    "going": "Standard / Slow",
+    "result": "11th",
+    "position": 11,
+    "runners": 13,
+    "odds": "40/1",
+    "weight": "9-7",
+    "bha": 53,
+    "comment": "Slowly into stride, always rear division",
+    "jockey": "Rhys Clutterbuck",
+    "has_video": true
+   },
+   "changes": {
+    "mark": "OR 52 (-1 vs last time)",
+    "weight": "8lb lighter",
+    "trip": "Same trip",
+    "class": "Same class (Cl6)",
+    "mark_delta": -1,
+    "weight_delta": -8,
+    "trip_delta_f": 0.0
+   },
+   "clock": {
+    "exact": true,
+    "time_sec": 97.97,
+    "time_txt": "1m 37.97s",
+    "date": "2026-09-12",
+    "wins": 1,
+    "gap_s": 1.6,
+    "age_days": 110,
+    "note": "Best exact C&D: 1m 37.97s on 2026-09-12 · 1 C&D win(s)"
+   },
+   "pp": null,
+   "pp_source": "",
+   "model": {
+    "raw": 35.05,
+    "parts": [
+     {
+      "key": "clock",
+      "label": "C&D clock",
+      "score": 18.6,
+      "max": 25
+     },
+     {
+      "key": "form",
+      "label": "Last run & form",
+      "score": -3.0,
+      "max": 25
+     },
+     {
+      "key": "handicap",
+      "label": "Mark / weight / claimer",
+      "score": 9.0,
+      "max": 15
+     },
+     {
+      "key": "setup",
+      "label": "Jockey / draw / trip",
+      "score": 3.0,
+      "max": 10
+     },
+     {
+      "key": "market",
+      "label": "Market",
+      "score": 2.0,
+      "max": 15
+     },
+     {
+      "key": "aw",
+      "label": "AW Improvers",
+      "score": 5.45,
+      "max": 10
+     }
+    ],
+    "detail": {
+     "form_note": "Last run 11th/13 at Kempton (22d ago); form 941990",
+     "position_pts": -2.0,
+     "excuse_pts": -3.0,
+     "recency_pts": 2.0,
+     "recent_form_pts": 0.0,
+     "mark_pts": 1.5,
+     "weight_pts": 1.5,
+     "claim_pts": 0.0,
+     "jockey_pts": 0.0,
+     "draw_pts": 1.0,
+     "trip_pts": 2.0,
+     "headgear_pts": 0.0
+    },
+    "pos": 6,
+    "index": 52.9,
+    "win_pct": 1.5
+   },
+   "writeup": "8lb weight drop and a September C&D win on her CV, but recent form is poor and she keeps missing the break.",
+   "why": [
+    "Exact C&D winner on Sep 12 (1:37.97) — one of only four with an exact C&D clock.",
+    "8lb lighter than last run (8-13 vs 9-7) and OR 52; cheekpieces back on; AW score 12."
+   ],
+   "against": [
+    "Tailed off 11th of 13 at Kempton 22 days ago at 40/1 — slowly away, always rear.",
+    "Form since the C&D win is 9-9-0; new rider Nicola Currie.",
+    "33/1 outsider; slow starts are a recurring comment."
+   ],
+   "result_label": "Outside chance"
+  },
+  {
+   "horse": "Pimentel",
+   "slug": "pimentel",
+   "cloth": 11,
+   "draw": 9,
+   "age": 3,
+   "odds": "6/1",
+   "odds_dec": 7.0,
+   "odds_rank": 4,
+   "jockey": "Jack Doughty",
+   "jockey_claim": 0,
+   "jockey_status": "retained",
+   "jockey_note": "Jack Doughty retains the ride — has ridden him on his last two starts.",
+   "trainer": "M P Tregoning",
+   "weight": "9-2",
+   "weight_lbs": 128,
+   "official_rating": 56,
+   "headgear": [],
+   "form": "623763",
+   "days": 22,
+   "timeform_stars": 3,
+   "history": {
+    "course_distance_wins": 0,
+    "course_wins": 0,
+    "distance_wins": 0
+   },
+   "grade_label": "Thin case",
+   "aw_score": -6,
+   "aw_commentary": "Posted a personal best when neck third of 12 to Chapman's Peak in handicap at this course (7f) 22 days ago. Should appreciate this longer trip and must enter calculations.",
+   "aw_factors": [
+    {
+     "kind": "weight",
+     "label": "Weight carried",
+     "points": 4,
+     "detail": "9-2 today vs 9-4 last time (-2lb)"
+    },
+    {
+     "kind": "form",
+     "label": "Third last time",
+     "points": 2,
+     "detail": "Placed last time"
+    },
+    {
+     "kind": "note",
+     "label": "Never involved",
+     "points": -12,
+     "detail": "never nearer"
+    }
+   ],
+   "last_run": {
+    "date": "2026-12-09",
+    "days_ago": 22,
+    "course": "Lingfield",
+    "distance": "7f 1y",
+    "going": "Standard",
+    "result": "3rd",
+    "position": 3,
+    "runners": 12,
+    "odds": "11/1",
+    "weight": "9-4",
+    "bha": 55,
+    "comment": "Held up in rear, ridden 2f out, kept on final furlong, went third towards finish, never nearer",
+    "jockey": "Jack Doughty",
+    "has_video": true
+   },
+   "changes": {
+    "mark": "OR 56 (+1 vs last time)",
+    "weight": "2lb lighter",
+    "trip": "Up 1f",
+    "class": "Same class (Cl6)",
+    "mark_delta": 1,
+    "weight_delta": -2,
+    "trip_delta_f": 1.0
+   },
+   "clock": {
+    "exact": false,
+    "time_sec": null,
+    "time_txt": null,
+    "date": null,
+    "wins": 0,
+    "gap_s": null,
+    "age_days": null,
+    "note": "3rd over 7f here 22d ago (neck behind Chapman's Peak); steps up 1f to 1m today"
+   },
+   "pp": null,
+   "pp_source": "",
+   "model": {
+    "raw": 34.56,
+    "parts": [
+     {
+      "key": "clock",
+      "label": "C&D clock",
+      "score": 6.0,
+      "max": 25
+     },
+     {
+      "key": "form",
+      "label": "Last run & form",
+      "score": 7.2,
+      "max": 25
+     },
+     {
+      "key": "handicap",
+      "label": "Mark / weight / claimer",
+      "score": 6.0,
+      "max": 15
+     },
+     {
+      "key": "setup",
+      "label": "Jockey / draw / trip",
+      "score": 4.0,
+      "max": 10
+     },
+     {
+      "key": "market",
+      "label": "Market",
+      "score": 10.0,
+      "max": 15
+     },
+     {
+      "key": "aw",
+      "label": "AW Improvers",
+      "score": 1.36,
+      "max": 10
+     }
+    ],
+    "detail": {
+     "form_note": "Last run 3rd/12 at Lingfield (22d ago); form 623763",
+     "position_pts": 7.0,
+     "excuse_pts": -3.0,
+     "recency_pts": 2.0,
+     "recent_form_pts": 1.2,
+     "mark_pts": -1.5,
+     "weight_pts": 1.5,
+     "claim_pts": 0.0,
+     "jockey_pts": 3.0,
+     "draw_pts": 0.0,
+     "trip_pts": 1.0,
+     "headgear_pts": 0.0
+    },
+    "pos": 7,
+    "index": 52.2,
+    "win_pct": 1.4
+   },
+   "writeup": "Career-best third behind Chapman's Peak last month and steps up to 1m; place claims if he travels better.",
+   "why": [
+    "Career-best 3rd over 7f here 22 days ago, beaten a neck by Chapman's Peak; kept on well.",
+    "Steps up 1f to 1m which connections will hope suits; 2lb lighter than last run; Jack Doughty retains.",
+    "Consistent form figures (623763); AW notes he 'should appreciate this longer trip'."
+   ],
+   "against": [
+    "Held up in rear and 'never nearer' last time — needs to be closer in the run.",
+    "No wins at this course or trip and no exact C&D clock; AW score −6, 'Thin case'.",
+    "Draw 9; 6/1 chance needs the step up in trip to unlock improvement."
+   ],
+   "result_label": "Outside chance"
+  },
+  {
+   "horse": "Viviana",
+   "slug": "viviana",
+   "cloth": 10,
+   "draw": 7,
+   "age": 3,
+   "odds": "16/1",
+   "odds_dec": 17.0,
+   "odds_rank": 8,
+   "jockey": "Callum Shepherd",
+   "jockey_claim": 0,
+   "jockey_status": "new",
+   "jockey_note": "Callum Shepherd takes over from S D Bowen.",
+   "trainer": "C Johnston",
+   "weight": "9-3",
+   "weight_lbs": 129,
+   "official_rating": 57,
+   "headgear": [
+    "Cheek pieces"
+   ],
+   "form": "762947",
+   "days": 17,
+   "timeform_stars": 2,
+   "history": {
+    "course_distance_wins": 0,
+    "course_wins": 0,
+    "distance_wins": 0
+   },
+   "grade_label": "Thin case",
+   "aw_score": 2,
+   "aw_commentary": "Remains a maiden and ran just respectably when seventh of 12 in handicap over C&D 17 days ago. Application of first-time cheekpieces needs to bring about improvement.",
+   "aw_factors": [
+    {
+     "kind": "weight",
+     "label": "Weight carried",
+     "points": 4,
+     "detail": "9-3 today vs 9-7 last time (-4lb)"
+    },
+    {
+     "kind": "class",
+     "label": "Class / handicap mark",
+     "points": 2,
+     "detail": "OR 59 → 57 (-2)"
+    },
+    {
+     "kind": "form",
+     "label": "Recent run",
+     "points": 2,
+     "detail": "17 days ago"
+    },
+    {
+     "kind": "note",
+     "label": "Weakened / one pace",
+     "points": -6,
+     "detail": "plugged on"
+    }
+   ],
+   "last_run": {
+    "date": "2026-12-14",
+    "days_ago": 17,
+    "course": "Lingfield",
+    "distance": "1m 1y",
+    "going": "Standard",
+    "result": "7th",
+    "position": 7,
+    "runners": 12,
+    "odds": "28/1",
+    "weight": "9-7",
+    "bha": 59,
+    "comment": "Rear of midfield, ridden 2f out, plugged on inside final furlong",
+    "jockey": "S D Bowen",
+    "has_video": true
+   },
+   "changes": {
+    "mark": "OR 57 (-2 vs last time)",
+    "weight": "4lb lighter",
+    "trip": "Same trip",
+    "class": "Same class (Cl6)",
+    "mark_delta": -2,
+    "weight_delta": -4,
+    "trip_delta_f": -0.0
+   },
+   "clock": {
+    "exact": false,
+    "time_sec": null,
+    "time_txt": null,
+    "date": null,
+    "wins": 0,
+    "gap_s": null,
+    "age_days": null,
+    "note": "7th over C&D 17d ago, 5.75L behind Ernie Mccrew; still a maiden"
+   },
+   "pp": [
+    13.0,
+    5.5,
+    2.5,
+    1.6
+   ],
+   "pp_source": "Bet365 PP captured (My Bets 08:33–08:40)",
+   "model": {
+    "raw": 33.18,
+    "parts": [
+     {
+      "key": "clock",
+      "label": "C&D clock",
+      "score": 6.0,
+      "max": 25
+     },
+     {
+      "key": "form",
+      "label": "Last run & form",
+      "score": 4.5,
+      "max": 25
+     },
+     {
+      "key": "handicap",
+      "label": "Mark / weight / claimer",
+      "score": 10.5,
+      "max": 15
+     },
+     {
+      "key": "setup",
+      "label": "Jockey / draw / trip",
+      "score": 4.0,
+      "max": 10
+     },
+     {
+      "key": "market",
+      "label": "Market",
+      "score": 5.0,
+      "max": 15
+     },
+     {
+      "key": "aw",
+      "label": "AW Improvers",
+      "score": 3.18,
+      "max": 10
+     }
+    ],
+    "detail": {
+     "form_note": "Last run 7th/12 at Lingfield (17d ago); form 762947",
+     "position_pts": 1.0,
+     "excuse_pts": 1.5,
+     "recency_pts": 2.0,
+     "recent_form_pts": 0.0,
+     "mark_pts": 3.0,
+     "weight_pts": 1.5,
+     "claim_pts": 0.0,
+     "jockey_pts": 0.0,
+     "draw_pts": 1.0,
+     "trip_pts": 2.0,
+     "headgear_pts": 1.0
+    },
+    "pos": 8,
+    "index": 50.1,
+    "win_pct": 1.2
+   },
+   "writeup": "Drops 4lb and tries first-time cheekpieces; needs a step forward after a modest C&D effort.",
+   "why": [
+    "4lb lighter than last run (9-3 vs 9-7); OR 57 (−2).",
+    "First-time cheekpieces and a new rider in Callum Shepherd — yard trying something new.",
+    "Some minor placed form in her record (762947)."
+   ],
+   "against": [
+    "Still a maiden; 7th of 12 over C&D 17 days ago, 5.75L behind Ernie Mccrew.",
+    "Plugged on from rear; no exact C&D clock and AW score 2.",
+    "Outsider at 16/1; headgear is a speculative move."
+   ],
+   "result_label": "Outside chance"
+  },
+  {
+   "horse": "Rey De La Batalla",
+   "slug": "rey-de-la-batalla",
+   "cloth": 1,
+   "draw": 6,
+   "age": 5,
+   "odds": "8/1",
+   "odds_dec": 9.0,
+   "odds_rank": 6,
+   "jockey": "Paddy Bradley",
+   "jockey_claim": 0,
+   "jockey_status": "retained",
+   "jockey_note": "Paddy Bradley retains the ride (Harry Davies rode the C&D 2nd on Nov 24).",
+   "trainer": "S Dow",
+   "weight": "9-12",
+   "weight_lbs": 138,
+   "official_rating": 65,
+   "headgear": [],
+   "form": "909428",
+   "days": 21,
+   "timeform_stars": 3,
+   "history": {
+    "course_distance_wins": 0,
+    "course_wins": 2,
+    "distance_wins": 2
+   },
+   "grade_label": "Thin case",
+   "aw_score": -10,
+   "aw_commentary": "Course winner who has dropped down the weights and returned to form when close second over C&D last month. Not in same form latest, though, and percentage call is to look elsewhere.",
+   "aw_factors": [
+    {
+     "kind": "form",
+     "label": "Recent run",
+     "points": 2,
+     "detail": "21 days ago"
+    },
+    {
+     "kind": "course",
+     "label": "Proven at course/distance",
+     "points": 1,
+     "detail": "2 course wins; 2 distance wins"
+    },
+    {
+     "kind": "class",
+     "label": "Class / handicap mark",
+     "points": -2,
+     "detail": "Class rise Cl5 → Cl6; OR 66 → 65 (-1)"
+    },
+    {
+     "kind": "weight",
+     "label": "Weight carried",
+     "points": -2,
+     "detail": "9-12 today vs 9-8 last time (+4lb)"
+    },
+    {
+     "kind": "form",
+     "label": "Well down the field",
+     "points": -3,
+     "detail": "8th/14 last time"
+    },
+    {
+     "kind": "note",
+     "label": "Weakened / one pace",
+     "points": -6,
+     "detail": "weakened"
+    }
+   ],
+   "last_run": {
+    "date": "2026-12-10",
+    "days_ago": 21,
+    "course": "Chelmsford City",
+    "distance": "7f 162y",
+    "going": "Standard",
+    "result": "8th",
+    "position": 8,
+    "runners": 14,
+    "odds": "5/1",
+    "weight": "9-8",
+    "bha": 66,
+    "comment": "Chased leader, contested lead after 2f, ridden to lead 2f out, headed and weakened inside final furlong",
+    "jockey": "Paddy Bradley",
+    "has_video": true
+   },
+   "changes": {
+    "mark": "OR 65 (-1 vs last time)",
+    "weight": "4lb heavier",
+    "trip": "Up 0.27f",
+    "class": "Cl6 (up from Cl5)",
+    "mark_delta": -1,
+    "weight_delta": 4,
+    "trip_delta_f": 0.27
+   },
+   "clock": {
+    "exact": false,
+    "time_sec": null,
+    "time_txt": null,
+    "date": null,
+    "wins": 0,
+    "gap_s": null,
+    "age_days": null,
+    "note": "Close 2nd over C&D on Nov 24; 2 course wins and 2 distance wins"
+   },
+   "pp": null,
+   "pp_source": "",
+   "model": {
+    "raw": 31.65,
+    "parts": [
+     {
+      "key": "clock",
+      "label": "C&D clock",
+      "score": 12.0,
+      "max": 25
+     },
+     {
+      "key": "form",
+      "label": "Last run & form",
+      "score": 0.2,
+      "max": 25
+     },
+     {
+      "key": "handicap",
+      "label": "Mark / weight / claimer",
+      "score": 6.0,
+      "max": 15
+     },
+     {
+      "key": "setup",
+      "label": "Jockey / draw / trip",
+      "score": 6.0,
+      "max": 10
+     },
+     {
+      "key": "market",
+      "label": "Market",
+      "score": 7.0,
+      "max": 15
+     },
+     {
+      "key": "aw",
+      "label": "AW Improvers",
+      "score": 0.45,
+      "max": 10
+     }
+    ],
+    "detail": {
+     "form_note": "Last run 8th/14 at Chelmsford City (21d ago); form 909428",
+     "position_pts": 0.0,
+     "excuse_pts": -3.0,
+     "recency_pts": 2.0,
+     "recent_form_pts": 1.2,
+     "mark_pts": 1.5,
+     "weight_pts": -1.5,
+     "claim_pts": 0.0,
+     "jockey_pts": 3.0,
+     "draw_pts": 1.0,
+     "trip_pts": 2.0,
+     "headgear_pts": 0.0
+    },
+    "pos": 9,
+    "index": 47.8,
+    "win_pct": 1.0
+   },
+   "writeup": "Runner-up over C&D last month but below par at Chelmsford since; top weight makes this tough.",
+   "why": [
+    "Close 2nd over C&D on Nov 24; 2 course wins and 2 distance wins.",
+    "Paddy Bradley retains; draw 6; AW notes he 'returned to form' here last month."
+   ],
+   "against": [
+    "8th of 14 at Chelmsford last time as 5/1 co-second favourite; led 2f out and weakened.",
+    "Top weight 9-12 — 4lb heavier than last time; OR 65 remains high.",
+    "Form 909428; AW score −10, 'Thin case'."
+   ],
+   "result_label": "Outside chance"
+  },
+  {
+   "horse": "Dark Brunette",
+   "slug": "dark-brunette",
+   "cloth": 8,
+   "draw": 12,
+   "age": 3,
+   "odds": "12/1",
+   "odds_dec": 13.0,
+   "odds_rank": 7,
+   "jockey": "Marco Ghiani",
+   "jockey_claim": 0,
+   "jockey_status": "new",
+   "jockey_note": "Marco Ghiani takes over from George Wood.",
+   "trainer": "Jane Chapple-Hyam",
+   "weight": "9-4",
+   "weight_lbs": 130,
+   "official_rating": 58,
+   "headgear": [],
+   "form": "203966",
+   "days": 15,
+   "timeform_stars": 2,
+   "history": {
+    "course_distance_wins": 0,
+    "course_wins": 0,
+    "distance_wins": 0
+   },
+   "grade_label": "Watch",
+   "aw_score": 12,
+   "aw_commentary": "Yet to score after 8 attempts and didn't show enough on recent return from a break to make her of interest here.",
+   "aw_factors": [
+    {
+     "kind": "note",
+     "label": "Slow start, late headway but never dangerous",
+     "points": 6,
+     "detail": "“slowly away” + “never nearer”"
+    },
+    {
+     "kind": "class",
+     "label": "Class / handicap mark",
+     "points": 2,
+     "detail": "OR 60 → 58 (-2)"
+    },
+    {
+     "kind": "form",
+     "label": "Recent run",
+     "points": 2,
+     "detail": "15 days ago"
+    },
+    {
+     "kind": "weight",
+     "label": "Weight carried",
+     "points": 2,
+     "detail": "9-4 today vs 9-5 last time (-1lb)"
+    }
+   ],
+   "last_run": {
+    "date": "2026-12-16",
+    "days_ago": 15,
+    "course": "Southwell",
+    "distance": "7f 14y",
+    "going": "Standard",
+    "result": "6th",
+    "position": 6,
+    "runners": 12,
+    "odds": "33/1",
+    "weight": "9-5",
+    "bha": 60,
+    "comment": "Slowly away, midfield, ridden and outpaced over 2f out, kept on near finish, never nearer",
+    "jockey": "George Wood",
+    "has_video": true
+   },
+   "changes": {
+    "mark": "OR 58 (-2 vs last time)",
+    "weight": "1lb lighter",
+    "trip": "Up 0.94f",
+    "class": "Same class (Cl6)",
+    "mark_delta": -2,
+    "weight_delta": -1,
+    "trip_delta_f": 0.94
+   },
+   "clock": {
+    "exact": false,
+    "time_sec": null,
+    "time_txt": null,
+    "date": null,
+    "wins": 0,
+    "gap_s": null,
+    "age_days": null,
+    "note": "No C&D form; steps up from 7f, still a maiden after 8 runs"
+   },
+   "pp": null,
+   "pp_source": "",
+   "model": {
+    "raw": 24.95,
+    "parts": [
+     {
+      "key": "clock",
+      "label": "C&D clock",
+      "score": 2.0,
+      "max": 25
+     },
+     {
+      "key": "form",
+      "label": "Last run & form",
+      "score": 1.0,
+      "max": 25
+     },
+     {
+      "key": "handicap",
+      "label": "Mark / weight / claimer",
+      "score": 10.5,
+      "max": 15
+     },
+     {
+      "key": "setup",
+      "label": "Jockey / draw / trip",
+      "score": 0.0,
+      "max": 10
+     },
+     {
+      "key": "market",
+      "label": "Market",
+      "score": 6.0,
+      "max": 15
+     },
+     {
+      "key": "aw",
+      "label": "AW Improvers",
+      "score": 5.45,
+      "max": 10
+     }
+    ],
+    "detail": {
+     "form_note": "Last run 6th/12 at Southwell (15d ago); form 203966",
+     "position_pts": 2.0,
+     "excuse_pts": -3.0,
+     "recency_pts": 2.0,
+     "recent_form_pts": 0.0,
+     "mark_pts": 3.0,
+     "weight_pts": 1.5,
+     "claim_pts": 0.0,
+     "jockey_pts": 0.0,
+     "draw_pts": -1.0,
+     "trip_pts": 1.0,
+     "headgear_pts": 0.0
+    },
+    "pos": 10,
+    "index": 37.7,
+    "win_pct": 0.5
+   },
+   "writeup": "Stays-on 6th at Southwell but still a maiden and handed stall 12; others preferred.",
+   "why": [
+    "Kept on for 6th at Southwell (7f) after a slow start; steps up to 1m now.",
+    "1lb lighter than last time; OR 58 (−2); new rider Marco Ghiani."
+   ],
+   "against": [
+    "Yet to score after 8 attempts; only 2 Timeform stars.",
+    "Slowly away again last time; no C&D form or exact clock.",
+    "Drawn wide in stall 12; 12/1 outsider."
+   ],
+   "result_label": "Longshot"
+  },
+  {
+   "horse": "Penfolds Grange",
+   "slug": "penfolds-grange",
+   "cloth": 5,
+   "draw": 4,
+   "age": 4,
+   "odds": "25/1",
+   "odds_dec": 26.0,
+   "odds_rank": 10,
+   "jockey": "Alfie Redman",
+   "jockey_claim": 7,
+   "jockey_status": "new",
+   "jockey_note": "Alfie Redman (7lb claimer) replaces Tyler Heard.",
+   "trainer": "M Pattinson",
+   "weight": "9-9",
+   "weight_lbs": 135,
+   "official_rating": 62,
+   "headgear": [
+    "Visor"
+   ],
+   "form": "978260",
+   "days": 37,
+   "timeform_stars": 1,
+   "history": {
+    "course_distance_wins": 0,
+    "course_wins": 0,
+    "distance_wins": 0
+   },
+   "grade_label": "Thin case",
+   "aw_score": 3,
+   "aw_commentary": "On a long losing sequence and ran no sort of race over C&D last month. Visor back on. Hard to fancy.",
+   "aw_factors": [
+    {
+     "kind": "note",
+     "label": "Slow start",
+     "points": 4,
+     "detail": "“slowly into stride”"
+    },
+    {
+     "kind": "class",
+     "label": "Class / handicap mark",
+     "points": 2,
+     "detail": "OR 64 → 62 (-2)"
+    },
+    {
+     "kind": "form",
+     "label": "Well down the field",
+     "points": -3,
+     "detail": "10th/12 last time"
+    }
+   ],
+   "last_run": {
+    "date": "2026-11-24",
+    "days_ago": 37,
+    "course": "Lingfield",
+    "distance": "1m 1y",
+    "going": "Standard",
+    "result": "10th",
+    "position": 10,
+    "runners": 12,
+    "odds": "16/1",
+    "weight": "9-7",
+    "bha": 64,
+    "comment": "Slowly into stride, in rear, lost touch well over 1f out",
+    "jockey": "Tyler Heard",
+    "has_video": true
+   },
+   "changes": {
+    "mark": "OR 62 (-2 vs last time)",
+    "weight": "2lb heavier",
+    "trip": "Same trip",
+    "class": "Same class (Cl6)",
+    "mark_delta": -2,
+    "weight_delta": 2,
+    "trip_delta_f": -0.0
+   },
+   "clock": {
+    "exact": false,
+    "time_sec": null,
+    "time_txt": null,
+    "date": null,
+    "wins": 0,
+    "gap_s": null,
+    "age_days": null,
+    "note": "10th of 12 over C&D on Nov 24; slowly away and lost touch"
+   },
+   "pp": [
+    13.0,
+    5.5,
+    2.5,
+    1.6
+   ],
+   "pp_source": "Bet365 PP captured (My Bets 08:33–08:40)",
+   "model": {
+    "raw": 20.61,
+    "parts": [
+     {
+      "key": "clock",
+      "label": "C&D clock",
+      "score": 3.0,
+      "max": 25
+     },
+     {
+      "key": "form",
+      "label": "Last run & form",
+      "score": -3.8,
+      "max": 25
+     },
+     {
+      "key": "handicap",
+      "label": "Mark / weight / claimer",
+      "score": 10.5,
+      "max": 15
+     },
+     {
+      "key": "setup",
+      "label": "Jockey / draw / trip",
+      "score": 4.5,
+      "max": 10
+     },
+     {
+      "key": "market",
+      "label": "Market",
+      "score": 3.0,
+      "max": 15
+     },
+     {
+      "key": "aw",
+      "label": "AW Improvers",
+      "score": 3.41,
+      "max": 10
+     }
+    ],
+    "detail": {
+     "form_note": "Last run 10th/12 at Lingfield (37d ago); form 978260",
+     "position_pts": -2.0,
+     "excuse_pts": -3.0,
+     "recency_pts": 0.0,
+     "recent_form_pts": 1.2,
+     "mark_pts": 3.0,
+     "weight_pts": -1.5,
+     "claim_pts": 3.0,
+     "jockey_pts": 0.0,
+     "draw_pts": 2.5,
+     "trip_pts": 2.0,
+     "headgear_pts": 0.0
+    },
+    "pos": 11,
+    "index": 31.1,
+    "win_pct": 0.3
+   },
+   "writeup": "No sort of race over C&D last month and hard to fancy despite the 7lb claimer.",
+   "why": [
+    "7lb claimer Alfie Redman takes over; visor back on; 2lb lower mark (OR 62).",
+    "Draw 4; shown a glimpse of form at Kempton in October (6th, led 4f out)."
+   ],
+   "against": [
+    "10th of 12 over C&D last month — slowly into stride, in rear, lost touch well over 1f out.",
+    "37-day break; long losing sequence and form 978260.",
+    "25/1 with AW score 3; no exact C&D clock."
+   ],
+   "result_label": "Longshot"
+  },
+  {
+   "horse": "Pints In Peace",
+   "slug": "pints-in-peace",
+   "cloth": 2,
+   "draw": 2,
+   "age": 3,
+   "odds": "33/1",
+   "odds_dec": 34.0,
+   "odds_rank": 12,
+   "jockey": "Finley Marsh",
+   "jockey_claim": 0,
+   "jockey_status": "retained",
+   "jockey_note": "Finley Marsh retains the ride.",
+   "trainer": "J & S Best",
+   "weight": "9-11",
+   "weight_lbs": 137,
+   "official_rating": 65,
+   "headgear": [],
+   "form": "699800",
+   "days": 22,
+   "timeform_stars": 1,
+   "history": {
+    "course_distance_wins": 0,
+    "course_wins": 0,
+    "distance_wins": 0
+   },
+   "grade_label": "Thin case",
+   "aw_score": -5,
+   "aw_commentary": "Dual 7f winner earlier this year but rarely threatened since and is readily opposed.",
+   "aw_factors": [
+    {
+     "kind": "note",
+     "label": "Slow start",
+     "points": 4,
+     "detail": "“slowly into stride”"
+    },
+    {
+     "kind": "class",
+     "label": "Class / handicap mark",
+     "points": -2,
+     "detail": "Class rise Cl5 → Cl6; OR 67 → 65 (-2)"
+    },
+    {
+     "kind": "form",
+     "label": "Well down the field",
+     "points": -3,
+     "detail": "10th/11 last time"
+    },
+    {
+     "kind": "weight",
+     "label": "Weight carried",
+     "points": -4,
+     "detail": "9-11 today vs 9-6 last time (+5lb)"
+    }
+   ],
+   "last_run": {
+    "date": "2026-12-09",
+    "days_ago": 22,
+    "course": "Kempton",
+    "distance": "6f",
+    "going": "Standard / Slow",
+    "result": "10th",
+    "position": 10,
+    "runners": 11,
+    "odds": "50/1",
+    "weight": "9-6",
+    "bha": 67,
+    "comment": "Slowly into stride, always rear division",
+    "jockey": "Finley Marsh",
+    "has_video": true
+   },
+   "changes": {
+    "mark": "OR 65 (-2 vs last time)",
+    "weight": "5lb heavier",
+    "trip": "Up 2f",
+    "class": "Cl6 (up from Cl5)",
+    "mark_delta": -2,
+    "weight_delta": 5,
+    "trip_delta_f": 2.0
+   },
+   "clock": {
+    "exact": false,
+    "time_sec": null,
+    "time_txt": null,
+    "date": null,
+    "wins": 0,
+    "gap_s": null,
+    "age_days": null,
+    "note": "Dual 7f winner earlier in the year; steps up to 1m today from 6f"
+   },
+   "pp": null,
+   "pp_source": "",
+   "model": {
+    "raw": 13.59,
+    "parts": [
+     {
+      "key": "clock",
+      "label": "C&D clock",
+      "score": 2.0,
+      "max": 25
+     },
+     {
+      "key": "form",
+      "label": "Last run & form",
+      "score": -3.0,
+      "max": 25
+     },
+     {
+      "key": "handicap",
+      "label": "Mark / weight / claimer",
+      "score": 7.5,
+      "max": 15
+     },
+     {
+      "key": "setup",
+      "label": "Jockey / draw / trip",
+      "score": 4.5,
+      "max": 10
+     },
+     {
+      "key": "market",
+      "label": "Market",
+      "score": 1.0,
+      "max": 15
+     },
+     {
+      "key": "aw",
+      "label": "AW Improvers",
+      "score": 1.59,
+      "max": 10
+     }
+    ],
+    "detail": {
+     "form_note": "Last run 10th/11 at Kempton (22d ago); form 699800",
+     "position_pts": -2.0,
+     "excuse_pts": -3.0,
+     "recency_pts": 2.0,
+     "recent_form_pts": 0.0,
+     "mark_pts": 3.0,
+     "weight_pts": -1.5,
+     "claim_pts": 0.0,
+     "jockey_pts": 3.0,
+     "draw_pts": 2.5,
+     "trip_pts": -1.0,
+     "headgear_pts": 0.0
+    },
+    "pos": 12,
+    "index": 20.5,
+    "win_pct": 0.2
+   },
+   "writeup": "Given a class drop but has shown little lately and stamina is a big query over 1m.",
+   "why": [
+    "Dual 7f winner earlier in the year and drops into a Class 6; draw 2; 3yo with low mileage.",
+    "Finley Marsh retains the ride."
+   ],
+   "against": [
+    "Well beaten in last three (9th, 10th, 10th); never involved.",
+    "Up 2f from 6f to 1m today; 5lb more weight than last time (9-11).",
+    "No C&D form or clock; AW score −5; 33/1 outsider."
+   ],
+   "result_label": "Longshot"
+  }
+ ]
+}

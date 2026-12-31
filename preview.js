@@ -1,0 +1,578 @@
+/* The One — animated race preview */
+(() => {
+  "use strict";
+
+  const $ = (s, el = document) => el.querySelector(s);
+  const $$ = (s, el = document) => Array.from(el.querySelectorAll(s));
+  const root = $("#previewRoot");
+  const state = { data: null };
+  let simPlayed = false;
+  let simRaf = 0;
+
+  /* ---------- helpers ---------- */
+  const esc = (v) => String(v ?? "").replace(/[&<>"']/g, (c) => ({
+    "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;",
+  }[c]));
+  const ord = (n) => {
+    n = Number(n);
+    if (!n) return "";
+    if (n % 100 >= 11 && n % 100 <= 13) return n + "th";
+    return n + ({ 1: "st", 2: "nd", 3: "rd" }[n % 10] || "th");
+  };
+  const num = (v, d = 2) => Number(v).toFixed(d);
+  const fmtScore = (v) => (Number(v) < 0 ? "−" : "") + Math.abs(Number(v)).toFixed(1);
+  const signedLb = (v) => (Number(v) > 0 ? "+" : "") + Number(v) + "lb";
+  const fmtDate = (iso) => {
+    if (!iso) return "";
+    const p = String(iso).split("-").map(Number);
+    if (p.length !== 3) return iso;
+    const dt = new Date(Date.UTC(p[0], p[1] - 1, p[2]));
+    return dt.toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" });
+  };
+  const reducedMotion = () => window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  async function fetchJSON(path) {
+    const res = await fetch(path + "?t=" + Date.now(), { cache: "no-store" });
+    if (!res.ok) throw new Error("HTTP " + res.status);
+    return res.json();
+  }
+
+  function ppHtml(p) {
+    if (!p.pp || !p.pp.length) return "";
+    const pills = p.pp.map((m, i) => `<span class="pp-pill">${ord(i + 1)} <b>£${num(m, 2)}</b></span>`).join("");
+    return `
+<div class="pp-captured">
+  <h5>Bet365 Position Payout · captured</h5>
+  <div class="pp-grid">${pills}</div>
+  <div class="pp-note">£1 total return per finishing position (stake included). ${esc(p.pp_source || "")}</div>
+</div>`;
+  }
+
+  function clockChip(r) {
+    if (r.clock.exact) {
+      return `<span class="chip good">C&amp;D ${esc(r.clock.time_txt)} · ${esc(fmtDate(r.clock.date))}</span>`;
+    }
+    return `<span class="chip">No exact C&amp;D clock</span>`;
+  }
+
+  function ltoChip(r) {
+    const lr = r.last_run || {};
+    const pos = Number(lr.position) || 0;
+    const cls = pos === 1 ? "good" : pos === 2 || pos === 3 ? "good" : pos >= 8 ? "bad" : "";
+    return `<span class="chip ${cls}">LTO ${esc(lr.result || "—")}/${esc(lr.runners || "?")} · ${esc(lr.days_ago ?? r.days)}d</span>`;
+  }
+
+  function jockeyChip(r) {
+    const cls = r.jockey_status === "retained" || r.jockey_status === "back" ? "good" : r.jockey_status === "booked" ? "" : "warn";
+    const lbl = r.jockey_status === "retained" ? "retained" : r.jockey_status === "back" ? "back on" : r.jockey_status === "booked" ? "booked" : "new rider";
+    const cl = r.jockey_claim ? ` (${r.jockey_claim}lb)` : "";
+    return `<span class="chip ${cls}">${esc(r.jockey)}${cl} · ${lbl}</span>`;
+  }
+
+  /* ---------- hero / podium / stats ---------- */
+  function heroHtml(d) {
+    const race = d.race;
+    const top = d.runners[0];
+    const oc = d.verdict.one_clock_pick;
+    const clockExact = d.clock_board[0];
+    return `
+<section class="race-hero reveal in">
+  <div class="hero-top">
+    <span class="kicker">THE ONE · RACE PREVIEW</span>
+    <span class="hero-date">${esc(race.date_long)}</span>
+  </div>
+  <div class="hero-race">
+    <div class="hero-time">${esc(race.time)}</div>
+    <div>
+      <h2 class="hero-meet">${esc(race.meeting)}</h2>
+      <div class="hero-name">${esc(race.name)}</div>
+    </div>
+  </div>
+  <div class="chips hero-chips">
+    <span class="chip">Class ${esc(race.class)}</span>
+    <span class="chip">${esc(race.distance)}</span>
+    <span class="chip">${esc(race.surface)}</span>
+    <span class="chip">${esc(race.going)}</span>
+    <span class="chip">${esc(race.runners)} runners</span>
+    <span class="chip">${esc(race.age)}</span>
+  </div>
+  <div class="hero-verdict">
+    <div class="verdict-kicker">MODEL VERDICT</div>
+    <div class="verdict-row">
+      <b>${esc(top.horse)}</b>
+      <span class="odds">${esc(top.odds)}</span>
+      <span class="verdict-tag">${num(top.model.index, 0)} rating · ${num(top.model.win_pct, 1)}% win chance</span>
+    </div>
+    <p>${esc(d.verdict.line)}</p>
+  </div>
+  ${oc ? `
+  <div class="hero-one">
+    <div><span class="one-badge">THE ONE SAYS</span>Fastest exact C&amp;D: <b>${esc(oc.horse)}</b> — <code>${esc(oc.time_txt)}</code> <span class="muted">(${esc(fmtDate(oc.date))}, ${esc(oc.odds)})</span></div>
+    <div class="hero-one-sub">The clock-only system picks the fastest exact C&amp;D; the preview model rates that runner #${esc(oc.model_pos)} overall. ${clockExact ? `Field has ${d.clock_board.length} runners with an exact C&amp;D clock.` : ""}</div>
+  </div>` : ""}
+</section>`;
+  }
+
+  function podiumHtml(d) {
+    const top = d.runners.slice(0, 3);
+    const topWin = Math.max(...d.runners.map((r) => r.model.win_pct || 0));
+    return `
+<section class="podium" aria-label="Model top three">
+  ${top.map((r) => {
+    const i = r.model.pos;
+    const keys = [];
+    if (r.clock.exact) keys.push(`C&amp;D ${esc(r.clock.time_txt)}`);
+    else keys.push(`LTO ${esc(r.last_run.result)}/${esc(r.last_run.runners)}`);
+    if (r.jockey_claim) keys.push(`${r.jockey_claim}lb claim`);
+    keys.push(`OR ${esc(r.official_rating)}`);
+    const w = Math.max(4, Math.round((r.model.win_pct / topWin) * 100));
+    return `
+  <article class="p-card p${i} reveal">
+    <div class="p-top">
+      <span class="p-rank">${i}</span>
+      <span class="p-name">${esc(r.horse)}</span>
+      <span class="p-odds">${esc(r.odds)}</span>
+    </div>
+    <div class="p-line">${esc(r.writeup)}</div>
+    <div class="p-bar-row">
+      <div class="p-bar"><span style="--w:${w}%"></span></div>
+      <span class="p-pct">${num(r.model.win_pct, 1)}% win</span>
+    </div>
+    <div class="p-key">${keys.map((k) => `<span>${k}</span>`).join("")}</div>
+    ${i === 1 ? `<div class="p-why">${esc(r.jockey)} · draw ${esc(r.draw)} · ${esc(r.trainer)}</div>` : ""}
+  </article>`;
+  }).join("")}
+</section>`;
+  }
+
+  function statsHtml(d) {
+    const s = d.sources;
+    return `
+<section class="stat-grid reveal" aria-label="Archive coverage">
+  <div class="stat"><b>${s.exact_cd_runners}/${d.race.runners}</b><span>exact C&amp;D clocks</span></div>
+  <div class="stat"><b>${s.last_runs_on_video}/${d.race.runners}</b><span>last runs in video archive</span></div>
+  <div class="stat"><b>${s.archive_races}</b><span>replays in archive DB</span></div>
+</section>`;
+  }
+
+  /* ---------- clock board ---------- */
+  function clockHtml(d) {
+    const rows = d.clock_board || [];
+    const minT = Math.min(...rows.map((r) => r.time_sec));
+    const maxRange = Math.max(0.001, Math.max(...rows.map((r) => r.time_sec)) - minT);
+    const barWidth = (t) => {
+      const rel = (t - minT) / maxRange;
+      return Math.max(34, Math.round(100 - rel * 58));
+    };
+    return `
+<section class="pcard reveal" aria-label="Exact course and distance clock">
+  <div class="section-head">
+    <div><div class="kicker">THE CLOCK</div><h3>Fastest exact C&amp;D times</h3></div>
+    <div class="section-sub">Lingfield · Polytrack · 1m 1y (${d.race.distance_yards} yds)</div>
+  </div>
+  ${rows.map((r, i) => `
+  <div class="clock-row" style="--d:${i * 120}ms">
+    <span class="clock-pos">${i + 1}</span>
+    <div class="clock-main">
+      <div class="clock-top">
+        <b>${esc(r.horse)}</b>
+        <span class="c-odds">${esc(r.odds)}${r.wins ? ` · ${r.wins} C&amp;D win${r.wins === 1 ? "" : "s"}` : ""}</span>
+        <span class="clock-time mono">${esc(r.time_txt)}</span>
+      </div>
+      <div class="clock-bar"><span style="--bar:${barWidth(r.time_sec)}%"></span></div>
+      <div class="clock-meta">Set ${esc(fmtDate(r.date))}${r.gap_s > 0 ? ` · <span class="clock-gap">+${r.gap_s.toFixed(2)}s</span> off the fastest` : " · fastest exact C&D clock"}</div>
+    </div>
+  </div>`).join("")}
+  <details>
+    <summary>${d.no_clock.length} runners without an exact C&amp;D clock</summary>
+    <div class="details-body">
+      <ul class="nt-list">
+        ${d.no_clock.map((x) => `<li><span><b>${esc(x.horse)}</b> · ${esc(x.odds)}<br>${esc(x.note)}</span></li>`).join("")}
+      </ul>
+    </div>
+  </details>
+  <details>
+    <summary>Recent Lingfield 1m 1y winners in the archive (${d.recent_cd_races.length})</summary>
+    <div class="details-body">
+      <ul class="recent-list">
+        ${d.recent_cd_races.map((r) => `
+        <li><b>${esc(fmtDate(r.date))} ${esc(r.time)}</b> — ${esc(r.winner)} <em>${esc(r.winning_time)}</em>
+          <span class="comm">${esc((r.comment || "").slice(0, 150))}${(r.comment || "").length > 150 ? "…" : ""}</span></li>`).join("")}
+      </ul>
+    </div>
+  </details>
+  <p class="fine">${esc(d.race.track_note)} Raw times are pace-dependent: Yehudi's 2nd here in a slowly run 1:41.73 was a better effort than the bare time suggests.</p>
+</section>`;
+  }
+
+  /* ---------- simulated model race ---------- */
+  function simHtml(d) {
+    return `
+<section class="pcard sim-card reveal" id="simCard" aria-label="Simulated model race">
+  <div class="section-head">
+    <div><div class="kicker">MODEL RACE</div><h3>How the model sees it unfolding</h3></div>
+    <button class="sim-btn" id="simReplay" type="button">▶ Replay</button>
+  </div>
+  <div class="sim-stage">
+    <span id="simStage"><b>READY</b> · simulated from ratings</span>
+    <span class="mono" id="simPct">0%</span>
+  </div>
+  <div class="sim-lanes" id="simLanes">
+    ${d.runners.map((r, i) => `
+    <div class="lane" data-pos="${i + 1}" data-idx="${i}">
+      <span class="lane-pos">${i + 1}</span>
+      <span class="lane-name">${esc(r.horse)} <i>${esc(r.odds)}</i></span>
+      <div class="lane-track">
+        <div class="lane-fill"></div>
+        <span class="lane-runner" title="${esc(r.horse)}">${esc(r.cloth || i + 1)}</span>
+      </div>
+    </div>`).join("")}
+  </div>
+  <div class="sim-foot">Simulated from the model's ratings — <b>not real footage</b>. Each lane finishes in predicted order; top three pull clear on the numbers.</div>
+</section>`;
+  }
+
+  function finishOrderText(d) {
+    return d.runners.slice(0, 3).map((r, i) => `${i + 1} ${r.horse}`).join(" · ");
+  }
+
+  function setupSim(d) {
+    const card = $("#simCard");
+    if (!card) return;
+    const btn = $("#simReplay");
+    const stage = $("#simStage");
+    const pct = $("#simPct");
+    const lanes = $$(".lane", card);
+    if (!lanes.length) return;
+    const topRaw = Math.max(...d.runners.map((r) => r.model.raw));
+    const maxDur = 5.7 + (topRaw - Math.min(...d.runners.map((r) => r.model.raw))) * 0.028;
+    const stageFor = (p) => {
+      if (p <= 0.02) return "AWAY";
+      if (p < 0.34) return "3F OUT";
+      if (p < 0.60) return "2F OUT";
+      if (p < 0.84) return "1F OUT";
+      if (p < 1) return "FINAL FURLONG";
+      return "FINISH";
+    };
+    const setStage = (p, done) => {
+      const s = done ? "FINISH" : stageFor(p);
+      stage.innerHTML = `<b>${s}</b> · ${done ? "predicted order: " + esc(finishOrderText(d)) : "simulated from ratings"}`;
+      pct.textContent = Math.round(Math.min(1, p) * 100) + "%";
+    };
+
+    const reset = () => {
+      card.classList.remove("finished");
+      lanes.forEach((lane) => {
+        lane.classList.remove("done");
+        const runner = $(".lane-runner", lane);
+        const fill = $(".lane-fill", lane);
+        if (runner) runner.style.transform = "translate3d(0,0,0)";
+        if (fill) fill.style.width = "0%";
+      });
+      setStage(0, false);
+    };
+
+    const finishStatic = () => {
+      lanes.forEach((lane) => {
+        lane.classList.add("done");
+        const runner = $(".lane-runner", lane);
+        const fill = $(".lane-fill", lane);
+        const track = $(".lane-track", lane);
+        if (!runner || !track) return;
+        const x = Math.max(0, track.clientWidth - runner.offsetWidth);
+        runner.style.transform = `translate3d(${x}px,0,0)`;
+        if (fill) fill.style.width = "100%";
+      });
+      card.classList.add("finished");
+      setStage(1, true);
+      if (btn) btn.disabled = false;
+      btn.textContent = "▶ Replay";
+    };
+
+    const play = () => {
+      cancelAnimationFrame(simRaf);
+      if (reducedMotion()) { finishStatic(); return; }
+      reset();
+      if (btn) { btn.disabled = true; btn.textContent = "Racing…"; }
+      // let layout settle before measuring
+      requestAnimationFrame(() => {
+        requestAnimationFrame(() => {
+          const durs = d.runners.map((r) => 5.7 + (topRaw - r.model.raw) * 0.028);
+          const maxX = lanes.map((lane) => {
+            const track = $(".lane-track", lane);
+            const runner = $(".lane-runner", lane);
+            return Math.max(0, track.clientWidth - runner.offsetWidth - 2);
+          });
+          const t0 = performance.now();
+          const tick = (now) => {
+            const t = (now - t0) / 1000;
+            let leadP = 0;
+            lanes.forEach((lane, i) => {
+              const u = Math.min(1, t / durs[i]);
+              const p = 1 - Math.pow(1 - u, 2);
+              const x = p * maxX[i];
+              const runner = $(".lane-runner", lane);
+              const fill = $(".lane-fill", lane);
+              if (runner) runner.style.transform = `translate3d(${x.toFixed(1)}px,0,0)`;
+              if (fill) fill.style.width = (p * 100).toFixed(1) + "%";
+              if (i === 0) leadP = p;
+              if (u >= 1) lane.classList.add("done");
+            });
+            setStage(leadP, false);
+            if (t < maxDur) {
+              simRaf = requestAnimationFrame(tick);
+            } else {
+              lanes.forEach((lane) => lane.classList.add("done"));
+              card.classList.add("finished");
+              setStage(1, true);
+              if (btn) { btn.disabled = false; btn.textContent = "▶ Replay"; }
+            }
+          };
+          simRaf = requestAnimationFrame(tick);
+        });
+      });
+    };
+
+    if (btn) {
+      btn.addEventListener("click", () => { simPlayed = true; play(); });
+    }
+    if (reducedMotion()) {
+      finishStatic();
+      return;
+    }
+    if ("IntersectionObserver" in window) {
+      const io = new IntersectionObserver((entries) => {
+        entries.forEach((en) => {
+          if (en.isIntersecting && !simPlayed) {
+            simPlayed = true;
+            play();
+            io.disconnect();
+          }
+        });
+      }, { threshold: 0.3 });
+      io.observe(card);
+    } else {
+      simPlayed = true;
+      play();
+    }
+  }
+
+  /* ---------- runner cards ---------- */
+  function partsHtml(r) {
+    return r.model.parts.map((p) => {
+      const pct = p.score > 0 ? Math.max(0, Math.min(100, (p.score / p.max) * 100)) : 0;
+      return `
+    <div class="mp-row">
+      <span class="mp-label">${esc(p.label)}</span>
+      <div class="mp-bar"><span class="${p.score < 0 ? "neg" : ""}" style="width:${pct.toFixed(1)}%"></span></div>
+      <span class="mp-val ${p.score < 0 ? "neg" : ""}">${fmtScore(p.score)}/${p.max}</span>
+    </div>`;
+    }).join("");
+  }
+
+  function runnerHtml(r, maxWin, i) {
+    const pos = r.model.pos;
+    const cls = pos === 1 ? " rc-top1" : pos <= 3 ? " rc-top3" : "";
+    const w = Math.max(3, Math.round((r.model.win_pct / maxWin) * 100));
+    const lr = r.last_run || {};
+    const flags = [];
+    if (pos === 1) flags.push(`<span class="chip flag">MODEL PICK</span>`);
+    if (r.horse === "Thiscouldbefun") flags.push(`<span class="chip flag-one">THE ONE CLOCK PICK</span>`);
+    const wtDelta = r.changes.weight_delta;
+    const markDelta = r.changes.mark_delta;
+    const headgear = (r.headgear || []).join(" + ");
+    const factors = (r.aw_factors || []).slice(0, 4).map((f) => `${f.label} (${f.points > 0 ? "+" : ""}${f.points})`).join(" · ");
+    return `
+<article class="runner-card${cls} reveal" style="--sd:${(i % 4) * 55}ms">
+  <div class="rc-head">
+    <span class="rc-rank">${pos}</span>
+    <div class="rc-title">
+      <div class="rc-horse">
+        <span>${esc(r.horse)}</span>
+        <span class="rc-cloth">#${esc(r.cloth)}</span>
+        <span class="rc-odds">${esc(r.odds)}</span>
+      </div>
+      <div class="rc-sub">${esc(r.age)}yo · draw ${esc(r.draw)} · ${esc(r.trainer)} / ${esc(r.jockey)}${r.jockey_claim ? ` (${r.jockey_claim}lb claim)` : ""}</div>
+    </div>
+    <div class="rc-score"><b>${num(r.model.index, 0)}</b><small>model rating</small></div>
+  </div>
+  <div class="rc-probs">
+    <span>Win chance <b>${num(r.model.win_pct, 1)}%</b></span>
+    <span>Model score <b>${num(r.model.raw, 1)}/100</b></span>
+    <span>${esc(r.result_label)}</span>
+  </div>
+  <div class="wbar"><span style="--w:${w}%"></span></div>
+  <div class="rc-chips">
+    ${flags.join("")}
+    ${clockChip(r)}
+    ${ltoChip(r)}
+    ${jockeyChip(r)}
+    <span class="chip ${wtDelta < 0 ? "good" : wtDelta > 0 ? "warn" : ""}">${esc(r.weight)}${wtDelta ? ` · ${signedLb(wtDelta)} vs LTO` : " · same weight"}</span>
+    <span class="chip">OR ${esc(r.official_rating)}${markDelta ? ` (${markDelta > 0 ? "+" : ""}${markDelta})` : " · same mark"}</span>
+    ${headgear ? `<span class="chip">${esc(headgear)}</span>` : ""}
+    <span class="chip ${r.aw_score > 0 ? "good" : r.aw_score < 0 ? "bad" : ""}">AW ${r.aw_score > 0 ? "+" : ""}${esc(r.aw_score)} · ${esc(r.grade_label)}</span>
+  </div>
+  <p class="rc-writeup">${esc(r.writeup)}</p>
+  <div class="rc-reasons">
+    <div class="rcol">
+      <h4>Why it can win</h4>
+      <ul>${(r.why || []).map((x) => `<li>${esc(x)}</li>`).join("")}</ul>
+    </div>
+    <div class="rcol against">
+      <h4>Why it might not</h4>
+      <ul>${(r.against || []).map((x) => `<li>${esc(x)}</li>`).join("")}</ul>
+    </div>
+  </div>
+  <div class="rc-lastrun">
+    <div class="lr-head">Last run · <b>${esc(fmtDate(lr.date))}</b> · ${esc(lr.course)} ${esc(lr.distance)} (${esc(lr.going)}) · ${esc(lr.result)}/${esc(lr.runners)} · SP ${esc(lr.odds)}${lr.has_video ? " · replay in archive" : ""}</div>
+    <p>“${esc(lr.comment)}”</p>
+  </div>
+  ${ppHtml(r)}
+  <details class="rc-details">
+    <summary>AW view, tote details &amp; model breakdown</summary>
+    <div class="details-body">
+      <div class="detail-block">
+        <h5>AW Improvers view — ${esc(r.grade_label)} (${r.aw_score > 0 ? "+" : ""}${esc(r.aw_score)})</h5>
+        <p>${esc(r.aw_commentary)}</p>
+        ${factors ? `<p class="fine">Factors: ${esc(factors)}</p>` : ""}
+      </div>
+      <div class="detail-block">
+        <h5>C&amp;D evidence</h5>
+        <p>${esc(r.clock.note)}</p>
+      </div>
+      <div class="detail-block">
+        <h5>Jockey &amp; last-run detail</h5>
+        <p>${esc(r.jockey_note || "")}${r.jockey_note ? "<br>" : ""}Last run jockey: ${esc(lr.jockey || "n/a")}${lr.jockey && lr.jockey === r.jockey ? " (same rider again today)" : ""} · weight ${esc(lr.weight)} · OR ${esc(lr.bha)} · TF ${esc(r.timeform_stars)}★${headgear ? ` · headgear: ${esc(headgear)}` : ""}</p>
+      </div>
+      <div class="detail-block">
+        <h5>Model breakdown — ${num(r.model.raw, 2)} / 100</h5>
+        <div class="model-parts">${partsHtml(r)}</div>
+        <p class="fine">${esc(r.model.detail.form_note || "")}</p>
+      </div>
+    </div>
+  </details>
+</article>`;
+  }
+
+  function runnersHtml(d) {
+    const maxWin = Math.max(...d.runners.map((r) => r.model.win_pct || 0));
+    return `
+<section class="runner-section" aria-label="Runner by runner">
+  <div class="section-head reveal">
+    <div><div class="kicker">RUNNER BY RUNNER</div><h3>Predicted order &amp; the evidence</h3></div>
+    <div class="section-sub">${d.runners.length} runners · model order</div>
+  </div>
+  ${d.runners.map((r, i) => runnerHtml(r, maxWin, i)).join("")}
+</section>`;
+  }
+
+  /* ---------- reveal on scroll ---------- */
+  function setupReveal() {
+    const els = $$(".reveal").filter((el) => !el.classList.contains("in"));
+    if (!("IntersectionObserver" in window) || reducedMotion()) {
+      els.forEach((el) => el.classList.add("in"));
+      return;
+    }
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((en) => {
+        if (en.isIntersecting) {
+          en.target.classList.add("in");
+          io.unobserve(en.target);
+        }
+      });
+    }, { threshold: 0.1, rootMargin: "0px 0px -24px 0px" });
+    els.forEach((el) => io.observe(el));
+  }
+
+  function render(d) {
+    state.data = d;
+    root.innerHTML = `
+${heroHtml(d)}
+${podiumHtml(d)}
+${statsHtml(d)}
+${clockHtml(d)}
+${simHtml(d)}
+${runnersHtml(d)}
+<section class="pcard reveal" aria-label="Method">
+  <div class="section-head">
+    <div><div class="kicker">HOW IT WORKS</div><h3>Transparent pre-race model</h3></div>
+  </div>
+  <p class="fine" style="font-size:.65rem;color:var(--dim)">Six parts, 100 points: <b>C&amp;D clock (25)</b> exact course/surface/distance time, discounting old clocks, plus C&amp;D wins — 8 runners have no exact C&amp;D clock and are scored only on proven track/trip form. <b>Last run &amp; form (25)</b> result, comment/excuse, recency, last-three form. <b>Mark / weight / claimer (15)</b> from a neutral 6. <b>Jockey / draw / trip (10)</b> retained or returning rider, draw, trip change, first-time headgear. <b>Market (15)</b> odds rank. <b>AW Improvers (10)</b> composite score. Win chances are a softmax illustration, not a betting tissue.</p>
+  <p class="fine">Archive used: ${d.sources.archive_races} replay races · ${d.sources.archive_runners} runner records · ${d.sources.archive_times} horse-time rows in racing.sqlite (1TB All Info drive). ${d.sources.last_runs_on_video}/${d.race.runners} of today's runners' last runs have a replay in the archive; comments, in-running notes and times are read from that database. Generated ${esc(d.generated_at)}.</p>
+</section>`;
+    setupReveal();
+    setupSim(d);
+  }
+
+  async function init() {
+    try {
+      const idx = await fetchJSON("data/previews/index.json");
+      const wanted = new URLSearchParams(location.search).get("r");
+      const list = idx.previews || [];
+      let entry = list.find((p) => p.id === wanted) || list.find((p) => p.id === "lingfield-2026-12-31-1110") || list[0];
+      if (!entry) throw new Error("No previews published yet");
+      const d = await fetchJSON(entry.file);
+      render(d);
+    } catch (e) {
+      root.innerHTML = `<div class="pcard preview-error"><b>Preview unavailable</b><br>${esc(e.message || e)}</div>`;
+    }
+  }
+
+  /* ---------- digital rain background (same theme as The One) ---------- */
+  (function rain() {
+    const canvas = $("#rain");
+    if (!canvas) return;
+    const ctx = canvas.getContext("2d");
+    if (!ctx) return;
+    const glyphs = "01アイウエオカキクケコサシスセソタチツテトナニヌネノハヒフヘホマミムメモヤユヨラリルレロワン<>+=*";
+    const fontSize = 14;
+    let cols = 0, drops = [], w = 0, h = 0;
+    function resize() {
+      w = canvas.width = window.innerWidth;
+      h = canvas.height = window.innerHeight;
+      cols = Math.max(1, Math.floor(w / fontSize));
+      drops = Array.from({ length: cols }, () => Math.random() * -h / fontSize);
+      ctx.font = `${fontSize}px monospace`;
+    }
+    function drawChar(i, y, bright) {
+      const ch = glyphs[Math.floor(Math.random() * glyphs.length)];
+      ctx.fillStyle = bright ? "rgba(190,255,215,.9)" : (Math.random() < .15 ? "rgba(134,239,172,.75)" : "rgba(34,197,94,.62)");
+      ctx.fillText(ch, i * fontSize, y * fontSize);
+    }
+    function frame() {
+      ctx.fillStyle = "rgba(1,8,4,.16)";
+      ctx.fillRect(0, 0, w, h);
+      for (let i = 0; i < cols; i++) {
+        drawChar(i, drops[i], Math.random() < .08);
+        if (drops[i] * fontSize > h && Math.random() > .973) drops[i] = 0;
+        drops[i] += 1;
+      }
+    }
+    let raf = null;
+    function start() {
+      resize();
+      if (raf) return;
+      let last = 0;
+      const loop = (ts) => {
+        raf = requestAnimationFrame(loop);
+        if (ts - last < 55) return;
+        last = ts;
+        frame();
+      };
+      raf = requestAnimationFrame(loop);
+    }
+    window.addEventListener("resize", resize);
+    if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      resize();
+      for (let i = 0; i < cols; i++) {
+        const y = 8 + Math.floor(Math.random() * (h / fontSize));
+        for (let k = 0; k < 3; k++) drawChar(i, y + k, k === 2);
+      }
+      return;
+    }
+    start();
+  })();
+
+  if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(() => {});
+  init();
+})();

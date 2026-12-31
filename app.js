@@ -10,7 +10,7 @@
     next: $("#nextDate"),
     refresh: $("#refreshBtn"),
   };
-  const state = { index: null, date: null, day: null, season: null };
+  const state = { index: null, date: null, day: null, season: null, previews: {} };
   const BANK_KEY = "theone.bankOverrides.v1";
   let bankMem = {};
 
@@ -190,6 +190,14 @@
     return `<div class="pp-line ${cls}">${label}: ${bits}</div>`;
   }
 
+  function previewLink(p) {
+    if (!p.race_id && !p.time) return "";
+    const key = `${state.date}|${String(p.meeting || "").toLowerCase()}|${p.time}`;
+    const pv = state.previews && state.previews[key];
+    if (!pv) return "";
+    return `<a class="preview-link" href="preview.html?r=${encodeURIComponent(pv.id)}">▣ Animated race preview <span>clock · form · video archive →</span></a>`;
+  }
+
   function renderPick(p, bank) {
     const custom = !!bank.custom;
     const isNr = p.res === "NR";
@@ -242,6 +250,7 @@
     <div class="stake-line">${isNr ? "Non-runner — stake refunded"
       : `${custom ? "£" + Number(bank.unit).toFixed(2) : (p.stake != null ? money(p.stake) : "1%")} stake · 1% of bank`}</div>
     ${pp}
+    ${previewLink(p)}
   </div>
 </article>`;
   }
@@ -307,6 +316,14 @@ ${picks.length ? picks.map((p) => renderPick(p, b)).join("")
       state.index = { dates: [todayISO()], latest: todayISO() };
     }
     try { state.season = await fetchJSON("data/season.json"); } catch (e) { state.season = null; }
+    try {
+      const pv = await fetchJSON("data/previews/index.json");
+      const map = {};
+      for (const item of (pv.previews || [])) {
+        map[`${item.date}|${String(item.meeting || "").toLowerCase()}|${item.time}`] = item;
+      }
+      state.previews = map;
+    } catch (e) { state.previews = {}; }
     const dates = state.index.dates || [];
     const hash = (location.hash || "").replace("#", "");
     const d = (hash && dates.includes(hash)) ? hash : (dates.includes(todayISO()) ? todayISO() : (state.index.latest || dates[0] || todayISO()));
