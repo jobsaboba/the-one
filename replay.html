@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#04120b">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="The One">
+<title>Replay Room — The One</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png?v=3">
+<link rel="apple-touch-icon" href="icons/icon-192.png?v=3">
+<link rel="stylesheet" href="replay.css?v=1">
+</head>
+<body>
+<canvas id="rain" aria-hidden="true"></canvas>
+<div class="app">
+  <header class="topbar">
+    <div class="brand">
+      <img class="brand-mark" src="icons/icon-192.png?v=3" alt="The One">
+      <div>
+        <h1>REPLAY <span>ROOM</span></h1>
+        <p>The One · all-weather cards · 1TB archive replays</p>
+      </div>
+    </div>
+    <button id="refreshBtn" class="icon-btn" type="button" title="Refresh" aria-label="Refresh">⟳</button>
+  </header>
+
+  <nav class="app-nav" aria-label="Sections">
+    <a class="app-nav-link" href="./">Picks</a>
+    <a class="app-nav-link on" href="replay.html" aria-current="page">Replay Room</a>
+    <a class="app-nav-link" href="preview.html">Previews</a>
+  </nav>
+
+  <div class="datebar">
+    <button id="prevDate" class="nav-btn" type="button" aria-label="Previous day">‹</button>
+    <div id="dateTabs" class="date-tabs"></div>
+    <button id="nextDate" class="nav-btn" type="button" aria-label="Next day">›</button>
+  </div>
+
+  <div class="date-tools">
+    <label for="datePick">Jump to date</label>
+    <input id="datePick" type="date" aria-label="Pick a date">
+    <span id="sourceNote" class="source-note"></span>
+  </div>
+
+  <main id="app">
+    <div class="loading"><div class="spinner"></div><p>Loading the cards…</p></div>
+  </main>
+
+  <footer class="footer">
+    <p><b>The One · Replay Room</b> · cards from All Info / AW Improvers · replays &amp; comments from the 1TB All Info archive database.</p>
+    <p>Tap a horse to open its panel; tap <b>▶</b> to play its latest archived race. All replays listed per horse are the runs captured on the drive.</p>
+  </footer>
+</div>
+<div id="toast" class="toast" hidden></div>
+<script src="replays.js?v=1"></script>
+</body>
+</html>

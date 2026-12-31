@@ -225,3 +225,15 @@ h1, h2, h3, p { margin: 0; }
 }
 .preview-link span { color: var(--dim); font-weight: 700; font-size: .6rem; }
 .preview-link:active { transform: translateY(1px); }
+
+/* section nav: Picks / Replay Room / Previews */
+.app-nav { display: flex; gap: 6px; margin: 0 0 10px; }
+.app-nav-link {
+  flex: 1; text-align: center; text-decoration: none; padding: 7px 8px 6px; border-radius: 11px;
+  background: var(--panel2); border: 1px solid var(--line); color: var(--dim);
+  font-size: .7rem; font-weight: 800; letter-spacing: .03em; line-height: 1.15;
+}
+.app-nav-link.on {
+  background: linear-gradient(135deg, rgba(74,222,128,.2), rgba(251,191,36,.08));
+  border-color: var(--line-strong); color: var(--green2); box-shadow: 0 0 14px rgba(74,222,128,.14);
+}
