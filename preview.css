@@ -1,4 +1,9 @@
 /* The One — race preview (digital-rain green theme) */
+:root {
+  --win-blue: #5cc8ff;
+  --second-yellow: #fde047;
+  --third-red: #ff6b6b;
+}
 
 .preview-body { max-width: 720px; }
 .preview-app { position: relative; z-index: 1; }
@@ -247,7 +252,12 @@ details > summary:hover { border-color: var(--line-strong); }
   font-size: .56rem; font-weight: 900; line-height: 1; letter-spacing: -.02em;
   font-variant-numeric: tabular-nums; box-shadow: 0 1px 5px rgba(0,0,0,.55);
 }
-.lane[data-pos="1"] .lane-runner { color: var(--amber); }
+.lane[data-pos="1"] .lane-runner { color: var(--win-blue); }
+.lane[data-pos="2"] .lane-runner { color: var(--second-yellow); }
+.lane[data-pos="3"] .lane-runner { color: var(--third-red); }
+.lane[data-pos="1"] .horse-frames { filter: drop-shadow(0 0 4px rgba(92,200,255,.28)); }
+.lane[data-pos="2"] .horse-frames { filter: drop-shadow(0 0 4px rgba(253,224,71,.25)); }
+.lane[data-pos="3"] .horse-frames { filter: drop-shadow(0 0 4px rgba(255,107,107,.25)); }
 .sim-card.running .lane-runner .horse-bob { animation: horse-gallop .3s ease-in-out infinite alternate; }
 .sim-card.running .hf-a { animation: horse-frame-a .34s steps(1, end) infinite; }
 .sim-card.running .hf-b { animation: horse-frame-b .34s steps(1, end) infinite; }
@@ -258,9 +268,13 @@ details > summary:hover { border-color: var(--line-strong); }
 @keyframes horse-frame-a { 0%, 49.9% { opacity: 1; } 50%, 100% { opacity: 0; } }
 @keyframes horse-frame-b { 0%, 49.9% { opacity: 0; } 50%, 100% { opacity: 1; } }
 .lane.done .horse-frames { filter: drop-shadow(0 0 6px rgba(134,239,172,.5)); }
-.lane.done[data-pos="1"] .horse-frames { filter: drop-shadow(0 0 7px rgba(251,191,36,.65)); }
+.lane.done[data-pos="1"] .horse-frames { filter: drop-shadow(0 0 7px rgba(92,200,255,.72)); }
+.lane.done[data-pos="2"] .horse-frames { filter: drop-shadow(0 0 6px rgba(253,224,71,.68)); }
+.lane.done[data-pos="3"] .horse-frames { filter: drop-shadow(0 0 6px rgba(255,107,107,.68)); }
 .sim-card.finished .lane.done .lane-pos { color: var(--green2); }
-.sim-card.finished .lane.done[data-pos="1"] .lane-pos { color: var(--amber); }
+.sim-card.finished .lane.done[data-pos="1"] .lane-pos { color: var(--win-blue); }
+.sim-card.finished .lane.done[data-pos="2"] .lane-pos { color: var(--second-yellow); }
+.sim-card.finished .lane.done[data-pos="3"] .lane-pos { color: var(--third-red); }
 .horse-place {
   display: none; position: absolute; left: 5px; top: 50%; transform: translateY(-50%); z-index: 3;
   min-width: 22px; padding: 2px 5px; border-radius: 6px; white-space: nowrap; text-align: center;
@@ -269,8 +283,9 @@ details > summary:hover { border-color: var(--line-strong); }
   box-shadow: 0 1px 4px rgba(0,0,0,.5); pointer-events: none;
 }
 .lane.done .horse-place { display: inline-flex; align-items: center; justify-content: center; animation: place-pop .25s ease-out 1; }
-.lane.done[data-pos="1"] .horse-place { color: var(--amber); border-color: rgba(251,191,36,.62); background: rgba(24,16,3,.94); }
-.lane.done[data-pos="2"] .horse-place, .lane.done[data-pos="3"] .horse-place { color: var(--green2); border-color: var(--line-strong); }
+.lane.done[data-pos="1"] .horse-place { color: var(--win-blue); border-color: rgba(92,200,255,.68); background: rgba(4,18,30,.94); }
+.lane.done[data-pos="2"] .horse-place { color: var(--second-yellow); border-color: rgba(253,224,71,.62); background: rgba(24,20,4,.94); }
+.lane.done[data-pos="3"] .horse-place { color: var(--third-red); border-color: rgba(255,107,107,.62); background: rgba(26,6,6,.94); }
 @keyframes place-pop {
   from { opacity: 0; transform: translateY(-50%) scale(.65); }
   to { opacity: 1; transform: translateY(-50%) scale(1); }
