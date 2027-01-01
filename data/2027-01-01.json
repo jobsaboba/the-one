@@ -2,7 +2,7 @@
   "app": "the-one",
   "date": "2027-01-01",
   "date_long": "Friday 1 January 2027",
-  "generated_at": "2027-01-01T16:02:12+00:00",
+  "generated_at": "2027-01-01T16:32:34+00:00",
   "source": "AW Improvers cards + The One preview model (archive DB)",
   "rule": "The One pick = preview model top-rated runner in every AW handicap",
   "race_count": 12,
@@ -368,13 +368,13 @@
         0.58
       ],
       "pp_source": "proxy",
-      "pp_mult": null,
-      "pos": null,
-      "res": "PENDING",
-      "sp": "",
-      "sp_dec": null,
-      "return": null,
-      "pnl": null,
+      "pp_mult": 0.0,
+      "pos": 9,
+      "res": "LOSE",
+      "sp": "3/1",
+      "sp_dec": 4.0,
+      "return": 0.0,
+      "pnl": -0.1,
       "pick_mode": "model",
       "model_rank": 1,
       "model_rating": 100.0,
@@ -387,7 +387,8 @@
       "fastest_clock_date": "2026-10-20",
       "fastest_clock_odds": "7/2",
       "fastest_clock_model_pos": 2,
-      "stake": 0.1
+      "stake": 0.1,
+      "_mult": 0.0
     },
     {
       "race_id": 955891,
@@ -422,13 +423,13 @@
         0.9429
       ],
       "pp_source": "proxy",
-      "pp_mult": null,
-      "pos": null,
-      "res": "PENDING",
-      "sp": "",
-      "sp_dec": null,
-      "return": null,
-      "pnl": null,
+      "pp_mult": 1.8286,
+      "pos": 2,
+      "res": "PLACE",
+      "sp": "11/2",
+      "sp_dec": 6.5,
+      "return": 0.18,
+      "pnl": 0.08,
       "pick_mode": "model",
       "model_rank": 1,
       "model_rating": 100.0,
@@ -441,7 +442,8 @@
       "fastest_clock_date": "2025-12-19",
       "fastest_clock_odds": "14/1",
       "fastest_clock_model_pos": 2,
-      "stake": 0.1
+      "stake": 0.1,
+      "_mult": 1.8286
     },
     {
       "race_id": 955884,
@@ -661,18 +663,18 @@
   ],
   "bank": {
     "open": 10.09,
-    "now": 11.13,
-    "pl": 1.04,
+    "now": 11.11,
+    "pl": 1.02,
     "unit": 0.1,
     "staked": 1.2,
-    "returned": 1.54,
-    "pending": 7,
-    "settled": 5,
+    "returned": 1.72,
+    "pending": 5,
+    "settled": 7,
     "wins": 2,
-    "places": 1,
-    "losses": 2,
+    "places": 2,
+    "losses": 3,
     "actual_bets": 0,
-    "proxy_bets": 5,
+    "proxy_bets": 7,
     "start": "2026-12-31",
     "start_amt": 10.0,
     "rule": "1% of opening bank per pick · Bet365 Position Payout"
@@ -680,7 +682,7 @@
   "counts": {
     "races": 12,
     "picks": 12,
-    "pending": 7,
-    "settled": 5
+    "pending": 5,
+    "settled": 7
   }
 }
