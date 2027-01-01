@@ -53,6 +53,114 @@
    "title": "15:40 Lingfield \u2014 animated preview",
    "file": "data/previews/lingfield-2026-12-31-1540.json",
    "generated_at": "2026-12-31T11:37:35+00:00"
+  },
+  {
+   "id": "newcastle-2027-01-01-1344",
+   "date": "2027-01-01",
+   "time": "13:44",
+   "meeting": "Newcastle",
+   "title": "13:44 Newcastle \u2014 animated preview",
+   "file": "data/previews/newcastle-2027-01-01-1344.json",
+   "generated_at": "2027-01-01T07:25:02+00:00"
+  },
+  {
+   "id": "southwell-2027-01-01-1350",
+   "date": "2027-01-01",
+   "time": "13:50",
+   "meeting": "Southwell",
+   "title": "13:50 Southwell \u2014 animated preview",
+   "file": "data/previews/southwell-2027-01-01-1350.json",
+   "generated_at": "2027-01-01T07:25:02+00:00"
+  },
+  {
+   "id": "newcastle-2027-01-01-1419",
+   "date": "2027-01-01",
+   "time": "14:19",
+   "meeting": "Newcastle",
+   "title": "14:19 Newcastle \u2014 animated preview",
+   "file": "data/previews/newcastle-2027-01-01-1419.json",
+   "generated_at": "2027-01-01T07:25:03+00:00"
+  },
+  {
+   "id": "southwell-2027-01-01-1500",
+   "date": "2027-01-01",
+   "time": "15:00",
+   "meeting": "Southwell",
+   "title": "15:00 Southwell \u2014 animated preview",
+   "file": "data/previews/southwell-2027-01-01-1500.json",
+   "generated_at": "2027-01-01T07:25:03+00:00"
+  },
+  {
+   "id": "newcastle-2027-01-01-1529",
+   "date": "2027-01-01",
+   "time": "15:29",
+   "meeting": "Newcastle",
+   "title": "15:29 Newcastle \u2014 animated preview",
+   "file": "data/previews/newcastle-2027-01-01-1529.json",
+   "generated_at": "2027-01-01T07:25:03+00:00"
+  },
+  {
+   "id": "southwell-2027-01-01-1539",
+   "date": "2027-01-01",
+   "time": "15:39",
+   "meeting": "Southwell",
+   "title": "15:39 Southwell \u2014 animated preview",
+   "file": "data/previews/southwell-2027-01-01-1539.json",
+   "generated_at": "2027-01-01T07:25:03+00:00"
+  },
+  {
+   "id": "newcastle-2027-01-01-1600",
+   "date": "2027-01-01",
+   "time": "16:00",
+   "meeting": "Newcastle",
+   "title": "16:00 Newcastle \u2014 animated preview",
+   "file": "data/previews/newcastle-2027-01-01-1600.json",
+   "generated_at": "2027-01-01T07:25:03+00:00"
+  },
+  {
+   "id": "southwell-2027-01-01-1610",
+   "date": "2027-01-01",
+   "time": "16:10",
+   "meeting": "Southwell",
+   "title": "16:10 Southwell \u2014 animated preview",
+   "file": "data/previews/southwell-2027-01-01-1610.json",
+   "generated_at": "2027-01-01T07:25:03+00:00"
+  },
+  {
+   "id": "newcastle-2027-01-01-1630",
+   "date": "2027-01-01",
+   "time": "16:30",
+   "meeting": "Newcastle",
+   "title": "16:30 Newcastle \u2014 animated preview",
+   "file": "data/previews/newcastle-2027-01-01-1630.json",
+   "generated_at": "2027-01-01T07:25:03+00:00"
+  },
+  {
+   "id": "southwell-2027-01-01-1645",
+   "date": "2027-01-01",
+   "time": "16:45",
+   "meeting": "Southwell",
+   "title": "16:45 Southwell \u2014 animated preview",
+   "file": "data/previews/southwell-2027-01-01-1645.json",
+   "generated_at": "2027-01-01T07:25:03+00:00"
+  },
+  {
+   "id": "newcastle-2027-01-01-1700",
+   "date": "2027-01-01",
+   "time": "17:00",
+   "meeting": "Newcastle",
+   "title": "17:00 Newcastle \u2014 animated preview",
+   "file": "data/previews/newcastle-2027-01-01-1700.json",
+   "generated_at": "2027-01-01T07:25:03+00:00"
+  },
+  {
+   "id": "newcastle-2027-01-01-1730",
+   "date": "2027-01-01",
+   "time": "17:30",
+   "meeting": "Newcastle",
+   "title": "17:30 Newcastle \u2014 animated preview",
+   "file": "data/previews/newcastle-2027-01-01-1730.json",
+   "generated_at": "2027-01-01T07:25:03+00:00"
   }
  ]
 }
