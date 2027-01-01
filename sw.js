@@ -1,5 +1,5 @@
 /* The One — app shell cache + always-fresh data */
-const CACHE = "the-one-v21";
+const CACHE = "the-one-v22";
 const SHELL = ["./", "./index.html", "./styles.css?v=8", "./app.js?v=8", "./preview.html", "./preview.css?v=11", "./preview.js?v=13", "./replay.html", "./replay.css?v=1", "./replays.js?v=2", "./icons/horse-sprite.png?v=1", "./manifest.webmanifest", "./icons/icon-192.png?v=3", "./icons/icon-512.png?v=3"];
 
 self.addEventListener("install", (e) => {
