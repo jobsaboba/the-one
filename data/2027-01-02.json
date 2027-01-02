@@ -2,7 +2,7 @@
   "app": "the-one",
   "date": "2027-01-02",
   "date_long": "Saturday 2 January 2027",
-  "generated_at": "2027-01-02T07:25:04+00:00",
+  "generated_at": "2027-01-02T13:01:35+00:00",
   "source": "AW Improvers cards + The One preview model (archive DB)",
   "rule": "The One pick = preview model top-rated runner in every AW handicap",
   "race_count": 20,
@@ -41,13 +41,13 @@
         0.58
       ],
       "pp_source": "proxy",
-      "pp_mult": null,
-      "pos": null,
-      "res": "PENDING",
-      "sp": "",
-      "sp_dec": null,
-      "return": null,
-      "pnl": null,
+      "pp_mult": 2.4,
+      "pos": 1,
+      "res": "WIN",
+      "sp": "4/6",
+      "sp_dec": 1.667,
+      "return": 0.26,
+      "pnl": 0.15,
       "pick_mode": "model",
       "model_rank": 1,
       "model_rating": 100.0,
@@ -60,7 +60,8 @@
       "fastest_clock_date": null,
       "fastest_clock_odds": null,
       "fastest_clock_model_pos": null,
-      "stake": 0.11
+      "stake": 0.11,
+      "_mult": 2.4
     },
     {
       "race_id": 956119,
@@ -95,13 +96,13 @@
         1.1714
       ],
       "pp_source": "proxy",
-      "pp_mult": null,
-      "pos": null,
-      "res": "PENDING",
-      "sp": "",
-      "sp_dec": null,
-      "return": null,
-      "pnl": null,
+      "pp_mult": 2.5143,
+      "pos": 2,
+      "res": "PLACE",
+      "sp": "11/1",
+      "sp_dec": 12.0,
+      "return": 0.28,
+      "pnl": 0.17,
       "pick_mode": "model",
       "model_rank": 1,
       "model_rating": 100.0,
@@ -114,7 +115,8 @@
       "fastest_clock_date": "2024-12-04",
       "fastest_clock_odds": "25/1",
       "fastest_clock_model_pos": 4,
-      "stake": 0.11
+      "stake": 0.11,
+      "_mult": 2.5143
     },
     {
       "race_id": 956120,
@@ -149,13 +151,13 @@
         4.4856
       ],
       "pp_source": "proxy",
-      "pp_mult": null,
-      "pos": null,
-      "res": "PENDING",
-      "sp": "",
-      "sp_dec": null,
-      "return": null,
-      "pnl": null,
+      "pp_mult": 0.0,
+      "pos": 4,
+      "res": "LOSE",
+      "sp": "20/1",
+      "sp_dec": 21.0,
+      "return": 0.0,
+      "pnl": -0.11,
       "pick_mode": "model",
       "model_rank": 1,
       "model_rating": 100.0,
@@ -168,7 +170,8 @@
       "fastest_clock_date": "2026-04-03",
       "fastest_clock_odds": "33/1",
       "fastest_clock_model_pos": 1,
-      "stake": 0.11
+      "stake": 0.11,
+      "_mult": 0.0
     },
     {
       "race_id": 956121,
@@ -420,7 +423,7 @@
       "pp_source": "proxy",
       "pp_mult": null,
       "pos": null,
-      "res": "PENDING",
+      "res": "NR",
       "sp": "",
       "sp_dec": null,
       "return": null,
@@ -437,7 +440,7 @@
       "fastest_clock_date": "2026-12-29",
       "fastest_clock_odds": "5/1",
       "fastest_clock_model_pos": 2,
-      "stake": 0.11
+      "stake": null
     },
     {
       "race_id": 956124,
@@ -1085,18 +1088,18 @@
   ],
   "bank": {
     "open": 11.24,
-    "now": 11.24,
-    "pl": 0.0,
+    "now": 11.45,
+    "pl": 0.21,
     "unit": 0.11,
-    "staked": 2.2,
-    "returned": 0.0,
-    "pending": 20,
-    "settled": 0,
-    "wins": 0,
-    "places": 0,
-    "losses": 0,
+    "staked": 2.09,
+    "returned": 0.54,
+    "pending": 16,
+    "settled": 3,
+    "wins": 1,
+    "places": 1,
+    "losses": 1,
     "actual_bets": 0,
-    "proxy_bets": 0,
+    "proxy_bets": 3,
     "start": "2026-12-31",
     "start_amt": 10.0,
     "rule": "1% of opening bank per pick · Bet365 Position Payout"
@@ -1104,7 +1107,7 @@
   "counts": {
     "races": 20,
     "picks": 20,
-    "pending": 20,
-    "settled": 0
+    "pending": 16,
+    "settled": 3
   }
 }
