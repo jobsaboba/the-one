@@ -2,7 +2,7 @@
   "app": "the-one",
   "date": "2027-01-02",
   "date_long": "Saturday 2 January 2027",
-  "generated_at": "2027-01-02T15:31:49+00:00",
+  "generated_at": "2027-01-02T16:02:18+00:00",
   "source": "AW Improvers cards + The One preview model (archive DB)",
   "rule": "The One pick = preview model top-rated runner in every AW handicap",
   "race_count": 20,
@@ -589,13 +589,13 @@
         1.1714
       ],
       "pp_source": "proxy",
-      "pp_mult": null,
-      "pos": null,
-      "res": "PENDING",
-      "sp": "",
-      "sp_dec": null,
-      "return": null,
-      "pnl": null,
+      "pp_mult": 0.0,
+      "pos": 6,
+      "res": "LOSE",
+      "sp": "22/1",
+      "sp_dec": 23.0,
+      "return": 0.0,
+      "pnl": -0.11,
       "pick_mode": "model",
       "model_rank": 1,
       "model_rating": 100.0,
@@ -608,7 +608,8 @@
       "fastest_clock_date": "2022-11-14",
       "fastest_clock_odds": "66/1",
       "fastest_clock_model_pos": 7,
-      "stake": 0.11
+      "stake": 0.11,
+      "_mult": 0.0
     },
     {
       "race_id": 956103,
@@ -1094,18 +1095,18 @@
   ],
   "bank": {
     "open": 11.24,
-    "now": 12.03,
-    "pl": 0.79,
+    "now": 11.92,
+    "pl": 0.68,
     "unit": 0.11,
     "staked": 2.09,
     "returned": 1.78,
-    "pending": 10,
-    "settled": 9,
+    "pending": 9,
+    "settled": 10,
     "wins": 3,
     "places": 3,
-    "losses": 3,
+    "losses": 4,
     "actual_bets": 0,
-    "proxy_bets": 9,
+    "proxy_bets": 10,
     "start": "2026-12-31",
     "start_amt": 10.0,
     "rule": "1% of opening bank per pick · Bet365 Position Payout"
@@ -1113,7 +1114,7 @@
   "counts": {
     "races": 20,
     "picks": 20,
-    "pending": 10,
-    "settled": 9
+    "pending": 9,
+    "settled": 10
   }
 }
