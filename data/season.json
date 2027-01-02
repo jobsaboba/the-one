@@ -1,17 +1,17 @@
 {
-  "generated": "2027-01-01T23:33:01+00:00",
+  "generated": "2027-01-02T01:11:27+00:00",
   "start": "2026-12-31",
   "days": 2,
   "picks": 18,
-  "settled": 16,
+  "settled": 18,
   "wins": 5,
-  "places": 4,
-  "losses": 7,
-  "pending": 2,
+  "places": 5,
+  "losses": 8,
+  "pending": 0,
   "staked": 1.8,
-  "returned": 2.98,
+  "returned": 3.04,
   "bank_start": 10.0,
-  "bank_now": 11.38,
-  "pl": 1.38,
-  "roi_pct": 76.7
+  "bank_now": 11.24,
+  "pl": 1.24,
+  "roi_pct": 68.9
 }

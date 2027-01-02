@@ -2,7 +2,7 @@
   "app": "the-one",
   "date": "2026-12-31",
   "date_long": "Thursday 31 December 2026",
-  "generated_at": "2027-01-01T23:33:01+00:00",
+  "generated_at": "2027-01-02T01:11:27+00:00",
   "source": "AW Improvers cards + The One preview model (archive DB)",
   "rule": "The One pick = preview model top-rated runner in every AW handicap",
   "race_count": 6,
@@ -314,13 +314,13 @@
         0.7692
       ],
       "pp_source": "proxy",
-      "pp_mult": null,
-      "pos": null,
-      "res": "PENDING",
-      "sp": "",
-      "sp_dec": null,
-      "return": null,
-      "pnl": null,
+      "pp_mult": 0.0,
+      "pos": 4,
+      "res": "LOSE",
+      "sp": "5/2",
+      "sp_dec": 3.5,
+      "return": 0.0,
+      "pnl": -0.1,
       "pick_mode": "model",
       "model_rank": 1,
       "model_rating": 100.0,
@@ -333,23 +333,24 @@
       "fastest_clock_date": "2023-11-25",
       "fastest_clock_odds": "20/1",
       "fastest_clock_model_pos": 3,
-      "stake": 0.1
+      "stake": 0.1,
+      "_mult": 0.0
     }
   ],
   "bank": {
     "open": 10.0,
-    "now": 10.09,
-    "pl": 0.09,
+    "now": 9.99,
+    "pl": -0.01,
     "unit": 0.1,
     "staked": 0.6,
     "returned": 0.59,
-    "pending": 1,
-    "settled": 5,
+    "pending": 0,
+    "settled": 6,
     "wins": 2,
     "places": 1,
-    "losses": 2,
+    "losses": 3,
     "actual_bets": 4,
-    "proxy_bets": 1,
+    "proxy_bets": 2,
     "start": "2026-12-31",
     "start_amt": 10.0,
     "rule": "1% of opening bank per pick · Bet365 Position Payout"
@@ -357,7 +358,7 @@
   "counts": {
     "races": 6,
     "picks": 6,
-    "pending": 1,
-    "settled": 5
+    "pending": 0,
+    "settled": 6
   }
 }
