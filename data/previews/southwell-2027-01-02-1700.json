@@ -1,0 +1,1208 @@
+{
+ "app": "the-one-preview",
+ "id": "southwell-2027-01-02-1700",
+ "generated_at": "2027-01-02T01:12:45+00:00",
+ "race": {
+  "date": "2027-01-02",
+  "date_long": "Saturday 2 January 2027",
+  "time": "17:00",
+  "meeting": "Southwell",
+  "name": "All-Weather Championships Fillies' Handicap",
+  "class": "5",
+  "age": "4YO plus",
+  "distance": "1m 13y",
+  "distance_yards": 1773,
+  "surface": "Tapeta",
+  "going": "Standard",
+  "runners": 6,
+  "verdict_sl": "DREAM ILLUSION showed a lot more spark here last time and could be set to resume winning ways. Al Ghariya looks the danger.",
+  "track_note": "Recent Southwell 1m 13y winners in the archive have clocked 1:41.41–1:43.66 (last 10 races). Winners have come from both the front and off the pace.",
+  "clock_footnote": "Fastest exact C&D clock: Dream Illusion 1m 41.06s (11 Feb 2026); 2 of 6 runners have an exact clock."
+ },
+ "sources": {
+  "archive_races": 677,
+  "archive_runners": 6630,
+  "archive_times": 17425,
+  "last_runs_on_video": 4,
+  "exact_cd_runners": 2,
+  "cards": "AW Improvers cards (Sporting Life)",
+  "pp": "Bet365 Position Payout screenshots, 2 Jan 2027",
+  "built_by": "~/racing-scripts/the_one_preview.py"
+ },
+ "recent_cd_races": [
+  {
+   "date": "2026-12-18",
+   "time": "15:08",
+   "winning_time": "1m 42.48s",
+   "winner": "Riyadh Gem (IRE)",
+   "comment": "midfield, ridden and headway over 1f out, soon led, kept on strongly inside final furlong, asserted inside final 110yds, readily"
+  },
+  {
+   "date": "2026-12-18",
+   "time": "14:33",
+   "winning_time": "1m 42.70s",
+   "winner": "Splinterwood",
+   "comment": "made all, ridden over 2f out, kept on strongly when pressed inside final furlong, asserted towards finish"
+  },
+  {
+   "date": "2026-12-16",
+   "time": "15:40",
+   "winning_time": "1m 42.59s",
+   "winner": "Asian Journey (IRE)",
+   "comment": "slowly away, towards rear, pushed along and headway 2f out, carried right over 1f out, kept on strongly inside final furlong, led 110yds out, pressed near finish, always doing enough"
+  },
+  {
+   "date": "2026-12-11",
+   "time": "18:30",
+   "winning_time": "1m 43.66s",
+   "winner": "Spent All Me Money (IRE)",
+   "comment": "chased leaders, pushed along over 2f out, went second over 1f out, ridden and led final 110yds, ran on"
+  },
+  {
+   "date": "2026-12-08",
+   "time": "15:05",
+   "winning_time": "1m 43.52s",
+   "winner": "The Anthony Gover",
+   "comment": "slowly away, in rear, good headway over 2f out, soon pushed along, bumped and led over 1f out, stayed on well"
+  },
+  {
+   "date": "2026-12-03",
+   "time": "19:00",
+   "winning_time": "1m 41.51s",
+   "winner": "Keats House (IRE)",
+   "comment": "tracked leader, ridden to lead over 2f out, extended advantage inside final furlong, readily"
+  },
+  {
+   "date": "2026-12-03",
+   "time": "18:30",
+   "winning_time": "1m 42.28s",
+   "winner": "King Of York (IRE)",
+   "comment": "midfield, shaken up over 2f out, ran on well inside final furlong, pressed leader strongly, led towards finish, held second close home"
+  },
+  {
+   "date": "2026-12-02",
+   "time": "15:30",
+   "winning_time": "1m 42.94s",
+   "winner": "Bella Lucia",
+   "comment": "towards rear, pushed along over 2f out, switched left over 1f out and closed, went third over 110yds out, strong burst closing stages and led towards finish"
+  },
+  {
+   "date": "2026-12-02",
+   "time": "15:00",
+   "winning_time": "1m 41.41s",
+   "winner": "Toastmaster (IRE)",
+   "comment": "mid-division, headway over 2f out, pushed along disputing third over 1f out, pressed leader over 110yds out, led closing stages"
+  },
+  {
+   "date": "2026-12-02",
+   "time": "14:30",
+   "winning_time": "1m 42.02s",
+   "winner": "Mini Mac (IRE)",
+   "comment": "wore red hood to post, prominent, pushed along and disputed lead 2f out, stayed on in sustained duel, ridden over 1f out, forged away closing stages"
+  }
+ ],
+ "verdict": {
+  "pick": "Dream Illusion",
+  "line": "Fastest exact C&D clock in the field: 1m 41.06s (11 Feb 2026; 2 C&D wins). Top-rated by the model at 5/2.",
+  "one_clock_pick": {
+   "horse": "Dream Illusion",
+   "odds": "5/2",
+   "time_txt": "1m 41.06s",
+   "date": "2026-02-11",
+   "model_pos": 1
+  }
+ },
+ "clock_board": [
+  {
+   "horse": "Dream Illusion",
+   "time_sec": 101.06,
+   "time_txt": "1m 41.06s",
+   "date": "2026-02-11",
+   "wins": 2,
+   "odds": "5/2",
+   "gap_s": 0.0
+  },
+  {
+   "horse": "Lexington Express",
+   "time_sec": 102.94,
+   "time_txt": "1m 42.94s",
+   "date": "2026-04-23",
+   "wins": 1,
+   "odds": "13/2",
+   "gap_s": 1.88
+  }
+ ],
+ "no_clock": [
+  {
+   "horse": "Al Ghariya",
+   "odds": "2/1",
+   "note": "No C&D form or exact C&D clock on record"
+  },
+  {
+   "horse": "Orangesandlemons",
+   "odds": "8/1",
+   "note": "11th over C&D 58d ago; 1 C&D win; no exact C&D clock"
+  },
+  {
+   "horse": "Sahana",
+   "odds": "5/1",
+   "note": "0 course / 1 distance win; no exact C&D clock"
+  },
+  {
+   "horse": "Zupa Trupa",
+   "odds": "10/1",
+   "note": "No C&D form or exact C&D clock on record"
+  }
+ ],
+ "runners": [
+  {
+   "horse": "Dream Illusion",
+   "slug": "dream-illusion",
+   "cloth": 6,
+   "draw": 4,
+   "age": 5,
+   "odds": "5/2",
+   "odds_dec": 3.5,
+   "odds_rank": 2,
+   "jockey": "Dylan Hogan",
+   "jockey_claim": 0,
+   "jockey_status": "retained",
+   "jockey_note": "Dylan Hogan retains the ride.",
+   "trainer": "M Herrington",
+   "weight": "9-1",
+   "weight_lbs": 127,
+   "official_rating": 62,
+   "headgear": [],
+   "form": "829983-",
+   "days": 17,
+   "timeform_stars": 5,
+   "history": {
+    "course_distance_wins": 2,
+    "course_wins": 0,
+    "distance_wins": 0
+   },
+   "grade_label": "Strong improver",
+   "aw_score": 45,
+   "aw_commentary": "Returned to form back down in grade after 10 weeks off here a fortnight ago, travelling in the familiarly strong fashion she'd displayed when thriving early in 2026 (won 3 times, including twice over C&D). 4 lb below last winning mark and could be set to strike.",
+   "aw_factors": [
+    {
+     "kind": "note",
+     "label": "Hard-luck story",
+     "points": 26,
+     "detail": "“not clear run” and closed late"
+    },
+    {
+     "kind": "class",
+     "label": "Class / handicap mark",
+     "points": 6,
+     "detail": "Class drop Cl6 → Cl5"
+    },
+    {
+     "kind": "weight",
+     "label": "Weight carried",
+     "points": 6,
+     "detail": "9-1 today vs 9-7 last time (-6lb)"
+    },
+    {
+     "kind": "course",
+     "label": "Proven C&D winner",
+     "points": 3,
+     "detail": "2 course-and-distance wins"
+    },
+    {
+     "kind": "form",
+     "label": "Recent run",
+     "points": 2,
+     "detail": "17 days ago"
+    },
+    {
+     "kind": "form",
+     "label": "Third last time",
+     "points": 2,
+     "detail": "Placed last time"
+    }
+   ],
+   "last_run": {
+    "date": "2026-12-16",
+    "days_ago": 17,
+    "course": "Southwell",
+    "distance": "7f 14y",
+    "going": "Standard",
+    "result": "3rd",
+    "position": 3,
+    "runners": 12,
+    "odds": "16/1",
+    "weight": "9-7",
+    "bha": 62,
+    "comment": "Early to post, prominent, rear of midfield, headway when not clear run 2f out, ridden and switched right approaching 1f out, kept on inside final furlong, every chance 110yds out, always held",
+    "jockey": "Dylan Hogan",
+    "has_video": true
+   },
+   "changes": {
+    "mark": "Same mark (OR 62)",
+    "weight": "6lb lighter",
+    "trip": "Up 1f",
+    "class": "Cl5 (down from Cl6)",
+    "mark_delta": 0,
+    "weight_delta": -6,
+    "trip_delta_f": 1.0
+   },
+   "clock": {
+    "exact": true,
+    "time_sec": 101.06,
+    "time_txt": "1m 41.06s",
+    "date": "2026-02-11",
+    "wins": 2,
+    "gap_s": 0.0,
+    "age_days": 325,
+    "note": "Best exact C&D: 1m 41.06s on 2026-02-11 · 2 C&D win(s)"
+   },
+   "pp": null,
+   "pp_source": "",
+   "model": {
+    "raw": 78.2,
+    "parts": [
+     {
+      "key": "clock",
+      "label": "C&D clock",
+      "score": 26.0,
+      "max": 25
+     },
+     {
+      "key": "form",
+      "label": "Last run & form",
+      "score": 15.2,
+      "max": 25
+     },
+     {
+      "key": "handicap",
+      "label": "Mark / weight / claimer",
+      "score": 7.5,
+      "max": 15
+     },
+     {
+      "key": "setup",
+      "label": "Jockey / draw / trip",
+      "score": 6.5,
+      "max": 10
+     },
+     {
+      "key": "market",
+      "label": "Market",
+      "score": 13.0,
+      "max": 15
+     },
+     {
+      "key": "aw",
+      "label": "AW Improvers",
+      "score": 10.0,
+      "max": 10
+     }
+    ],
+    "detail": {
+     "form_note": "Last run 3rd/12 at Southwell (17d ago); form 829983-",
+     "position_pts": 7.0,
+     "excuse_pts": 5.0,
+     "recency_pts": 2.0,
+     "recent_form_pts": 1.2,
+     "mark_pts": 0.0,
+     "weight_pts": 1.5,
+     "claim_pts": 0.0,
+     "jockey_pts": 3.0,
+     "draw_pts": 2.5,
+     "trip_pts": 1.0,
+     "headgear_pts": 0.0
+    },
+    "pos": 1,
+    "index": 100.0,
+    "win_pct": 72.3
+   },
+   "writeup": "Fastest exact C&D clock in the field: 1m 41.06s (11 Feb 2026; 2 C&D wins). Top-rated by the model at 5/2.",
+   "why": [
+    "Fastest exact C&D clock in the field: 1m 41.06s (11 Feb 2026; 2 C&D wins).",
+    "3rd last time at Southwell (7f 14y, 17d ago).",
+    "Hard-luck story last time — “not clear run” and closed late.",
+    "Carries 6lb less than last time."
+   ],
+   "against": [
+    "Top-rated, but the model's edge over the field is not decisive."
+   ],
+   "result_label": "Top pick"
+  },
+  {
+   "horse": "Al Ghariya",
+   "slug": "al-ghariya",
+   "cloth": 2,
+   "draw": 3,
+   "age": 4,
+   "odds": "2/1",
+   "odds_dec": 3.0,
+   "odds_rank": 1,
+   "jockey": "Conor Whiteley",
+   "jockey_claim": 5,
+   "jockey_status": "retained",
+   "jockey_note": "Conor Whiteley retains the ride.",
+   "trainer": "Ian Williams",
+   "weight": "9-7",
+   "weight_lbs": 133,
+   "official_rating": 68,
+   "headgear": [],
+   "form": "710642-",
+   "days": 12,
+   "timeform_stars": 4,
+   "history": {
+    "course_distance_wins": 0,
+    "course_wins": 0,
+    "distance_wins": 0
+   },
+   "grade_label": "Thin case",
+   "aw_score": 7,
+   "aw_commentary": "Fair winner of a weak 1½m race in France in May and back to her best for new yard in similar handicaps on all-weather the last twice, beaten a neck by thriving winner in tight 4-way finish at Wolverhampton 12 days ago under this rider. Good shout off the same mark.",
+   "aw_factors": [
+    {
+     "kind": "trip",
+     "label": "Distance drop",
+     "points": 7,
+     "detail": "-0.59f today (1m 142y → 1m 13y)"
+    },
+    {
+     "kind": "form",
+     "label": "Runner-up last time",
+     "points": 4,
+     "detail": "Beaten but close last time"
+    },
+    {
+     "kind": "form",
+     "label": "Recent run",
+     "points": 2,
+     "detail": "12 days ago"
+    },
+    {
+     "kind": "note",
+     "label": "Weakened / one pace",
+     "points": -6,
+     "detail": "outpaced"
+    }
+   ],
+   "last_run": {
+    "date": "2026-12-21",
+    "days_ago": 12,
+    "course": "Wolverhampton",
+    "distance": "1m 142y",
+    "going": "Standard",
+    "result": "2nd",
+    "position": 2,
+    "runners": 6,
+    "odds": "16/1",
+    "weight": "9-6",
+    "bha": 68,
+    "comment": "Prominent, outpaced over 2f out, rallied inside final furlong, every chance towards finish, kept on",
+    "jockey": "Conor Whiteley",
+    "has_video": true
+   },
+   "changes": {
+    "mark": "Same mark (OR 68)",
+    "weight": "1lb heavier",
+    "trip": "Drops 0.59f",
+    "class": "Same class (Cl5)",
+    "mark_delta": 0,
+    "weight_delta": 1,
+    "trip_delta_f": -0.59
+   },
+   "clock": {
+    "exact": false,
+    "time_sec": null,
+    "time_txt": null,
+    "date": null,
+    "wins": 0,
+    "gap_s": null,
+    "age_days": null,
+    "note": "No C&D form or exact C&D clock on record"
+   },
+   "pp": null,
+   "pp_source": "",
+   "model": {
+    "raw": 42.02,
+    "parts": [
+     {
+      "key": "clock",
+      "label": "C&D clock",
+      "score": 0.0,
+      "max": 25
+     },
+     {
+      "key": "form",
+      "label": "Last run & form",
+      "score": 10.2,
+      "max": 25
+     },
+     {
+      "key": "handicap",
+      "label": "Mark / weight / claimer",
+      "score": 7.0,
+      "max": 15
+     },
+     {
+      "key": "setup",
+      "label": "Jockey / draw / trip",
+      "score": 6.5,
+      "max": 10
+     },
+     {
+      "key": "market",
+      "label": "Market",
+      "score": 14.0,
+      "max": 15
+     },
+     {
+      "key": "aw",
+      "label": "AW Improvers",
+      "score": 4.32,
+      "max": 10
+     }
+    ],
+    "detail": {
+     "form_note": "Last run 2nd/6 at Wolverhampton (12d ago); form 710642-",
+     "position_pts": 9.0,
+     "excuse_pts": -3.0,
+     "recency_pts": 3.0,
+     "recent_form_pts": 1.2,
+     "mark_pts": 0.0,
+     "weight_pts": -1.5,
+     "claim_pts": 2.5,
+     "jockey_pts": 3.0,
+     "draw_pts": 2.5,
+     "trip_pts": 1.0,
+     "headgear_pts": 0.0
+    },
+    "pos": 2,
+    "index": 53.7,
+    "win_pct": 9.7
+   },
+   "writeup": "2nd last time at Wolverhampton (1m 142y, 12d ago). Model's #2 at 2/1.",
+   "why": [
+    "2nd last time at Wolverhampton (1m 142y, 12d ago).",
+    "Kept on / closed late last time.",
+    "5lb claimer aboard.",
+    "Conor Whiteley retains the ride."
+   ],
+   "against": [
+    "No exact C&D clock: no C&D form or exact C&D clock on record.",
+    "Weakened / one pace — outpaced."
+   ],
+   "result_label": "Main danger"
+  },
+  {
+   "horse": "Lexington Express",
+   "slug": "lexington-express",
+   "cloth": 1,
+   "draw": 6,
+   "age": 4,
+   "odds": "13/2",
+   "odds_dec": 7.5,
+   "odds_rank": 4,
+   "jockey": "Luke Catton",
+   "jockey_claim": 3,
+   "jockey_status": "booked",
+   "jockey_note": "Luke Catton is booked.",
+   "trainer": "M Botti",
+   "weight": "9-9",
+   "weight_lbs": 135,
+   "official_rating": 70,
+   "headgear": [
+    "Cheek pieces"
+   ],
+   "form": "211485-",
+   "days": 148,
+   "timeform_stars": 3,
+   "history": {
+    "course_distance_wins": 1,
+    "course_wins": 0,
+    "distance_wins": 0
+   },
+   "grade_label": "Thin case",
+   "aw_score": -4,
+   "aw_commentary": "Free-going front runner who won 3 times on all-weather in the spring, including over C&D. Could get her own way out in front on first run for 5 months and not dismissed.",
+   "aw_factors": [
+    {
+     "kind": "course",
+     "label": "Proven C&D winner",
+     "points": 3,
+     "detail": "1 course-and-distance win"
+    },
+    {
+     "kind": "class",
+     "label": "Class / handicap mark",
+     "points": 2,
+     "detail": "OR 72 → 70 (-2)"
+    },
+    {
+     "kind": "form",
+     "label": "Top-five last time",
+     "points": 1,
+     "detail": "Finished 5th"
+    },
+    {
+     "kind": "form",
+     "label": "Long layoff",
+     "points": -4,
+     "detail": "148 days since last run"
+    },
+    {
+     "kind": "note",
+     "label": "Weakened / one pace",
+     "points": -6,
+     "detail": "weakened"
+    }
+   ],
+   "last_run": {
+    "date": "2026-08-07",
+    "days_ago": 148,
+    "course": "Newmarket",
+    "distance": "7f",
+    "going": "Good to Firm",
+    "result": "5th",
+    "position": 5,
+    "runners": 7,
+    "odds": "16/1",
+    "weight": "9-7",
+    "bha": 72,
+    "comment": "Took keen hold, led, ridden and pressed for lead over 2f out, edged right and headed over 1f out, weakened final 110yds",
+    "jockey": "",
+    "has_video": false
+   },
+   "changes": {
+    "mark": "OR 70 (-2 vs last time)",
+    "weight": "2lb heavier",
+    "trip": "Up 1.06f",
+    "class": "Same class (Cl5)",
+    "mark_delta": -2,
+    "weight_delta": 2,
+    "trip_delta_f": 1.06
+   },
+   "clock": {
+    "exact": true,
+    "time_sec": 102.94,
+    "time_txt": "1m 42.94s",
+    "date": "2026-04-23",
+    "wins": 1,
+    "gap_s": 1.88,
+    "age_days": 254,
+    "note": "Best exact C&D: 1m 42.94s on 2026-04-23 · 1 C&D win(s)"
+   },
+   "pp": null,
+   "pp_source": "",
+   "model": {
+    "raw": 35.3,
+    "parts": [
+     {
+      "key": "clock",
+      "label": "C&D clock",
+      "score": 17.48,
+      "max": 25
+     },
+     {
+      "key": "form",
+      "label": "Last run & form",
+      "score": -4.0,
+      "max": 25
+     },
+     {
+      "key": "handicap",
+      "label": "Mark / weight / claimer",
+      "score": 9.0,
+      "max": 15
+     },
+     {
+      "key": "setup",
+      "label": "Jockey / draw / trip",
+      "score": 1.0,
+      "max": 10
+     },
+     {
+      "key": "market",
+      "label": "Market",
+      "score": 10.0,
+      "max": 15
+     },
+     {
+      "key": "aw",
+      "label": "AW Improvers",
+      "score": 1.82,
+      "max": 10
+     }
+    ],
+    "detail": {
+     "form_note": "Last run was on non-AW turf at Newmarket (5th) — form reset to AW",
+     "position_pts": 0.0,
+     "excuse_pts": 0.0,
+     "recency_pts": -4.0,
+     "recent_form_pts": 0.0,
+     "mark_pts": 3.0,
+     "weight_pts": -1.5,
+     "claim_pts": 1.5,
+     "jockey_pts": 0.0,
+     "draw_pts": 1.0,
+     "trip_pts": 0.0,
+     "headgear_pts": 0.0
+    },
+    "pos": 3,
+    "index": 45.1,
+    "win_pct": 6.7
+   },
+   "writeup": "Exact C&D clock 1m 42.94s (23 Apr 2026; 1 C&D win) — +1.88s off the fastest. Model's #3 at 13/2.",
+   "why": [
+    "Exact C&D clock 1m 42.94s (23 Apr 2026; 1 C&D win) — +1.88s off the fastest.",
+    "Handicap mark down 2lb to OR 70.",
+    "3lb claimer aboard."
+   ],
+   "against": [
+    "5th of 7 last time at Newmarket (148d ago) — needs to step up.",
+    "Weakened / one pace — weakened.",
+    "Long layoff — 148 days since last run.",
+    "Luke Catton is booked."
+   ],
+   "result_label": "Main danger"
+  },
+  {
+   "horse": "Orangesandlemons",
+   "slug": "orangesandlemons",
+   "cloth": 5,
+   "draw": 5,
+   "age": 5,
+   "odds": "8/1",
+   "odds_dec": 9.0,
+   "odds_rank": 5,
+   "jockey": "Jack Callan",
+   "jockey_claim": 0,
+   "jockey_status": "new",
+   "jockey_note": "Jack Callan takes over from C Horgan.",
+   "trainer": "E Bethell",
+   "weight": "9-4",
+   "weight_lbs": 130,
+   "official_rating": 65,
+   "headgear": [
+    "Cheek pieces"
+   ],
+   "form": "389760-",
+   "days": 58,
+   "timeform_stars": 3,
+   "history": {
+    "course_distance_wins": 1,
+    "course_wins": 0,
+    "distance_wins": 0
+   },
+   "grade_label": "Watch",
+   "aw_score": 13,
+   "aw_commentary": "C&D winner who didn't fire in 2026 but is 8 lb below her last successful mark.",
+   "aw_factors": [
+    {
+     "kind": "weight",
+     "label": "Weight carried",
+     "points": 6,
+     "detail": "9-4 today vs 9-9 last time (-5lb)"
+    },
+    {
+     "kind": "class",
+     "label": "Class / handicap mark",
+     "points": 3,
+     "detail": "OR 68 → 65 (-3)"
+    },
+    {
+     "kind": "course",
+     "label": "Proven C&D winner",
+     "points": 3,
+     "detail": "1 course-and-distance win"
+    },
+    {
+     "kind": "note",
+     "label": "In contention",
+     "points": 2,
+     "detail": "prominent"
+    },
+    {
+     "kind": "note",
+     "label": "Wide / wayward",
+     "points": 2,
+     "detail": "“hung left”"
+    },
+    {
+     "kind": "form",
+     "label": "Well down the field",
+     "points": -3,
+     "detail": "11th/12 last time"
+    }
+   ],
+   "last_run": {
+    "date": "2026-11-05",
+    "days_ago": 58,
+    "course": "Southwell",
+    "distance": "1m 13y",
+    "going": "Standard",
+    "result": "11th",
+    "position": 11,
+    "runners": 12,
+    "odds": "10/1",
+    "weight": "9-9",
+    "bha": 68,
+    "comment": "Prominent on outer, pushed along well over 2f out, hung left well over 1f out and beaten",
+    "jockey": "C Horgan",
+    "has_video": true
+   },
+   "changes": {
+    "mark": "OR 65 (-3 vs last time)",
+    "weight": "5lb lighter",
+    "trip": "Same trip",
+    "class": "Same class (Cl5)",
+    "mark_delta": -3,
+    "weight_delta": -5,
+    "trip_delta_f": -0.0
+   },
+   "clock": {
+    "exact": false,
+    "time_sec": null,
+    "time_txt": null,
+    "date": null,
+    "wins": 1,
+    "gap_s": null,
+    "age_days": null,
+    "note": "11th over C&D 58d ago; 1 C&D win; no exact C&D clock"
+   },
+   "pp": null,
+   "pp_source": "",
+   "model": {
+    "raw": 27.18,
+    "parts": [
+     {
+      "key": "clock",
+      "label": "C&D clock",
+      "score": 2.0,
+      "max": 25
+     },
+     {
+      "key": "form",
+      "label": "Last run & form",
+      "score": -2.0,
+      "max": 25
+     },
+     {
+      "key": "handicap",
+      "label": "Mark / weight / claimer",
+      "score": 10.5,
+      "max": 15
+     },
+     {
+      "key": "setup",
+      "label": "Jockey / draw / trip",
+      "score": 3.0,
+      "max": 10
+     },
+     {
+      "key": "market",
+      "label": "Market",
+      "score": 8.0,
+      "max": 15
+     },
+     {
+      "key": "aw",
+      "label": "AW Improvers",
+      "score": 5.68,
+      "max": 10
+     }
+    ],
+    "detail": {
+     "form_note": "Last run 11th/12 at Southwell (58d ago); form 389760-",
+     "position_pts": -2.0,
+     "excuse_pts": 0.0,
+     "recency_pts": 0.0,
+     "recent_form_pts": 0.0,
+     "mark_pts": 3.0,
+     "weight_pts": 1.5,
+     "claim_pts": 0.0,
+     "jockey_pts": 0.0,
+     "draw_pts": 1.0,
+     "trip_pts": 2.0,
+     "headgear_pts": 0.0
+    },
+    "pos": 4,
+    "index": 34.8,
+    "win_pct": 4.2
+   },
+   "writeup": "Handicap mark down 3lb to OR 65. Model's #4 at 8/1.",
+   "why": [
+    "Handicap mark down 3lb to OR 65.",
+    "Carries 5lb less than last time.",
+    "AW Improvers +13 (Watch)."
+   ],
+   "against": [
+    "No exact C&D clock: 11th over C&D 58d ago; 1 C&D win; no exact C&D clock.",
+    "Only 11th of 12 last time at Southwell (58d ago).",
+    "Jack Callan takes over from C Horgan."
+   ],
+   "result_label": "Place contender"
+  },
+  {
+   "horse": "Sahana",
+   "slug": "sahana",
+   "cloth": 4,
+   "draw": 2,
+   "age": 5,
+   "odds": "5/1",
+   "odds_dec": 6.0,
+   "odds_rank": 3,
+   "jockey": "S M Levey",
+   "jockey_claim": 0,
+   "jockey_status": "new",
+   "jockey_note": "S M Levey takes over from L Morris.",
+   "trainer": "D M Simcock",
+   "weight": "9-5",
+   "weight_lbs": 131,
+   "official_rating": 66,
+   "headgear": [
+    "Hood"
+   ],
+   "form": "5/25044-",
+   "days": 19,
+   "timeform_stars": 3,
+   "history": {
+    "course_distance_wins": 0,
+    "course_wins": 0,
+    "distance_wins": 1
+   },
+   "grade_label": "Thin case",
+   "aw_score": -7,
+   "aw_commentary": "Temperamental sort who won on all-weather at Lingfield in September 2025. Mixed bag since but should have come on for her first run in 4 months at Wolverhampton recently and this is a drop in class.",
+   "aw_factors": [
+    {
+     "kind": "trip",
+     "label": "Distance drop",
+     "points": 7,
+     "detail": "-0.59f today (1m 142y → 1m 13y)"
+    },
+    {
+     "kind": "form",
+     "label": "Recent run",
+     "points": 2,
+     "detail": "19 days ago"
+    },
+    {
+     "kind": "course",
+     "label": "Proven at course/distance",
+     "points": 1,
+     "detail": "1 distance win"
+    },
+    {
+     "kind": "form",
+     "label": "Top-five last time",
+     "points": 1,
+     "detail": "Finished 4th"
+    },
+    {
+     "kind": "class",
+     "label": "Class / handicap mark",
+     "points": -2,
+     "detail": "Class rise Cl4 → Cl5; OR 67 → 66 (-1)"
+    },
+    {
+     "kind": "weight",
+     "label": "Weight carried",
+     "points": -4,
+     "detail": "9-5 today vs 8-10 last time (+9lb)"
+    },
+    {
+     "kind": "note",
+     "label": "Never involved",
+     "points": -12,
+     "detail": "no impression on leaders"
+    }
+   ],
+   "last_run": {
+    "date": "2026-12-14",
+    "days_ago": 19,
+    "course": "Wolverhampton",
+    "distance": "1m 142y",
+    "going": "Standard",
+    "result": "4th",
+    "position": 4,
+    "runners": 5,
+    "odds": "18/1",
+    "weight": "8-10",
+    "bha": 67,
+    "comment": "Held up in rear, ridden 2f out, no impression on leaders",
+    "jockey": "L Morris",
+    "has_video": true
+   },
+   "changes": {
+    "mark": "OR 66 (-1 vs last time)",
+    "weight": "9lb heavier",
+    "trip": "Drops 0.59f",
+    "class": "Cl5 (up from Cl4)",
+    "mark_delta": -1,
+    "weight_delta": 9,
+    "trip_delta_f": -0.59
+   },
+   "clock": {
+    "exact": false,
+    "time_sec": null,
+    "time_txt": null,
+    "date": null,
+    "wins": 0,
+    "gap_s": null,
+    "age_days": null,
+    "note": "0 course / 1 distance win; no exact C&D clock"
+   },
+   "pp": null,
+   "pp_source": "",
+   "model": {
+    "raw": 26.39,
+    "parts": [
+     {
+      "key": "clock",
+      "label": "C&D clock",
+      "score": 0.75,
+      "max": 25
+     },
+     {
+      "key": "form",
+      "label": "Last run & form",
+      "score": 3.0,
+      "max": 25
+     },
+     {
+      "key": "handicap",
+      "label": "Mark / weight / claimer",
+      "score": 6.0,
+      "max": 15
+     },
+     {
+      "key": "setup",
+      "label": "Jockey / draw / trip",
+      "score": 3.5,
+      "max": 10
+     },
+     {
+      "key": "market",
+      "label": "Market",
+      "score": 12.0,
+      "max": 15
+     },
+     {
+      "key": "aw",
+      "label": "AW Improvers",
+      "score": 1.14,
+      "max": 10
+     }
+    ],
+    "detail": {
+     "form_note": "Last run 4th/5 at Wolverhampton (19d ago); form 5/25044-",
+     "position_pts": 4.0,
+     "excuse_pts": -3.0,
+     "recency_pts": 2.0,
+     "recent_form_pts": 0.0,
+     "mark_pts": 1.5,
+     "weight_pts": -1.5,
+     "claim_pts": 0.0,
+     "jockey_pts": 0.0,
+     "draw_pts": 2.5,
+     "trip_pts": 1.0,
+     "headgear_pts": 0.0
+    },
+    "pos": 5,
+    "index": 33.7,
+    "win_pct": 4.1
+   },
+   "writeup": "Handicap mark down 1lb to OR 66. Model's #5 at 5/1.",
+   "why": [
+    "Handicap mark down 1lb to OR 66.",
+    "Low draw in stall 2.",
+    "Market 3rd choice at 5/1."
+   ],
+   "against": [
+    "No exact C&D clock: 0 course / 1 distance win; no exact C&D clock.",
+    "4th of 5 last time at Wolverhampton (19d ago) — needs to step up.",
+    "Never involved — no impression on leaders.",
+    "9lb more on the card than last time."
+   ],
+   "result_label": "Place contender"
+  },
+  {
+   "horse": "Zupa Trupa",
+   "slug": "zupa-trupa",
+   "cloth": 3,
+   "draw": 1,
+   "age": 4,
+   "odds": "10/1",
+   "odds_dec": 11.0,
+   "odds_rank": 6,
+   "jockey": "Jack Dace",
+   "jockey_claim": 5,
+   "jockey_status": "booked",
+   "jockey_note": "Jack Dace is booked.",
+   "trainer": "S C Williams",
+   "weight": "9-6",
+   "weight_lbs": 132,
+   "official_rating": 67,
+   "headgear": [
+    "Cheek pieces"
+   ],
+   "form": "4/335-",
+   "days": 17,
+   "timeform_stars": 3,
+   "history": {
+    "course_distance_wins": 0,
+    "course_wins": 0,
+    "distance_wins": 0
+   },
+   "grade_label": "Thin case",
+   "aw_score": 8,
+   "aw_commentary": "Not had much racing and didn't stay 1½m fitted with cheekpieces at Kempton last time. Wouldn't dismiss now handicapping for shrewd yard.",
+   "aw_factors": [
+    {
+     "kind": "trip",
+     "label": "Distance drop",
+     "points": 14,
+     "detail": "-3.94f today (1m 3f 219y → 1m 13y)"
+    },
+    {
+     "kind": "form",
+     "label": "Recent run",
+     "points": 2,
+     "detail": "17 days ago"
+    },
+    {
+     "kind": "form",
+     "label": "Top-five last time",
+     "points": 1,
+     "detail": "Finished 5th"
+    },
+    {
+     "kind": "class",
+     "label": "Class / handicap mark",
+     "points": -1,
+     "detail": "Class rise Cl3 → Cl5; OR 70 → 67 (-3)"
+    },
+    {
+     "kind": "weight",
+     "label": "Weight carried",
+     "points": -2,
+     "detail": "9-6 today vs 9-2 last time (+4lb)"
+    },
+    {
+     "kind": "note",
+     "label": "Weakened / one pace",
+     "points": -6,
+     "detail": "weakened"
+    }
+   ],
+   "last_run": {
+    "date": "2026-12-16",
+    "days_ago": 17,
+    "course": "Kempton",
+    "distance": "1m 3f 219y",
+    "going": "Standard / Slow",
+    "result": "5th",
+    "position": 5,
+    "runners": 5,
+    "odds": "40/1",
+    "weight": "9-2",
+    "bha": 70,
+    "comment": "Soon led, headed over 3f out, weakened 2f out",
+    "jockey": "",
+    "has_video": false
+   },
+   "changes": {
+    "mark": "OR 67 (-3 vs last time)",
+    "weight": "4lb heavier",
+    "trip": "Drops 3.94f",
+    "class": "Cl5 (up from Cl3)",
+    "mark_delta": -3,
+    "weight_delta": 4,
+    "trip_delta_f": -3.94
+   },
+   "clock": {
+    "exact": false,
+    "time_sec": null,
+    "time_txt": null,
+    "date": null,
+    "wins": 0,
+    "gap_s": null,
+    "age_days": null,
+    "note": "No C&D form or exact C&D clock on record"
+   },
+   "pp": null,
+   "pp_source": "",
+   "model": {
+    "raw": 21.25,
+    "parts": [
+     {
+      "key": "clock",
+      "label": "C&D clock",
+      "score": 0.0,
+      "max": 25
+     },
+     {
+      "key": "form",
+      "label": "Last run & form",
+      "score": -1.8,
+      "max": 25
+     },
+     {
+      "key": "handicap",
+      "label": "Mark / weight / claimer",
+      "score": 10.0,
+      "max": 15
+     },
+     {
+      "key": "setup",
+      "label": "Jockey / draw / trip",
+      "score": 1.5,
+      "max": 10
+     },
+     {
+      "key": "market",
+      "label": "Market",
+      "score": 7.0,
+      "max": 15
+     },
+     {
+      "key": "aw",
+      "label": "AW Improvers",
+      "score": 4.55,
+      "max": 10
+     }
+    ],
+    "detail": {
+     "form_note": "Last run 5th/5 at Kempton (17d ago); form 4/335-",
+     "position_pts": -2.0,
+     "excuse_pts": -3.0,
+     "recency_pts": 2.0,
+     "recent_form_pts": 1.2,
+     "mark_pts": 3.0,
+     "weight_pts": -1.5,
+     "claim_pts": 2.5,
+     "jockey_pts": 0.0,
+     "draw_pts": 2.5,
+     "trip_pts": -1.0,
+     "headgear_pts": 0.0
+    },
+    "pos": 6,
+    "index": 27.2,
+    "win_pct": 3.1
+   },
+   "writeup": "Handicap mark down 3lb to OR 67. Model's #6 at 10/1.",
+   "why": [
+    "Handicap mark down 3lb to OR 67.",
+    "5lb claimer aboard.",
+    "Drops 3.94f in trip today.",
+    "Low draw in stall 1."
+   ],
+   "against": [
+    "No exact C&D clock: no C&D form or exact C&D clock on record.",
+    "5th of 5 last time at Kempton (17d ago) — needs to step up.",
+    "Weakened / one pace — weakened.",
+    "4lb more on the card than last time."
+   ],
+   "result_label": "Outside chance"
+  }
+ ]
+}
